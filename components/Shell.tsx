@@ -32,10 +32,11 @@ export default function Shell({ items, children }: { items: LessonLink[]; childr
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-[var(--header-h)] border-b border-border bg-panel/80 backdrop-blur print:hidden">
+      <header className="sticky top-0 z-40 h-[var(--header-h)] print:hidden">
+        <div className="mx-auto h-full max-w-[110rem] px-2 pb-1 pt-2 sm:px-4">
         <nav
           aria-label="Primary"
-          className="mx-auto flex h-full max-w-[110rem] items-center gap-x-1 px-4 text-[13px] sm:gap-x-4 sm:text-sm [&_a]:whitespace-nowrap"
+          className="flex h-full items-center gap-x-1 rounded-xl border border-border bg-panel/80 px-3 text-[13px] backdrop-blur sm:gap-x-4 sm:px-4 sm:text-sm [&_a]:whitespace-nowrap"
         >
           <button
             type="button"
@@ -69,6 +70,7 @@ export default function Shell({ items, children }: { items: LessonLink[]; childr
           <span className="ml-auto" />
           <ThemeToggle />
         </nav>
+        </div>
       </header>
 
       {open && (
@@ -84,13 +86,15 @@ export default function Shell({ items, children }: { items: LessonLink[]; childr
         <main className="w-full min-w-0 px-4 py-8 sm:px-6 min-[1200px]:px-10 2xl:px-14">{children}</main>
       </div>
 
-      <footer className="border-t border-border px-4 py-6 text-center text-xs text-muted">
-        <p>
-          Business Data Management (BSMS2001) · Created by{" "}
-          <span className="font-medium text-foreground">Jashvanth J</span>
-        </p>
-        <p className="mt-1">An unofficial study aid, not affiliated with or endorsed by IIT Madras.</p>
-      </footer>
+      <div className="mx-auto w-full max-w-[110rem] px-2 pb-2 pt-4 sm:px-4 sm:pb-4">
+        <footer className="rounded-xl border border-border bg-panel/60 px-4 py-5 text-center text-xs text-muted">
+          <p>
+            Business Data Management (BSMS2001) · Created by{" "}
+            <span className="font-medium text-foreground">Jashvanth J</span>
+          </p>
+          <p className="mt-1">An unofficial study aid, not affiliated with or endorsed by IIT Madras.</p>
+        </footer>
+      </div>
     </>
   );
 }

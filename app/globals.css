@@ -97,7 +97,7 @@ body {
 /* Short landscape phones: a slimmer header leaves room to read. */
 @media (max-height: 480px) and (orientation: landscape) {
   :root {
-    --header-h: 2.75rem;
+    --header-h: 3rem;
   }
 }
 
