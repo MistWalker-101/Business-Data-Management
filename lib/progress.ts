@@ -6,7 +6,7 @@ const KEY = "bdm-progress-v1";
 
 export type Progress = {
   done: Record<string, boolean>; // topicId -> completed
-  scores: Record<string, { correct: number; total: number }>; // topicId (or "quiz1") -> best score
+  scores: Record<string, { correct: number; total: number }>; // topicId -> best score
   cards: Record<string, number>; // cardId -> Leitner box 1..3
 };
 

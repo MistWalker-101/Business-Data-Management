@@ -11,7 +11,7 @@ export default function Home() {
           Business Data Management for engineers: constraints, trade-offs and incentives, explained in plain words with
           everyday one-liners you will actually remember.
         </p>
-        <p className="mt-2 font-mono text-xs text-accent">Phase 1: lectures L1.1 to L3.6 (DMU) · prep for Quiz 1</p>
+        <p className="mt-2 font-mono text-xs text-accent">Phase 1: lectures L1.1 to L3.6 (DMU)</p>
       </section>
       <div className="grid gap-4">
         {modules.map((m) => (

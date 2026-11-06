@@ -761,6 +761,3 @@ export const cards: Card[] = modules.flatMap((m) =>
 );
 
 export const readyTopics = modules.flatMap((m) => m.topics.filter((t) => t.ready));
-
-/** Quiz 1: all checks from finished topics. */
-export const quiz1: Question[] = modules.flatMap((m) => m.topics.flatMap((t) => t.checks ?? []));
