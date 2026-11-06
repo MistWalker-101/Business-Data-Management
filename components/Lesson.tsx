@@ -40,6 +40,45 @@ export default function Lesson({ t }: { t: Topic }) {
               <li key={i}>{p}</li>
             ))}
           </ul>
+          {t.lists?.map((l) => (
+            <div key={l.title} className="rounded-lg border border-border bg-panel p-4">
+              <h4 className="font-mono text-xs text-accent mb-2 uppercase">{l.title}</h4>
+              <ul className="list-disc pl-5 space-y-2 text-sm leading-relaxed">
+                {l.items.map((it, i) => (
+                  <li key={i}>{it}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {t.table && (
+            <div className="rounded-lg border border-border bg-panel">
+              <h4 className="font-mono text-xs text-accent uppercase px-4 pt-4 pb-2">{t.table.title}</h4>
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border text-left">
+                      {t.table.head.map((h) => (
+                        <th key={h} className="px-4 py-2 font-semibold whitespace-nowrap">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {t.table.rows.map((r, i) => (
+                      <tr key={i} className="border-b border-border last:border-0 align-top">
+                        {r.map((c, j) => (
+                          <td key={j} className={`px-4 py-2 ${j === 0 ? "font-medium" : "text-muted"} min-w-32`}>
+                            {c}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
           {t.worked && (
             <div className="rounded-lg border border-border bg-panel p-4 text-sm">
               <div className="font-mono text-xs text-cafe mb-1">WORKED EXAMPLE</div>

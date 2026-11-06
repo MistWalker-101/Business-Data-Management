@@ -11,6 +11,8 @@ export type Topic = {
   analogy?: string;
   takeaway?: string; // one memorable line that consolidates the lesson
   points?: string[];
+  lists?: { title: string; items: string[] }[]; // titled sub-lists shown after the points
+  table?: { title: string; head: string[]; rows: string[][] }; // comparison table
   worked?: { problem: string; steps: string[] };
   checks?: Question[];
   sandbox?: "supply-demand" | "elasticity" | "utility"; // interactive widget shown before the checks
@@ -19,14 +21,6 @@ export type Topic = {
 
 export type Module = { id: string; title: string; blurb: string; topics: Topic[] };
 
-const stub = (id: string, title: string, lecture: string, summary: string): Topic => ({
-  id,
-  title,
-  lecture,
-  summary,
-  ready: false,
-});
-
 export const modules: Module[] = [
   {
     id: "1",
@@ -34,9 +28,109 @@ export const modules: Module[] = [
     blurb: "Scarcity, utility, opportunity cost: the engineer's constraint-optimisation view of life.",
     topics: [
       {
-        id: "needs-wants",
-        title: "Needs, wants and desire",
+        id: "economics-intro",
+        title: "What economics is (and isn't)",
         lecture: "L1.1",
+        summary: "Unlimited wants, limited resources. Economics is the science of choosing under that limit.",
+        oneLiner: {
+          love: "You'd love to spend every evening together, see all your friends and still sleep 8 hours. You can't, so you choose.",
+          cafe: "A cafe would love to serve every drink to every customer all day. Beans, staff and opening hours say no.",
+        },
+        takeaway: "Economics is the science of constrained choices.",
+        points: [
+          "Human wants are infinite (insatiable): once we have something, we want more. Everyone believes this, but it is an assertion, not a tested law.",
+          "That doesn't make people selfish. We also care about others and want them to have more too.",
+          "Wants are the goods and services people desire, plus anything that improves their quality of life.",
+          "Goods and services need resources, and resources are scarce (short in supply). That limits what can be produced and which wants get satisfied.",
+          "Definition 1: economics is the science of constrained choices. Definition 2: economics is the allocation of scarce resources to meet unlimited human wants.",
+          "The economic problem: we can't have everything we want, so scarce resources must be allocated carefully. Economics exists to tackle this. If wants were finite and resources unlimited, there would be no economics.",
+          "Production = any activity that satisfies a human want. In everyday terms: turning raw materials into finished goods and supplying them.",
+        ],
+        lists: [
+          {
+            title: "Two kinds of goods",
+            items: [
+              "Economic goods: scarce. Most things are made from scarce resources.",
+              "Free goods: enough supply to meet every want. Example: air.",
+              "Not paying does NOT make it a free good. Free hospitalisation for the poor is an economic good, because scarce resources (money, doctors, beds) are still used.",
+            ],
+          },
+          {
+            title: "Four factors of production (Earth's scarce resources)",
+            items: [
+              "Land: natural resources such as oil and the sea.",
+              "Labour: people available to work, with knowledge and skill.",
+              "Capital: goods used to make other goods, such as buildings and machinery.",
+              "Enterprise: entrepreneurs who combine land, labour and capital to produce goods and services.",
+              "Land + labour + capital + enterprise = production of the goods and services that meet human wants.",
+            ],
+          },
+          {
+            title: "Two myths about economics",
+            items: [
+              "Myth: economics is about money. Money is studied only because it helps solve the economic problem.",
+              "Myth: knowing economics guarantees business success. It won't make you rich or poor, but it helps you read business situations and decide better (and makes you a better salesperson).",
+            ],
+          },
+        ],
+        worked: {
+          problem:
+            "Sort each one: (a) the air you breathe, (b) free hospital treatment under a government scheme, (c) a cafe's espresso machine, (d) the owner who rents the shop, hires baristas and buys the machine.",
+          steps: [
+            "(a) Free good: there is enough for every want.",
+            "(b) Economic good: the patient doesn't pay, but scarce resources are still used.",
+            "(c) Capital: a good used to make other goods (coffee).",
+            "(d) Enterprise: the person combining land (the shop), labour (baristas) and capital (the machine).",
+          ],
+        },
+        checks: [
+          {
+            kind: "mcq",
+            q: "Which is the best short definition of economics?",
+            options: ["The study of money", "The science of constrained choices", "A guide to getting rich", "The study of free goods"],
+            answer: 1,
+            why: "Economics is about choosing under limits: allocating scarce resources to unlimited wants.",
+          },
+          {
+            kind: "mcq",
+            q: "Air is a free good because...",
+            options: ["It costs nothing to buy", "Supply is enough to meet every want", "The government provides it", "It is a need"],
+            answer: 1,
+            why: "A free good is defined by sufficient supply, not by whether people pay.",
+          },
+          {
+            kind: "mcq",
+            q: "Free hospitalisation for the poor is...",
+            options: ["A free good, since patients don't pay", "An economic good, since scarce resources are used", "Not a good at all", "A desire"],
+            answer: 1,
+            why: "Someone's scarce money, doctors and beds are allocated to it, so it is an economic good.",
+          },
+          {
+            kind: "mcq",
+            q: "Buildings and machinery belong to which factor of production?",
+            options: ["Land", "Labour", "Capital", "Enterprise"],
+            answer: 2,
+            why: "Capital is goods used to produce other goods.",
+          },
+          {
+            kind: "mcq",
+            q: "Which statement is a myth?",
+            options: [
+              "Economics deals with scarcity",
+              "Economics has micro and macro branches",
+              "Knowing economics guarantees business success",
+              "Economics studies how we choose",
+            ],
+            answer: 2,
+            why: "Economics helps you decide better, but it guarantees neither riches nor business success.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "needs-wants",
+        title: "Needs, wants, desire and demand",
+        lecture: "L1.1 / L1.2",
         summary: "Three levels of 'I want that', and only one of them is demand.",
         oneLiner: {
           love: "Need: someone to talk to. Want: someone who gets your jokes. Desire: the one you can't afford to take on a Paris trip.",
@@ -44,10 +138,11 @@ export const modules: Module[] = [
         },
         takeaway: "A need keeps you alive, a want makes life nicer, and demand is a want with money behind it.",
         points: [
-          "Need = you can't survive without it: food, clothing, shelter, healthcare.",
-          "Want = a nicer life once needs are met: movies, travel, a latte.",
-          "Desire = a want you can't afford yet.",
-          "Demand = a want you can AND will pay for. No money, no demand.",
+          "Need = essential for survival and well-being: food, clothing, shelter, healthcare.",
+          "Want = what we aspire to once needs are met; it improves quality of life: entertainment, travel, a latte.",
+          "Desire = driven by emotion. The only difference between a want and a desire is affordability: you'd like it but don't have the funds.",
+          "Demand = desire backed by the ability AND willingness to pay. Anyone without purchasing power cannot demand a good or service.",
+          "Example from the lecture: a low-income person who wants a luxury car is not demand for the car company. They lack the ability to pay.",
         ],
         worked: {
           problem: "Asha is hungry (rice), likes cafe lattes, and craves a Rs 900 blend but has Rs 200 spare. Label each.",
@@ -65,49 +160,80 @@ export const modules: Module[] = [
             answer: 2,
             why: "Demand needs the ability and willingness to pay. Without money it is just a desire.",
           },
+          {
+            kind: "mcq",
+            q: "What separates a want from a desire?",
+            options: ["Survival", "Affordability", "Quality of life", "Time"],
+            answer: 1,
+            why: "A desire is a want you can't currently afford.",
+          },
         ],
         ready: true,
       },
       {
         id: "scarcity",
-        title: "Scarcity and the economic problem",
-        lecture: "L1.1 / L1.2",
-        summary: "We want more than we can ever have. So we have to choose.",
+        title: "Scarcity and its three causes",
+        lecture: "L1.2",
+        summary: "We want more than there is. Why the gap appears, and the three kinds of scarcity.",
         oneLiner: {
           love: "You can't date everyone: you only have so much time and heart.",
           cafe: "Two baristas and a long queue: someone has to wait.",
         },
         takeaway: "Wants never end, stuff does, so every choice costs something.",
         points: [
-          "We always want more. There is only so much to go around. That gap is scarcity.",
-          "Economics is just the study of how we choose when we can't have everything.",
-          "To make anything you need 4 ingredients: land, labour, capital (tools and machines), and an entrepreneur to mix them.",
-          "Air is free (plenty for all). A free hospital visit is not: someone's scarce money and doctors paid for it.",
+          "Scarcity = short supply. Unlimited wants against scarce resources creates an imbalance.",
+          "Scarce resources include land, labour, capital, technology, knowledge and time.",
+          "Scarcity never goes away. If wants were finite and resources unlimited, there would be no economic problem.",
+        ],
+        lists: [
+          {
+            title: "Three causes of scarcity",
+            items: [
+              "Demand-induced: supply stays the same, demand rises. Examples: a growing population, or demand for one product suddenly jumping.",
+              "Supply-induced: demand stays the same, supply falls. Examples: crop failure after heavy rain, force majeure (an 'act of God' such as a natural calamity), geopolitical tension disrupting fuel supply chains.",
+              "Structural: some people have less access to resources than others. Example: villages have fewer amenities than tier-1 cities (healthcare, banking, passport offices).",
+            ],
+          },
         ],
         worked: {
-          problem: "A cafe has 2 baristas, 6 hours each, 20 coffees an hour. Customers want 300 coffees. How many go unserved?",
+          problem:
+            "A cafe has 2 baristas, 6 hours each, 20 coffees an hour. Customers want 300 coffees. How many go unserved? Then a nearby cafe shuts and its customers come here. What kind of scarcity is that?",
           steps: [
             "Coffees we can make: 2 x 6 x 20 = 240.",
-            "Coffees wanted: 300.",
-            "Unserved: 300 - 240 = 60. That gap is scarcity.",
+            "Coffees wanted: 300. Unserved: 300 - 240 = 60. That gap is scarcity.",
+            "The other cafe closing raises demand while our supply stays the same: demand-induced scarcity.",
           ],
         },
         checks: [
+          { kind: "num", q: "2 baristas x 6 hours x 20 coffees/hour. How many coffees can be made?", answer: 240, why: "2 x 6 x 20 = 240." },
           {
             kind: "mcq",
-            q: "Air is a free good because...",
-            options: ["It costs nothing to buy", "Supply is enough to meet every want", "The government provides it", "It is a need"],
+            q: "Heavy rains destroy the wheat crop, but people want as much wheat as before. This is...",
+            options: ["Demand-induced scarcity", "Supply-induced scarcity", "Structural scarcity", "Not scarcity"],
             answer: 1,
-            why: "A free good is defined by sufficient supply, not by whether people pay. Free hospitalisation is still an economic good.",
+            why: "Demand is unchanged and supply fell.",
           },
-          { kind: "num", q: "2 baristas x 6 hours x 20 coffees/hour. How many coffees can be made?", answer: 240, why: "2 x 6 x 20 = 240." },
+          {
+            kind: "mcq",
+            q: "A town's population doubles but its water supply doesn't change. This is...",
+            options: ["Demand-induced scarcity", "Supply-induced scarcity", "Structural scarcity", "A free good"],
+            answer: 0,
+            why: "Supply is unchanged and demand rose.",
+          },
+          {
+            kind: "mcq",
+            q: "Villagers travel hours to a hospital that city residents can walk to. This is...",
+            options: ["Demand-induced scarcity", "Supply-induced scarcity", "Structural scarcity", "Opportunity cost"],
+            answer: 2,
+            why: "Some people have less access to the same resource than others.",
+          },
         ],
         ready: true,
       },
       {
         id: "micro-macro",
         title: "Micro vs macro",
-        lecture: "L1.2",
+        lecture: "L1.1 / L1.2",
         summary: "Zoom in on one person or business, or zoom out on the whole country.",
         oneLiner: {
           love: "Micro: how one couple splits the bill. Macro: why a whole city is getting married later.",
@@ -115,10 +241,28 @@ export const modules: Module[] = [
         },
         takeaway: "Micro is one tree, macro is the whole forest.",
         points: [
-          "Micro = small. Look at single consumers and businesses and the choices they make (bottom-up).",
-          "Macro = large. Look at the whole economy: GDP, inflation, jobs (top-down).",
-          "Same event, two views: a tariff on imports. Micro: what happens to one shopper's bill. Macro: what happens to the country's jobs and GDP.",
-          "Both are about choosing under limits. A person choosing work vs leisure is micro; a government choosing education vs roads is macro.",
+          "Micro (Greek for small) = smaller parts of the economy: individual consumers, businesses, and the financial decisions they make. Looks at society bottom-up.",
+          "Macro (Greek for large) = the economy as a whole: GDP, inflation, employment. Looks at society top-down.",
+          "Households sell their labour to firms and earn money. Firms depend on those people to produce what they sell.",
+          "They are connected, not separate subjects. Constrained choice (constrained optimisation) appears in both, and the decision maker picks the best option within the limits.",
+        ],
+        lists: [
+          {
+            title: "Micro examples from the lecture",
+            items: [
+              "Every IPL franchise wants the best batters, bowlers and captain, but squad size and budget caps limit them.",
+              "A person who spends more time working has less time for leisure.",
+              "How tariffs or geopolitical supply disruptions affect individual consumers, workers and businesses.",
+            ],
+          },
+          {
+            title: "Macro examples from the lecture",
+            items: [
+              "A government that gives more budget to education has less for infrastructure.",
+              "How tariffs or geopolitical tension affect India's inflation, GDP and employment rate.",
+              "How the government steers the economy by raising or cutting taxes.",
+            ],
+          },
         ],
         worked: {
           problem: "Label each as micro or macro: (a) a family cuts its phone bill, (b) the country's inflation rises, (c) a cafe hires one more barista.",
@@ -137,6 +281,20 @@ export const modules: Module[] = [
             answer: 2,
             why: "Unemployment across the country is about the whole economy, so it is macro.",
           },
+          {
+            kind: "mcq",
+            q: "An IPL team can't sign every star player because of its budget cap. This is...",
+            options: ["Microeconomics", "Macroeconomics", "Structural scarcity", "A free good"],
+            answer: 0,
+            why: "One organisation choosing under its own constraints is micro.",
+          },
+          {
+            kind: "mcq",
+            q: "Micro looks at society ___, macro looks at it ___.",
+            options: ["top-down, bottom-up", "bottom-up, top-down", "bottom-up, bottom-up", "top-down, top-down"],
+            answer: 1,
+            why: "Micro builds up from individuals; macro starts from the whole economy.",
+          },
         ],
         ready: true,
       },
@@ -152,10 +310,33 @@ export const modules: Module[] = [
         },
         takeaway: "The first bite is the best bite.",
         points: [
-          "Utility = how happy something makes you.",
-          "Marginal utility = how much happier the NEXT one makes you.",
-          "Law: the next one makes you a bit less happy than the last. Eat too many and it turns negative.",
-          "Shops use this: 1 bag for 300, 2 for 550, 3 for 750. The price per bag drops to tempt you to buy more.",
+          "Utility = the satisfaction a consumer gets from consuming a good or service. It drives economic decisions.",
+          "Same item, different utility: a coat gives more utility to someone in a cold place who wears it daily than to someone in a warm place who rarely does.",
+          "Marginality: people make economic decisions bit by bit, not all in one go.",
+          "Marginal utility (MU) = the extra satisfaction from one more unit.",
+          "Law of diminishing MU: as consumption rises, each extra unit adds less. The first ice cream (or pizza slice) gives the most pleasure; keep going and you get tired of it or full. Overconsume and MU turns negative.",
+          "You stop where marginal utility = marginal cost: MU falls with each unit while the marginal cost rises.",
+        ],
+        lists: [
+          {
+            title: "Assumptions of the law",
+            items: [
+              "The units are identical (same ice cream every time).",
+              "They are consumed quickly, with few breaks.",
+              "The consumer is rational.",
+              "Utility can be measured.",
+              "The consumer's taste stays constant.",
+              "Units are neither too big nor too small.",
+            ],
+          },
+          {
+            title: "How shops use it: backpack pricing",
+            items: [
+              "1 backpack Rs 300, 2 for Rs 550, 3 for Rs 750. The best price per bag is in the last option.",
+              "Most people only need one, so the first backpack is priced highest.",
+              "Because each extra bag gives you less utility, the shop lowers the price per unit to persuade you to buy more.",
+            ],
+          },
         ],
         worked: {
           problem: "Your total happiness from 1, 2, 3, 4 lattes is 10, 18, 22, 22. How much extra does each latte add?",
@@ -175,6 +356,14 @@ export const modules: Module[] = [
             answer: 3,
             why: "Price changes are not an assumption of the law.",
           },
+          { kind: "num", q: "A shop sells 3 backpacks for Rs 750. What is the price per backpack?", answer: 250, why: "750 / 3 = 250, cheaper than Rs 300 for one. That nudges you past diminishing MU." },
+          {
+            kind: "mcq",
+            q: "Two friends buy the same coat. One lives in a cold hill town, the other in a hot coastal city. Who probably gets more utility?",
+            options: ["The hill-town friend", "The coastal friend", "Both the same", "Neither"],
+            answer: 0,
+            why: "Utility depends on the person and situation: the hill-town friend wears it far more.",
+          },
         ],
         ready: true,
       },
@@ -189,11 +378,23 @@ export const modules: Module[] = [
         },
         takeaway: "The real price of a choice is the best thing you gave up.",
         points: [
-          "Rational = we weigh things up before choosing (sometimes we still buy on impulse).",
-          "Cost-benefit: go for it when the benefit is bigger than the cost.",
-          "Opportunity cost = the value of the best option you gave up.",
-          "Example: buy groceries nearby at MRP and you lose the savings; drive 20 minutes to the supermarket and you lose that time. Each choice has a cost.",
-          "Switching cost: with many brands it is easy to switch; in B2B, with few suppliers, switching is hard.",
+          "Humans are rational: most decisions follow a thought process (though impulse buying still happens).",
+          "Cost-benefit analysis: people and businesses choose when benefits outweigh costs, and hold back when costs outweigh benefits. The assessment is subjective and varies by person and company.",
+          "It doesn't always hold. When alternatives are few (for example a monopoly), people may buy even when costs exceed benefits.",
+          "Switching cost: in B2C there are many brands, so switching is cheap and easy. In B2B there are few suppliers, so switching costs are high.",
+          "Companies are rational buyers too: they weight and rate suppliers on key success factors (see Organisational buying behaviour).",
+          "Opportunity cost = the cost of the opportunities you give up when you choose. In the economist Dan Ariely's words: money spent on one thing can't be spent on another.",
+        ],
+        lists: [
+          {
+            title: "Opportunity cost examples from the lecture",
+            items: [
+              "Groceries: the shop near home charges MRP, so you lose the extra money. The supermarket 15 to 20 minutes away (D-Mart, Reliance Fresh) is cheaper, but you lose that time. Which you pick depends on your own cost-benefit view.",
+              "150 hours spent preparing and recording lectures could have gone to something else.",
+              "Rs 1,000 on a movie is Rs 1,000 you can't use for anything else.",
+              "Produce vs outsource: producing in-house ties up time and resources; outsourcing ties up money. Firms model both against their objective (maximise utility, minimise cost, increase savings).",
+            ],
+          },
         ],
         worked: {
           problem: "You have Rs 1,000. A movie costs Rs 1,000. Your next best use is a dinner worth Rs 1,000 to you. What is the opportunity cost of the movie?",
@@ -207,7 +408,32 @@ export const modules: Module[] = [
             answer: 1,
             why: "Opportunity cost is the best alternative given up: the paid shift.",
           },
-          { kind: "num", q: "A shop sells 1 bag for 300, or 2 bags for 550. What is the price per bag when buying 2?", answer: 275, why: "550 / 2 = 275 per bag, cheaper than 300. That is how shops nudge you to buy more." },
+          {
+            kind: "mcq",
+            q: "When is the 'buy only if benefits beat costs' rule most likely to break?",
+            options: ["When there are many brands", "When alternatives are few, as in a monopoly", "When the buyer is rational", "Never"],
+            answer: 1,
+            why: "With no real alternative, people may buy even when the cost is higher than the benefit.",
+          },
+          {
+            kind: "mcq",
+            q: "A firm makes a part in-house instead of outsourcing it. Its opportunity cost is...",
+            options: [
+              "Nothing, it saved the supplier's fee",
+              "The time and resources it could have used for something else",
+              "The supplier's profit",
+              "The tax on the part",
+            ],
+            answer: 1,
+            why: "Producing in-house uses time and resources that had other possible uses.",
+          },
+          {
+            kind: "mcq",
+            q: "Why are switching costs usually higher in B2B than in B2C?",
+            options: ["B2B buyers are less rational", "There are fewer alternative suppliers", "B2C has longer contracts", "Prices are fixed in B2B"],
+            answer: 1,
+            why: "Fewer alternatives make it harder and costlier to switch.",
+          },
         ],
         ready: true,
       },
@@ -222,11 +448,11 @@ export const modules: Module[] = [
         },
         takeaway: "Do what you do best, trade for the rest.",
         points: [
-          "Specialisation (division of labour): people earn by getting good at one task, like farming or nursing.",
-          "Primary sector: take things from nature (farming, fishing, mining).",
-          "Secondary sector: turn raw things into products (factories, electricity).",
-          "Tertiary sector: services (banks, IT, shops, hotels, travel).",
-          "Quaternary sector: knowledge work (research, education, public sector).",
+          "Specialisation, also called division of labour: in most countries people earn money by specialising in one task, such as farming, nursing or making furniture.",
+          "Primary sector: extract raw materials from nature (farming, fishing, mining, forestry).",
+          "Secondary sector: convert raw materials into finished products. Also vital utilities such as electricity and fuel.",
+          "Tertiary sector: services (finance, IT, retail, entertainment, travel, hospitality).",
+          "Quaternary sector: scientific R&D, education and the public sector.",
         ],
         worked: {
           problem: "Sort these: coffee farm, roasting factory, neighbourhood cafe, university coffee research lab.",
@@ -247,6 +473,13 @@ export const modules: Module[] = [
             answer: 0,
             why: "Taking raw material from the earth is the primary sector.",
           },
+          {
+            kind: "mcq",
+            q: "A power plant generating electricity is in which sector?",
+            options: ["Primary", "Secondary", "Tertiary", "Quaternary"],
+            answer: 1,
+            why: "Vital utilities like electricity and fuel are grouped with the secondary sector.",
+          },
         ],
         ready: true,
       },
@@ -260,7 +493,7 @@ export const modules: Module[] = [
       {
         id: "markets",
         title: "Markets and market forms",
-        lecture: "L2.1-L2.2",
+        lecture: "L2.1 / L2.2",
         summary: "A market is where buyers meet sellers. Who has the power depends on how many sellers there are.",
         oneLiner: {
           love: "One person at the party and everyone chases them: that person sets the terms.",
@@ -268,14 +501,26 @@ export const modules: Module[] = [
         },
         takeaway: "More sellers means the market sets the price; fewer sellers means the seller does.",
         points: [
-          "Market = buyers and sellers meeting, in a place or online.",
-          "Perfect competition: many buyers and sellers, same product, nobody can move the price alone.",
-          "Monopoly: one seller (like IRCTC for train tickets). Very high bargaining power.",
-          "Oligopoly: a few big sellers (like Indian telecom). They have a lot of say in price.",
+          "Why it matters: demand and supply drive operational decisions (how much to produce, what price to charge, how much inventory to hold) and strategic ones (entering a new market, launching a product).",
+          "Data analysts use demand and supply data to forecast sales, predict customer behaviour, optimise pricing, plan production and reduce risk, instead of relying on fixed assumptions.",
+          "Market = buyers and sellers meeting at a given time, in a place or on a platform. Today it is physical and virtual.",
+        ],
+        lists: [
+          {
+            title: "Forms of market",
+            items: [
+              "Organised: buyers and sellers meet at a set time and place (mandis, farmers' markets).",
+              "Unorganised: sellers scattered across places and times (ice cream vendors spread around a town).",
+              "Competitive / perfect competition: many buyers and sellers, and market forces set the price. Two conditions: the goods are the same or very similar, and no single buyer or seller can influence the price.",
+              "Monopoly: one seller with very high bargaining power. Examples: IRCTC for railway tickets; earlier, Indian Oil as the sole distributor.",
+              "Oligopoly: a few sellers dominate. Example: Indian telecom, fewer than 10 players (Airtel, Vodafone Idea).",
+              "With one or a few sellers, price is set by bargaining power, not free market forces.",
+            ],
+          },
         ],
         worked: {
-          problem: "Sort these: (a) wheat sold by thousands of farmers, (b) the only railway ticket booker, (c) 3 big phone networks.",
-          steps: ["(a) perfect competition.", "(b) monopoly.", "(c) oligopoly."],
+          problem: "Sort these: (a) wheat sold by thousands of farmers, (b) the only railway ticket booker, (c) 3 big phone networks, (d) a mandi open every Tuesday morning.",
+          steps: ["(a) perfect competition.", "(b) monopoly.", "(c) oligopoly.", "(d) organised market: fixed time and place."],
         },
         checks: [
           {
@@ -284,6 +529,25 @@ export const modules: Module[] = [
             options: ["Perfect competition", "Monopoly", "Oligopoly", "Free good"],
             answer: 2,
             why: "A few dominant sellers is an oligopoly.",
+          },
+          {
+            kind: "mcq",
+            q: "Which is a condition for perfect competition?",
+            options: [
+              "One seller controls the price",
+              "Goods are highly differentiated",
+              "No single buyer or seller can influence the price",
+              "Buyers meet only online",
+            ],
+            answer: 2,
+            why: "Perfect competition needs similar goods and no one able to move the price alone.",
+          },
+          {
+            kind: "mcq",
+            q: "Ice cream vendors scattered around a town, each at different times, form a...",
+            options: ["Organised market", "Unorganised market", "Monopoly", "Oligopoly"],
+            answer: 1,
+            why: "There is no common time or place, so it is unorganised.",
           },
         ],
         ready: true,
@@ -299,12 +563,15 @@ export const modules: Module[] = [
         },
         takeaway: "Buyers love low prices, sellers love high prices.",
         points: [
-          "Demand = what buyers are willing AND able to buy at each price, in a given time.",
-          "Law of demand: price up, quantity demanded down (other things the same). The demand curve slopes DOWN.",
-          "Supply = what sellers are willing AND able to sell at each price. They are limited by capacity.",
-          "Law of supply: price up, quantity supplied up. The supply curve slopes UP.",
-          "A table of price vs quantity is a schedule; drawn as a graph it is a curve.",
-          "Market demand = add up every buyer's demand at that price.",
+          "Demand = the quantity buyers are willing AND able to buy at different prices over a given period. Willingness alone isn't enough: it needs purchasing power. Wanting a BMW you can't afford is a desire, not demand.",
+          "Law of demand: ceteris paribus (other things the same), price up means quantity demanded down, and price down means quantity demanded up. A mug at Rs 50 might get 5 bought; at Rs 100, fewer.",
+          "Demand schedule = the table of price vs quantity. Demand curve = that table drawn as a graph, with price on the Y axis and quantity on the X axis. It slopes DOWN.",
+          "Ice cream demand schedule from the lecture: price 0.5 gives 10 cones, 1 gives 8, 1.5 gives 6, 2 gives 4, 3 gives 0.",
+          "Market demand = the sum of every buyer's demand at each price.",
+          "Supply = the quantity sellers are willing AND able to sell at different prices over a period. Ability means capacity: a plant that can make 10,000 units can't sell more than that.",
+          "Law of supply: ceteris paribus, price up means quantity supplied up, because selling becomes more profitable. At a very low price sellers may not sell at all (they'd make a loss).",
+          "Supply curve slopes UP. From the lecture: price 1.5 gives 2 cones supplied, price 3 gives 5.",
+          "Market supply = the sum of all sellers' supply.",
         ],
         worked: {
           problem: "At price Rs 2, Asha wants 4 cones and Ravi wants 3. What is market demand at Rs 2?",
@@ -318,6 +585,14 @@ export const modules: Module[] = [
             options: ["Falls", "Rises", "Stays zero", "Cannot be known"],
             answer: 1,
             why: "Higher price means higher profit, so sellers supply more.",
+          },
+          { kind: "num", q: "In the lecture's demand schedule, how many cones are demanded at a price of 1?", answer: 8, why: "Price 1 gives 8 cones; price 2 gives 4." },
+          {
+            kind: "mcq",
+            q: "'Ceteris paribus' means...",
+            options: ["Prices always rise", "Other things remaining the same", "Supply equals demand", "Buyers are rational"],
+            answer: 1,
+            why: "The laws hold only when every other factor is held constant.",
           },
         ],
         ready: true,
@@ -334,13 +609,42 @@ export const modules: Module[] = [
         },
         takeaway: "Price keeps moving until the amount people want equals the amount sellers offer.",
         points: [
-          "Equilibrium = the price where quantity demanded equals quantity supplied (where the two curves cross).",
-          "Price too high: surplus (extra goods). Sellers cut prices.",
-          "Price too low: shortage. Sellers raise prices.",
-          "Change in PRICE = move along the same curve. Change in something else = the whole curve shifts.",
-          "Demand shifts with: income, prices of substitutes and complements, taste, expectations, number of buyers.",
-          "Supply shifts with: input costs, technology, expectations, number of sellers.",
-          "Demand shifts right: price and quantity both rise. A hot summer means more ice cream demand.",
+          "Equilibrium = the price where quantity demanded equals quantity supplied (where the two curves cross). It gives the equilibrium price and the equilibrium quantity.",
+          "Price above equilibrium: surplus (excess supply). Sellers cut prices until it clears.",
+          "Price below equilibrium: shortage. Sellers raise prices back to equilibrium.",
+          "In a free market, price naturally adjusts to balance quantity supplied and quantity demanded.",
+          "Change in the good's own PRICE = movement along the same curve. Change in anything else = the whole curve shifts (right for an increase, left for a decrease).",
+          "Example: summer pushes ice cream demand from D1 to D2 with supply unchanged. Price rises from 2 to 2.5 and quantity from 7 to 10. Both rise.",
+        ],
+        lists: [
+          {
+            title: "What shifts demand",
+            items: [
+              "Income. Normal goods: demand rises with income (salaries up, car sales up). Inferior goods: demand rises when income falls (people take the bus instead of buying a car).",
+              "Substitutes (ice cream and frozen yogurt): a fall in the price of one reduces demand for the other.",
+              "Complements (ice cream and hot fudge): a fall in the price of one increases demand for the other.",
+              "Tastes and preferences: a fitness trend raises demand for protein shakes.",
+              "Expectations: if people expect a fuel price hike, they buy more petrol now.",
+              "Number of buyers: a new factory employing 2,000 people raises local demand for consumer goods.",
+            ],
+          },
+          {
+            title: "What shifts supply",
+            items: [
+              "Input prices: costlier inputs squeeze profit, so supply shifts left.",
+              "Technology: mechanisation cuts labour costs and enables economies of scale, so supply shifts right.",
+              "Expectations: if firms expect higher prices later, they store goods now, so today's supply falls.",
+              "Number of sellers: sellers leaving the business reduces capacity, so supply shifts left.",
+              "These lists aren't exhaustive. Think about what drives your own product.",
+            ],
+          },
+          {
+            title: "Case: discouraging smoking (shift vs movement)",
+            items: [
+              "Public ads about the harm of smoking: price unchanged, but fewer cigarettes are bought. The demand curve shifts left (point A to point B).",
+              "A tax that raises the price from 2 to 4: quantity demanded falls from 20 to 12 on the SAME curve. That is a movement along the demand curve.",
+            ],
+          },
         ],
         worked: {
           problem: "Summer comes. Ice cream demand shifts right. Equilibrium moves from price 2, quantity 7 to price 2.5, quantity 10. What changed?",
@@ -356,10 +660,31 @@ export const modules: Module[] = [
           },
           {
             kind: "mcq",
-            q: "Bus fares rise and people take fewer buses. This is...",
-            options: ["A shift of the demand curve", "A move along the demand curve", "A shift of the supply curve", "Equilibrium"],
+            q: "A tax raises the price of cigarettes and people buy fewer. This is...",
+            options: ["A shift of the demand curve", "A movement along the demand curve", "A shift of the supply curve to the right", "Equilibrium"],
             answer: 1,
-            why: "A change in the good's own price moves you along the same curve.",
+            why: "A change in the good's own price moves you along the same demand curve.",
+          },
+          {
+            kind: "mcq",
+            q: "Incomes fall and more people take the bus. For these people, the bus ride is...",
+            options: ["A normal good", "An inferior good", "A complement", "A free good"],
+            answer: 1,
+            why: "Demand rising when income falls is the mark of an inferior good.",
+          },
+          {
+            kind: "mcq",
+            q: "The price of hot fudge falls. Demand for ice cream...",
+            options: ["Falls", "Rises", "Is unaffected", "Becomes zero"],
+            answer: 1,
+            why: "They are complements, consumed together.",
+          },
+          {
+            kind: "mcq",
+            q: "New machines cut a factory's labour cost. Its supply curve...",
+            options: ["Shifts left", "Shifts right", "Doesn't move", "Becomes vertical"],
+            answer: 1,
+            why: "Lower costs let firms supply more at every price.",
           },
         ],
         ready: true,
@@ -376,13 +701,34 @@ export const modules: Module[] = [
         },
         takeaway: "Necessities don't care about price; treats do.",
         points: [
-          "Elasticity = how strongly quantity reacts to price.",
-          "Formula: % change in quantity / % change in price.",
-          "Above 1: elastic (buyers react a lot). Below 1: inelastic (buyers barely react). Exactly 1: unit elastic.",
-          "More elastic when: many substitutes, it is a luxury, the market is narrow, and given more time.",
-          "Less elastic when: it is a necessity (petrol, medicine, insulin) or has no close substitute (eggs).",
-          "Revenue = price x quantity. Elastic: raising price LOWERS revenue. Inelastic: raising price RAISES revenue.",
+          "Elasticity = the degree of responsiveness of one variable to a change in another. Demand elasticity: how much quantity demanded reacts to a price change.",
+          "Formula: % change in quantity demanded / % change in price.",
+          "Elastic: Netflix raises prices and many people cancel. Inelastic: petrol prices rise and people keep buying.",
+          "Total revenue = price x quantity (P x Q). Elastic: raising price LOWERS revenue. Inelastic: raising price RAISES revenue. Unit elastic: revenue stays the same.",
+          "As an analyst, ask where your product sits against competitors and market needs, and how a price change (from input costs or competition) will move demand and revenue.",
         ],
+        lists: [
+          {
+            title: "What makes demand more elastic",
+            items: [
+              "Close substitutes: butter has substitutes, so it is more elastic; eggs have few, so they are less elastic.",
+              "Luxury rather than necessity: branded clothes are elastic; a doctor's visit is inelastic.",
+              "Narrowly defined market: vanilla ice cream is more elastic than 'food' in general, because close substitutes are easier to find.",
+              "Longer time horizon: petrol demand barely moves at first, but over years people shift to electric vehicles.",
+            ],
+          },
+        ],
+        table: {
+          title: "Five types of demand elasticity",
+          head: ["Type", "Ratio", "What happens", "Example"],
+          rows: [
+            ["Elastic", "More than 1", "Small price change, big change in quantity", "Restaurants, branded clothes"],
+            ["Inelastic", "Less than 1", "Quantity barely moves", "Medicines, petrol"],
+            ["Unit elastic", "Exactly 1", "Same % change (10% price fall, 10% more demand)", "Mostly theoretical"],
+            ["Perfectly elastic", "Infinite", "Any price rise drops demand to zero", "Commodity markets with many substitutes"],
+            ["Perfectly inelastic", "0", "Demand doesn't change at all", "Insulin for diabetics"],
+          ],
+        },
         worked: {
           problem: "Cone price goes up 10% and the quantity sold falls 20%. Elasticity?",
           steps: ["Divide: 20% / 10% = 2.", "2 is above 1, so demand is elastic.", "So raising the price would lower revenue."],
@@ -391,7 +737,7 @@ export const modules: Module[] = [
           { kind: "num", q: "Price rises 10%, quantity demanded falls 5%. What is the elasticity?", answer: 0.5, why: "5 / 10 = 0.5. Below 1 means inelastic." },
           {
             kind: "mcq",
-            q: "Which is most likely inelastic?",
+            q: "Which is most likely perfectly inelastic?",
             options: ["Branded clothes", "Restaurant meals", "Life-saving insulin", "A specific ice cream flavour"],
             answer: 2,
             why: "Critical necessities have almost no response to price.",
@@ -402,6 +748,20 @@ export const modules: Module[] = [
             options: ["Rise", "Fall", "Stay the same", "Double"],
             answer: 1,
             why: "Quantity falls by a bigger percentage than price rises, so price x quantity falls.",
+          },
+          {
+            kind: "mcq",
+            q: "Which demand is more elastic?",
+            options: ["Demand for food in general", "Demand for one brand of vanilla ice cream", "Demand for insulin", "Demand for eggs"],
+            answer: 1,
+            why: "A narrowly defined product has many close substitutes.",
+          },
+          {
+            kind: "mcq",
+            q: "Compared with the next week, petrol demand over the next five years is...",
+            options: ["Less elastic", "More elastic", "Exactly the same", "Perfectly inelastic"],
+            answer: 1,
+            why: "Given time, buyers find substitutes such as electric vehicles.",
           },
         ],
         ready: true,
@@ -417,16 +777,63 @@ export const modules: Module[] = [
         },
         takeaway: "Spare capacity and time make supply bend; a full factory can't.",
         points: [
-          "Formula: % change in quantity supplied / % change in price. Above 1 is elastic.",
-          "More elastic with: spare capacity, easy inputs (materials, labour), good technology, and more time.",
-          "Less elastic with: full capacity, perishable or unique goods (fresh fruit, rare paintings), heavy regulation (mining licences).",
-          "Perfectly inelastic: supply cannot change at all (land on an island).",
-          "Economies of scale: make more, and cost per unit falls because fixed costs are spread out. This is why bulk discounts exist.",
-          "Economies of scope: share people and equipment across many products to save cost.",
+          "Price elasticity of supply = % change in quantity supplied / % change in price. Above 1 is elastic, below 1 is inelastic.",
+          "Supply is elastic when firms can respond quickly: they have enough resources and can adjust production.",
+          "Supply is inelastic when sellers are constrained: running at 95 to 98% capacity, production takes a long time, or inputs are hard to get.",
+          "Elasticity varies along the supply curve: high at low output (spare capacity), low near full capacity.",
         ],
+        lists: [
+          {
+            title: "What makes supply more elastic",
+            items: [
+              "Time: a car maker can raise output more easily over a long period than a short one.",
+              "Spare capacity: a factory at 40 to 60% capacity can raise output quickly.",
+              "Available inputs: easy access to raw materials and skilled labour.",
+              "Nature of the product: perishable or unique goods (fresh fruit, vegetables) are inelastic.",
+              "Technology: automation and better yields let firms scale up faster.",
+              "Light regulation: heavily regulated sectors (mining licences) are slow to expand, so supply is inelastic.",
+            ],
+          },
+          {
+            title: "Case: hybrid wheat (the farm paradox)",
+            items: [
+              "A new hybrid wheat lets farmers grow much more: the supply curve shifts right, demand is unchanged.",
+              "Oversupply pushes the equilibrium price down and the quantity up.",
+              "Wheat demand is inelastic, so quantity sold rises less than the price falls. Farmers' total revenue FALLS.",
+              "That explains a public-policy paradox: paying farmers NOT to plant reduces supply, raises prices and raises their revenue. Good news for farming can be bad news for farmers.",
+            ],
+          },
+          {
+            title: "Case: OPEC in the 1970s",
+            items: [
+              "OPEC cut oil supply to raise prices and income.",
+              "Short term: oil supply and demand are both inelastic (extraction capacity can't change overnight), so prices jumped and OPEC's revenue rose.",
+              "Long term: non-OPEC producers explored and built capacity, and consumers conserved energy and switched to efficient vehicles. Curves are far more elastic in the long run, so prices steadily declined.",
+            ],
+          },
+          {
+            title: "Economies of scale and scope",
+            items: [
+              "Economies of scale: producing large quantities lowers the average cost per unit, because fixed costs are spread out. Margins improve, prices can drop, the supply curve shifts right and the firm gains a competitive advantage. This is why bulk discounts exist.",
+              "Economies of scope: sharing people and equipment across several products lowers production costs (one team serving three products instead of one).",
+              "They are separate ideas but converge: both mean larger supply at lower cost, better profit and more attractive prices.",
+            ],
+          },
+        ],
+        table: {
+          title: "Five types of supply elasticity",
+          head: ["Type", "What happens", "Example"],
+          rows: [
+            ["Elastic", "Small price change, big change in quantity supplied", "Clothing makers ramping up for the festive season"],
+            ["Inelastic", "Quantity supplied barely moves", "Farm output in the short term"],
+            ["Unit elastic", "Same % change in price and quantity", "10% price change, 10% supply change"],
+            ["Perfectly elastic", "Any quantity at one fixed price, none below it", "Commodity trading on thin margins"],
+            ["Perfectly inelastic", "Supply fixed whatever the price", "Paintings by a deceased artist; land on an island"],
+          ],
+        },
         worked: {
-          problem: "Milk price rises 10% and farmers supply 20% more. Supply elasticity?",
-          steps: ["20% / 10% = 2.", "2 is above 1: supply is elastic."],
+          problem: "Milk price rises 10% and dairy farmers go from supplying 100 gallons to 120. Supply elasticity?",
+          steps: ["Change in quantity: (120 - 100) / 100 = 20%.", "20% / 10% = 2.", "2 is above 1: supply is elastic."],
         },
         checks: [
           { kind: "num", q: "Price rises 10%, quantity supplied rises 5%. Elasticity of supply?", answer: 0.5, why: "5 / 10 = 0.5, so supply is inelastic." },
@@ -437,7 +844,26 @@ export const modules: Module[] = [
             answer: 2,
             why: "Plenty of spare capacity means output can rise quickly.",
           },
-          { kind: "num", q: "A factory makes 1,000 units with Rs 50,000 fixed cost. Fixed cost per unit?", answer: 50, why: "50,000 / 1,000 = 50. At 2,000 units it falls to 25: that is economies of scale." },
+          { kind: "num", q: "A factory makes 1000 units with Rs 50000 fixed cost. Fixed cost per unit (Rs)?", answer: 50, why: "50000 / 1000 = 50. At 2000 units it falls to 25: that is economies of scale." },
+          {
+            kind: "mcq",
+            q: "A bumper wheat harvest arrives. Because wheat demand is inelastic, farmers' total revenue...",
+            options: ["Rises", "Falls", "Stays the same", "Doubles"],
+            answer: 1,
+            why: "Price falls by more than quantity rises, so P x Q falls.",
+          },
+          {
+            kind: "mcq",
+            q: "Why did OPEC's supply cut raise prices sharply at first but much less over time?",
+            options: [
+              "Oil became a luxury",
+              "Supply and demand are more elastic in the long run",
+              "OPEC raised supply again immediately",
+              "Demand for oil is perfectly elastic",
+            ],
+            answer: 1,
+            why: "Over time new producers and fuel-saving consumers responded.",
+          },
         ],
         ready: true,
       },
@@ -459,32 +885,64 @@ export const modules: Module[] = [
         },
         takeaway: "Marketing spends cash to get noticed, sales brings cash in, and a business only survives if it sells above cost.",
         points: [
-          "Customer pays. Consumer uses. They can be the same person or different (you buy coffee for your brother: you are the customer, he is the consumer).",
-          "Marketing creates awareness (cash outflow). Sales brings in money (cash inflow).",
+          "A customer can be a consumer; a consumer need not be a customer. Customer pays, consumer uses. You buy coffee for your brother: you're the customer, he's the consumer. If your parents pay your course fee, they are customers and you are the consumer.",
+          "Marketing (an older American Marketing Association definition): choose a target market; get, keep and grow customers; and create, communicate and deliver an attractive value proposition.",
+          "In simple terms, marketing creates awareness (promotions, ads), which is a cash outflow. Sales brings money in, a cash inflow. The two teams often argue, but without awareness there are few sales.",
+          "Value proposition = a simple statement of the benefit to the customer. Price is what you pay, value is what you get.",
           "Marketing memory aids: the 4 Ps (product, price, promotion, place), the 5 Cs (customer, company, context, competitor, collaborator), and STP.",
-          "STP: Segmentation = group customers with similar needs. Targeting = pick the biggest group. Positioning = tell them why you are the right choice.",
-          "Selling needs two parties: a seller (supplier or service provider) and a buyer (customer, or client for services).",
-          "Selling price above cost price = profit. Equal = no profit, no loss. Below = loss.",
-          "If you can't make a profit, sell at cost. If that fails, sell below cost to cut the loss (an unsold pen loses its full cost).",
+          "STP: Segmentation = groups (clusters) of customers with similar needs and wants. Targeting = pick the segment with the highest frequency (the mode). Positioning = how you place the offer in the customer's mind.",
+        ],
+        lists: [
+          {
+            title: "Selling",
+            items: [
+              "Selling needs at least two parties. The seller (a supplier for products, a service provider for services) sells to the buyer (a customer for products, a client for services).",
+              "What is sold are offerings: products only, services only, or both.",
+              "The first objective of any selling, B2C or B2B, is to sell at a profit, or the business can't survive.",
+            ],
+          },
+          {
+            title: "Profit, and the order of preference",
+            items: [
+              "Selling price (SP) above cost price (CP) = profit. Equal = no profit, no loss. Below = loss.",
+              "1st choice: sell at a profit.",
+              "2nd choice: sell at cost, when competition is intense or products become obsolete (older phone models before a launch).",
+              "3rd choice: sell below cost to cut the loss. An unsold pen that cost Rs 10 loses Rs 10; selling it for Rs 5 loses only Rs 5.",
+            ],
+          },
         ],
         worked: {
           problem:
             "A college surveys 10,000 students. 35% want South Indian food, 25% North Indian, 20% Chinese, 20% Continental. Which segment do they target, and how many students is that?",
           steps: [
-            "Target the biggest group (the mode): South Indian.",
-            "35% of 10,000 = 3,500 students.",
-            "Then positioning: tell them it is good, nutritious food at a fair price.",
+            "Segmentation: the survey reveals four segments.",
+            "Targeting: pick the biggest group (the mode), South Indian. 35% of 10,000 = 3,500 students. Ignoring the vote risks low patronage.",
+            "Positioning: students may doubt cheap campus food, so tell them it is good quality, nutritious food at a fair price.",
           ],
         },
         checks: [
-          { kind: "num", q: "A pen costs Rs 10 to make and sells for Rs 25. What is the profit?", answer: 15, why: "25 - 10 = 15." },
-          { kind: "num", q: "You hold an unsold pen that cost Rs 10. You sell it for Rs 5. What is your loss?", answer: 5, why: "10 - 5 = 5. Not selling would lose the full 10, so selling cut the loss." },
+          { kind: "num", q: "A pen costs Rs 10 to make and sells for Rs 25. What is the profit (Rs)?", answer: 15, why: "25 - 10 = 15." },
+          { kind: "num", q: "You hold an unsold pen that cost Rs 10. You sell it for Rs 5. What is your loss (Rs)?", answer: 5, why: "10 - 5 = 5. Not selling would lose the full 10, so selling cut the loss." },
           {
             kind: "mcq",
             q: "You buy a coffee for your brother, who drinks it. You are the...",
             options: ["Customer", "Consumer", "Both", "Neither"],
             answer: 0,
             why: "You paid, so you are the customer. He used it, so he is the consumer.",
+          },
+          {
+            kind: "mcq",
+            q: "A firm calls its buyers 'clients'. It most likely sells...",
+            options: ["Products", "Services", "Raw materials", "Nothing"],
+            answer: 1,
+            why: "Buyers of services are called clients; buyers of products are customers.",
+          },
+          {
+            kind: "mcq",
+            q: "Which activity brings cash INTO the company?",
+            options: ["Advertising", "Promotions", "Sales", "Market research"],
+            answer: 2,
+            why: "Marketing is a cash outflow; sales is a cash inflow.",
           },
         ],
         ready: true,
@@ -500,14 +958,31 @@ export const modules: Module[] = [
         },
         takeaway: "B2C is quick and emotional, B2B is slow, big and committee-made.",
         points: [
-          "B2C = business sells to an individual. B2B = business sells to another business. Check the END customer.",
-          "B2C: many customers, long supply chain, short decision (minutes to days), small value, switch brands often, ads and offers push impulse buying.",
-          "B2B: few customers (close together), short chain (direct or one distributor), long decision (3 months to a year), huge value, long-term relationships, lots of contracts.",
-          "B2B has NO impulse buying, only because the purchase value is very high.",
-          "B2C decision maker: an individual (or family). B2B decision maker: a DMU (a group).",
-          "Jilting impact: if a customer backs out after long talks, a B2B seller with few customers is hurt badly. B2C sellers barely notice.",
+          "B2C = business to consumer: the seller is a business, the buyer is an individual. B2B = business to business: both are businesses. Check who the END customer is.",
+          "One order, two transactions: you buying a phone on Amazon is B2C. Amazon's supplier selling to Amazon is B2B. A wholesaler selling to a retailer is B2B.",
+          "Long B2C chain: Bisleri sells a bottle for Rs 10 and you pay Rs 20, but Bisleri doesn't get the extra Rs 10. The distributor, wholesaler and retailer each take a share.",
+          "Short B2B chain: direct selling, or one intermediary (Caterpillar sells through a distributor: indirect selling). Two entities, three at most.",
           "Compare using purchase VALUE, not volume: one aeroplane is 1 unit but worth billions.",
+          "B2B has NO impulse buying, for one reason only: the very high purchase value.",
+          "Jilting impact = the shock when a buyer cancels after advanced negotiations. You walking out of an Adidas store doesn't hurt Adidas; a B2B seller with few customers is hit hard.",
         ],
+        table: {
+          title: "The 10 key differences",
+          head: ["Aspect", "B2C", "B2B"],
+          rows: [
+            ["End customer", "An individual", "A business"],
+            ["Number of customers", "Very high (a mall on a weekend)", "Few and geographically concentrated (Airbus: Air India, Emirates, Etihad, Qatar Airways, Air Canada, United, Delta)"],
+            ["Supply chain", "Long: manufacturer, distributor, wholesaler, retailer, customer", "Short: direct, or through one distributor"],
+            ["Purchase duration", "Minutes to a few days (a car or home within about a month)", "3 months to 1 year"],
+            ["Purchase value", "Low (a Rs 2,000 shirt)", "Millions to billions"],
+            ["Relationship", "Short-term, transactional; people switch brands for variety", "Long-term, collaborative, like a marriage; boundaries blur"],
+            ["Price elasticity", "Elastic", "Inelastic (conditional: firms still want to save cost)"],
+            ["Ads and promotions", "High; offers act as a stimulus and drive impulse buying", "Low; no impulse buying"],
+            ["Agreements and contracts", "Few", "Many, since mistakes have consequences"],
+            ["Decision maker", "An individual (or friends and family in collectivist India)", "A DMU / buying center of 5 to 15 people"],
+            ["Jilting impact", "Low", "High"],
+          ],
+        },
         worked: {
           problem: "Classify: (a) you buy a phone on Amazon, (b) a supplier sells goods to Amazon, (c) Airbus sells planes to Air India.",
           steps: ["(a) B2C: the end customer is a person.", "(b) B2B: Amazon is a business.", "(c) B2B: the buyer is an airline company."],
@@ -527,6 +1002,25 @@ export const modules: Module[] = [
             answer: 2,
             why: "B2B decisions take 3 months to a year.",
           },
+          {
+            kind: "mcq",
+            q: "Why does Bisleri not earn the full Rs 20 you pay for a bottle it sells at Rs 10?",
+            options: [
+              "The government takes it",
+              "The distributor, wholesaler and retailer in the long B2C chain each take a share",
+              "Bottles are priced at a loss",
+              "B2C has no profit",
+            ],
+            answer: 1,
+            why: "A long supply chain means several intermediaries share the margin.",
+          },
+          {
+            kind: "mcq",
+            q: "Why is purchase volume a poor yardstick for comparing B2C and B2B?",
+            options: ["Volumes are secret", "One unit can carry a huge value, like an aeroplane", "B2B never buys in volume", "B2C volumes are always low"],
+            answer: 1,
+            why: "Purchase value, not volume, shows the difference.",
+          },
         ],
         ready: true,
       },
@@ -541,13 +1035,40 @@ export const modules: Module[] = [
         },
         takeaway: "A service is a promise, so you judge it by the experience, not by touching it.",
         points: [
-          "A product is tangible. A service is intangible: no ownership of anything physical (a flight ticket, a Rentomojo sofa).",
-          "Services are IHIP: Intangible, Heterogeneous (never exactly the same twice), Inseparable (made and used at the same time), Perishable (can't be stored; a missed flight is gone).",
-          "Pure services: education, banking, consulting, transport. Add-on services sit on top of a product (a laptop service pack).",
-          "Why study services: about 80% of GDP in rich countries, about 60% in India; huge employment; and recurring revenue (like a Netflix subscription) gives a competitive edge.",
-          "Because you can't see a service, buyers feel more risk and doubt the price and quality.",
-          "Experience attributes: you know if it was good right after (a flight, a class). Credence attributes: you still can't tell even after (surgery, insurance, legal advice).",
-          "Service quality is judged on 5 things (SERVQUAL): reliability, responsiveness, assurance, empathy, tangibles.",
+          "Exchange creates value. Buying a phone creates tangible value; a service creates economic value in an intangible way.",
+          "A service is an economic activity performed by one party for another, with no ownership of the physical elements. A Paris-to-Delhi flight moves you but you don't own the plane; Rentomojo rents furniture to people who move often.",
+          "Pure services: the business only provides services (education, transport, consultancy, hospitality, medical, banking). Add-on services: a service layer on a product (a service pack with a phone or laptop).",
+          "Most services: you pay first, then consume (book the ticket, then fly). Some are consumed first and paid later.",
+          "Servitization: adding services to products. Rolls-Royce sells aircraft engines on 'power by the hour': airlines pay for the hours they use.",
+        ],
+        lists: [
+          {
+            title: "IHIP: four traits of services",
+            items: [
+              "Intangible: you can't touch, see, smell or feel it (unlike a pen).",
+              "Heterogeneous: never exactly the same twice. A great flight doesn't guarantee the next one; a restaurant on a busy weekend isn't the same as on a weekday.",
+              "Inseparable: produced and consumed at the same time, so you must be there (a class, a car service, a dental filling).",
+              "Perishable: can't be stored or inventoried. A missed flight is gone.",
+            ],
+          },
+          {
+            title: "Why study services",
+            items: [
+              "About 80% of GDP in developed economies (US, France); about 60% in India.",
+              "Most jobs are created in services.",
+              "Competitive advantage: firms can't profit from products alone. Services bring recurring revenue (a monthly Netflix subscription).",
+            ],
+          },
+          {
+            title: "How services are judged",
+            items: [
+              "Products are judged on product quality and are rich in search qualities: a quick search lets you decide.",
+              "Services are judged on service quality. SERVQUAL (Zeithaml and Parasuraman) lists 5 dimensions: reliability, responsiveness, assurance, empathy, tangibles.",
+              "Because of IHIP, buyers feel higher risk, feel uncomfortable, and doubt the price and quality. A cycle shop offered servicing at Rs 500, Rs 1,000 or Rs 2,000: is the premium one really worth it?",
+              "Experience attributes: you can judge it during or right after (a flight, a lecture).",
+              "Credence attributes: you still can't judge it even afterwards (complex surgery, dental treatment, legal services, insurance, whether a course will help your career).",
+            ],
+          },
         ],
         worked: {
           problem: "Label each as experience or credence: (a) a flight, (b) a complex surgery, (c) an insurance policy.",
@@ -568,6 +1089,27 @@ export const modules: Module[] = [
             answer: 2,
             why: "You can't judge it even after consuming it, so it is a credence attribute.",
           },
+          {
+            kind: "mcq",
+            q: "Airlines pay Rolls-Royce only for the hours its engines run. This is an example of...",
+            options: ["Impulse buying", "Servitization", "A free good", "Perfect competition"],
+            answer: 1,
+            why: "Adding a service model on top of a product is servitization.",
+          },
+          {
+            kind: "mcq",
+            q: "Your favourite restaurant's pizza tastes different on a busy Saturday. Which trait is this?",
+            options: ["Intangible", "Heterogeneous", "Inseparable", "Perishable"],
+            answer: 1,
+            why: "Services vary from one delivery to the next.",
+          },
+          {
+            kind: "mcq",
+            q: "Products are usually rich in which kind of quality?",
+            options: ["Credence", "Search", "Heterogeneous", "Perishable"],
+            answer: 1,
+            why: "You can evaluate a tangible product with a quick search before buying.",
+          },
         ],
         ready: true,
       },
@@ -582,21 +1124,46 @@ export const modules: Module[] = [
         },
         takeaway: "Companies don't pick the cheapest or the fanciest: they pick the best weighted score.",
         points: [
-          "The 8 steps: 1 problem recognition, 2 general description of need, 3 product specifications, 4 supplier search, 5 analysis of proposals, 6 supplier selection, 7 order routine, 8 post-usage performance review.",
-          "Companies buy only when they have a problem or a need, never on impulse.",
-          "RFI = request for information (check the specs with neutral people). RFQ = request for quote (ask shortlisted suppliers for prices).",
-          "Selection uses critical or key success factors (price, service quality, brand image, flexibility, product quality). Give each a weight (total 100%), rate each supplier 1 to 5, then weight x rating, and add up.",
-          "The best supplier is rarely the cheapest or the dearest.",
-          "Order routine = the contract details: quantities, colours, payment terms, installments.",
-          "Post-usage review is the only step common to B2C and B2B. Happy buyers rebuy.",
+          "Organisational buying behaviour = how B2B firms make purchases. B2C buying is simple (need, compare, read reviews, buy) and can be impulsive; B2B never is.",
+          "The 8 steps: 1 problem recognition, 2 general description of need, 3 product specifications, 4 supplier search, 5 analysis and acquisition of proposals, 6 supplier selection, 7 selection of order routine, 8 post-usage performance review. (Some textbooks list 7 or 9.)",
+          "Why so many steps: few customers, very high purchase value, many people in the decision (the DMU), and a 3-month to 1-year purchase duration.",
+          "Each step builds on the one before: the problem defines the need, and the need defines the specs.",
+          "Post-usage review is the only step common to B2C and B2B. Expectations met: repurchase intention rises. Not met: the process starts again.",
         ],
+        lists: [
+          {
+            title: "The lecture's example, step by step",
+            items: [
+              "1 Problem: engineers (users) complain their laptops are slow with poor battery life. Firms buy only when (a) there is a problem, e.g. unhappy with the current supplier, or (b) there is a need, e.g. new technology.",
+              "2 Need: the engineers ask the purchase department for faster laptops with good battery life. Firms prefer one solution that meets many needs.",
+              "3 Specs: e.g. Intel i7 or above, 13-inch screen for portability, 9+ hours of battery, 16 GB RAM or more. For a big order (250 laptops) they may send an RFI (request for information) to neutral people or other companies to double-check, since the laptops must last 3 to 4 years.",
+              "4 Supplier search: market research finds 15 vendors; the top 4 (HP, Lenovo, Dell, Apple) are shortlisted on ratings, reviews and image.",
+              "5 Proposals: an RFQ (request for quote; some say RFP, request for proposal) goes to the 4. DMU members from finance, HR, engineering and operations study each quote in detail. B2B prices are lower than B2C because of volume, and include service.",
+              "6 Selection: score each supplier on critical / key success factors (CSF / KSF). Each firm picks its own factors and weights (summing to 100%), rates suppliers 1 (very poor) to 5 (top), multiplies weight x rating and adds up.",
+              "7 Order routine: the contract details. E.g. 100 silver, 100 black and 50 rose-coloured laptops, specific software on each batch, 50% paid in cash and 50% in instalments.",
+              "8 Post-usage review: do the new laptops solve the problem? If yes, keep buying from Dell.",
+            ],
+          },
+        ],
+        table: {
+          title: "Quotes and final scores for 250 laptops",
+          head: ["Supplier", "Price per laptop", "Weighted score"],
+          rows: [
+            ["HP", "Rs 65,000 (cheapest)", "4.2"],
+            ["Lenovo", "Rs 69,500", "4.3"],
+            ["Dell", "Rs 72,000", "4.5 (selected)"],
+            ["Apple", "Rs 80,000 (dearest)", "4.1"],
+          ],
+        },
         worked: {
           problem:
-            "Weights: Price 40%, Service 40%, Brand 20%. Supplier A ratings (price 5, service 2, brand 4). Supplier B (price 3, service 5, brand 4). Who wins?",
+            "A cash-rich firm weights price 10%, brand image 20%, service quality 30%, flexibility 10%, product quality 30%. HP is rated price 5, brand 4, service 3, flexibility 5, product 5. What is HP's score, and who wins?",
           steps: [
-            "A: 0.4x5 + 0.4x2 + 0.2x4 = 2.0 + 0.8 + 0.8 = 3.6.",
-            "B: 0.4x3 + 0.4x5 + 0.2x4 = 1.2 + 2.0 + 0.8 = 4.0.",
-            "B wins even though A is cheaper, because service counts heavily.",
+            "Price: 0.10 x 5 = 0.5. Brand: 0.20 x 4 = 0.8. Service: 0.30 x 3 = 0.9.",
+            "Flexibility: 0.10 x 5 = 0.5. Product: 0.30 x 5 = 1.5.",
+            "HP total = 0.5 + 0.8 + 0.9 + 0.5 + 1.5 = 4.2.",
+            "Lenovo scores 4.3, Dell 4.5, Apple 4.1. Dell wins: neither the cheapest (HP) nor the dearest (Apple).",
+            "A rich firm gives price a low weight; another firm would choose different factors and weights.",
           ],
         },
         checks: [
@@ -605,6 +1172,12 @@ export const modules: Module[] = [
             q: "Weights: Price 50%, Quality 50%. A supplier is rated 4 on price and 5 on quality. Weighted score?",
             answer: 4.5,
             why: "0.5x4 + 0.5x5 = 2.0 + 2.5 = 4.5.",
+          },
+          {
+            kind: "num",
+            q: "Weights: price 10%, brand 20%, service 30%, flexibility 10%, product 30%. A supplier is rated 1, 5, 5, 4, 5. Weighted score?",
+            answer: 4.5,
+            why: "0.1 + 1.0 + 1.5 + 0.4 + 1.5 = 4.5.",
           },
           {
             kind: "mcq",
@@ -620,6 +1193,20 @@ export const modules: Module[] = [
             answer: 2,
             why: "Everyone reviews how the purchase worked out.",
           },
+          {
+            kind: "mcq",
+            q: "An RFI is usually sent to...",
+            options: ["The shortlisted suppliers, for prices", "Neutral people or other companies, to check the specs", "The CEO, for approval", "Customers, for reviews"],
+            answer: 1,
+            why: "RFI double-checks specifications. Prices come later through the RFQ.",
+          },
+          {
+            kind: "mcq",
+            q: "Payment terms and colour split for 250 laptops are fixed in which step?",
+            options: ["Product specifications", "Supplier search", "Selection of order routine", "Post-usage review"],
+            answer: 2,
+            why: "The order routine holds the contract details.",
+          },
         ],
         ready: true,
       },
@@ -634,14 +1221,29 @@ export const modules: Module[] = [
         },
         takeaway: "The more expensive and unfamiliar the buy, the more steps you need.",
         points: [
-          "Straight rebuy: cheap and/or bought often (pens, office supplies, 30 more laptops from the same vendor). Skip to steps 7 and 8 (or 6, 7, 8).",
-          "New task: expensive and bought for the first time (250 laptops from a new vendor, photocopiers). Do all 8 steps.",
-          "Modified rebuy: same product but with changes (add software, a logo). It depends on cost: if the change is costly, do all the steps.",
-          "A new task becomes a straight rebuy once you simply reorder from the same supplier.",
+          "All 8 steps take a lot of time, so how many you do depends on the buying situation.",
+          "Straight rebuy: inexpensive and/or bought frequently (pens, office supplies, consumables). Just do steps 7 and 8, or 6 to 8.",
+          "'Bought frequently' can include expensive items: after the 250 laptops arrive, ordering 30 more from the same vendor within 2 to 3 months is a straight rebuy.",
+          "New task: expensive AND bought for the first time (250 laptops from a new vendor, several photocopying machines). Do all 8 steps.",
+          "Modified rebuy: the same product with modifications (new software, a printed logo). The existing supplier, or a third party working with it, may do it. Whether you do all 8 steps depends on the cost of the changes; if it is high, you usually do.",
         ],
+        table: {
+          title: "Three buying situations",
+          head: ["Situation", "When", "Steps"],
+          rows: [
+            ["Straight rebuy", "Inexpensive and/or bought frequently", "7 and 8 (or 6 to 8)"],
+            ["Modified rebuy", "Same product, with changes", "Depends on the cost of the changes"],
+            ["New task", "Expensive and bought for the first time", "All 8"],
+          ],
+        },
         worked: {
-          problem: "Classify: (a) ordering 200 more of the same hoodies, (b) ordering 10,000 hoodies for the first time, (c) same hoodies but with a custom logo.",
-          steps: ["(a) Straight rebuy.", "(b) New task.", "(c) Modified rebuy."],
+          problem:
+            "IIT Madras orders Paradox hoodies at about Rs 500 each. Classify: (a) the first 10,000 hoodies, (b) 200 more of the same, (c) the same hoodies with the logo and your name printed at Rs 50 to 60 extra each.",
+          steps: [
+            "(a) New task: a big, first-time order. All 8 steps.",
+            "(b) Straight rebuy: just place the order.",
+            "(c) Modified rebuy: Rs 50 x 10,000 = Rs 5 lakh extra, and the current vendor may not be able to print. A big cost, so likely all 8 steps.",
+          ],
         },
         checks: [
           {
@@ -658,6 +1260,19 @@ export const modules: Module[] = [
             answer: 2,
             why: "A new task goes through all eight steps.",
           },
+          {
+            kind: "num",
+            q: "Printing a logo costs Rs 50 extra per hoodie on 10000 hoodies. Extra cost in lakh rupees?",
+            answer: 5,
+            why: "50 x 10000 = 500000 = 5 lakh. A cost this size usually means doing all the steps.",
+          },
+          {
+            kind: "mcq",
+            q: "A firm adds 30 laptops to last month's order of 250 from the same vendor. This is...",
+            options: ["New task", "Modified rebuy", "Straight rebuy", "Not a B2B purchase"],
+            answer: 2,
+            why: "Same product, same vendor, bought again soon: a straight rebuy.",
+          },
         ],
         ready: true,
       },
@@ -672,15 +1287,30 @@ export const modules: Module[] = [
         },
         takeaway: "Nobody buys big alone: win the team, and get past the gatekeeper.",
         points: [
-          "DMU = Decision Making Unit, also called the buying center (or buying and usage center). Typically 5 to 15 people from finance, HR, quality, operations, engineering.",
-          "Why a group? The value is huge and a wrong choice has serious consequences.",
-          "Users: use the product and spot the problem (the engineers with slow laptops).",
-          "Initiators: start the buying process (a supervisor or the purchase department).",
-          "Gatekeepers: control who gets access to the DMU (security, or finance cutting anything above budget, or quality dropping weak suppliers).",
-          "Influencers: senior people (heads of department, directors) who debate and recommend.",
-          "Decision maker: the final authority who signs (CEO, chief purchase officer). They rarely decide alone.",
-          "One person can play several roles, especially in small firms.",
-          "Spillover (negative domino effect): a bad supplier choice hurts the buyer AND the buyer's own customers.",
+          "DMU = Decision Making Unit, also called the buying center, or the buying and usage center (BUC). Typically 5 to 15 people from operations, finance, HR, quality and engineering: more in big firms, fewer in small ones.",
+          "Why a group? B2B purchase value runs to millions or billions, and a wrong choice has serious consequences.",
+          "One person can play several roles, especially in small firms (the purchase department can be both initiator and gatekeeper).",
+          "Recommended viewing from the lecture: the 'Buying center song' by Greg Rich on YouTube.",
+        ],
+        lists: [
+          {
+            title: "The roles",
+            items: [
+              "Users: use the product or service, spot the problem and specify needs (the engineers with slow laptops).",
+              "Initiators: take the problem further (the engineers' supervisor or manager, or the purchase department).",
+              "Gatekeepers: control access to the DMU. Sellers chase the few B2B customers, so gatekeepers keep random sellers out. Security checking ID cards at IIT Madras; finance filtering out any laptop above Rs 70,000; quality allowing only top-tier vendors.",
+              "Influencers: senior people close to the decision maker (heads of department, directors, VPs). They debate: finance says anything above Rs 70,000 isn't feasible, operations says a cheaper laptop will bring the same problem back. Then they recommend a top 1, 2, 3.",
+              "Decision maker: the final authority who signs (CEO, chief purchase officer, C-suite, or a committee where power is shared). They can decide alone but rarely do.",
+            ],
+          },
+          {
+            title: "Negative inheritance of domino effect (spillover)",
+            items: [
+              "B2C: a defective phone hurts you, and maybe your family.",
+              "B2B: a wrong supplier hurts the business customer AND its clients. A failure upstream spreads through the whole downstream chain.",
+              "That is why B2B decisions get so much scrutiny. (This returns in service failure and recovery.)",
+            ],
+          },
         ],
         worked: {
           problem:
@@ -715,6 +1345,20 @@ export const modules: Module[] = [
             answer: 1,
             why: "The decision making unit is the buying center.",
           },
+          {
+            kind: "mcq",
+            q: "A bad component supplier causes a car maker's cars to fail, upsetting its dealers and drivers. This is...",
+            options: ["Jilting impact", "Negative inheritance of domino effect", "Impulse buying", "Economies of scope"],
+            answer: 1,
+            why: "An upstream failure spills over to everyone downstream.",
+          },
+          {
+            kind: "mcq",
+            q: "Heads of department who debate the options and recommend a shortlist are...",
+            options: ["Users", "Gatekeepers", "Influencers", "Initiators"],
+            answer: 2,
+            why: "Influencers are senior people who discuss, assess and recommend.",
+          },
         ],
         ready: true,
       },
@@ -726,21 +1370,26 @@ export type Card = { id: string; front: string; definition: string; remember: st
 
 /** Plain, simple definitions shown on the back of each flashcard. */
 const definitions: Record<string, string> = {
+  "economics-intro":
+    "Economics is the science of constrained choices: allocating scarce resources to meet unlimited wants. Economic goods are scarce; free goods (air) have enough for everyone.",
   "needs-wants": "A need is essential to survive. A want makes life nicer. A desire is a want you can't afford. Demand is a want you can and will pay for.",
-  scarcity: "Scarcity means we want more than there is. Economics is how we choose when we can't have everything.",
-  "micro-macro": "Micro studies single people and businesses. Macro studies the whole economy: GDP, inflation and jobs.",
+  scarcity:
+    "Scarcity means wants exceed the resources available. Its three causes: demand-induced (demand rises), supply-induced (supply falls) and structural (unequal access).",
+  "micro-macro": "Micro studies single people and businesses (bottom-up). Macro studies the whole economy: GDP, inflation and jobs (top-down).",
   utility: "Utility is the satisfaction you get from something. Marginal utility is the extra satisfaction from one more unit, and it shrinks the more you have.",
   rationality: "A rational choice weighs benefit against cost. Opportunity cost is the value of the best option you gave up.",
-  specialization: "Specialisation means each person focuses on one task. The four sectors are primary (raw materials), secondary (making things), tertiary (services) and quaternary (knowledge and research).",
+  specialization:
+    "Specialisation (division of labour) means each person focuses on one task. The four sectors are primary (raw materials), secondary (making things, utilities), tertiary (services) and quaternary (R&D, education, public sector).",
   markets: "A market is where buyers and sellers meet. Many sellers is perfect competition, a few is oligopoly, one is monopoly.",
-  "demand-supply-laws": "Law of demand: when price rises, quantity demanded falls. Law of supply: when price rises, quantity supplied rises.",
-  equilibrium: "Equilibrium is the price where quantity demanded equals quantity supplied. Above it there is a surplus; below it, a shortage.",
+  "demand-supply-laws": "Law of demand: when price rises, quantity demanded falls. Law of supply: when price rises, quantity supplied rises. Both assume other things stay the same.",
+  equilibrium:
+    "Equilibrium is the price where quantity demanded equals quantity supplied. A price change moves you along a curve; anything else (income, tastes, input costs) shifts the curve.",
   "demand-elasticity": "Demand elasticity = % change in quantity divided by % change in price. Above 1 is elastic, below 1 is inelastic.",
   "supply-elasticity": "Supply elasticity = % change in quantity supplied divided by % change in price. Economies of scale: cost per unit falls as output rises.",
   "business-basics": "A customer pays, a consumer uses. Marketing creates awareness (cash out), sales brings money in. Profit = selling price minus cost price.",
-  "b2c-b2b": "B2C: a business sells to individuals. B2B: a business sells to another business.",
+  "b2c-b2b": "B2C: a business sells to individuals. B2B: a business sells to another business, with fewer customers, higher value and a group decision.",
   services: "A service is intangible, not owned, and made and used at the same time. IHIP: intangible, heterogeneous, inseparable, perishable.",
-  "org-buying": "Organisational buying is how a company purchases: eight steps, from problem recognition to post-usage review.",
+  "org-buying": "Organisational buying is how a company purchases: eight steps, from problem recognition to post-usage review, with suppliers chosen by weighted score.",
   "b2b-situations": "Straight rebuy: reorder routine items. Modified rebuy: reorder with changes. New task: a first-time, expensive purchase.",
   "buying-dmu": "The DMU (buying center) is the group that decides a company purchase: users, initiators, gatekeepers, influencers and the decision maker.",
 };
