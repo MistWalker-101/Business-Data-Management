@@ -1,4 +1,4 @@
-# BDM Studio
+# Business Data Management
 
 **Think like an economist.** A study site for *Business Data Management* (BSMS2001) in the IIT Madras BS in Data Science and Applications, built for engineers who want the ideas in plain words.
 
@@ -15,7 +15,7 @@ Phase 1 covers lectures **L1.1 to L3.6**: economics foundations, demand and supp
 - **Check-yourself questions** after every lesson, with instant feedback and explanations.
 - **Flashcards** with plain definitions, and a **progress page** with a readiness score.
 - **Fits any screen.** The middle fills the width next to the side bar. Wide screens get two-column lessons, and large or high-resolution displays get a proportionally larger type scale.
-- **Light, dark and reading themes.** The site follows your system setting until you pick one. Reading mode is warm paper with larger serif text in a narrower column.
+- **Light, dark and reading themes.** The site follows your system setting until you pick one. Reading mode is warm paper with larger serif text.
 
 Progress is saved in your browser (localStorage) only. There are no accounts and no server.
 
@@ -52,16 +52,20 @@ app/
   flashcards/         Flashcards page
   progress/           Progress and readiness page
   layout.tsx          Page frame and the script that sets the theme before paint
+  not-found.tsx       Friendly 404 page
 components/
   Lesson.tsx          Renders one lesson
   LessonNav.tsx       Previous / Next buttons at the bottom of a lesson
   Shell.tsx           Header, menu button, page frame and footer
+  NavLinks.tsx        Welcome / Flashcards / Progress links
   WelcomeProgress.tsx Progress card on the welcome page
   CourseIntro.tsx     About-the-course intro (from the official course page)
   SideBar.tsx         Lesson side bar: current lesson and done marks
   ThemeToggle.tsx     Light / dark / reading switch
   Rich.tsx            Bold and highlight markup for lesson text
   Quiz.tsx            Check-yourself questions
+  Flashcards.tsx      The flashcard deck
+  ProgressView.tsx    The detailed progress page
   sandbox/            Interactive charts
 lib/
   content.ts          All lesson content, questions and flashcards

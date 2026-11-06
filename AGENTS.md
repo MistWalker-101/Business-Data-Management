@@ -8,7 +8,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# Agent guide: BDM Studio
+# Agent guide: Business Data Management
 
 A static Next.js study site for the IIT Madras course *Business Data Management* (BSMS2001). It covers lectures L1.1 to L3.6. See `README.md` for features and setup.
 

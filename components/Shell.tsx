@@ -32,6 +32,12 @@ export default function Shell({ items, children }: { items: LessonLink[]; childr
 
   return (
     <>
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-background print:hidden"
+      >
+        Skip to content
+      </a>
       <header className="sticky top-0 z-40 h-[var(--header-h)] print:hidden">
         <div className="mx-auto h-full max-w-[110rem] px-2 pb-1 pt-2 sm:px-4">
         <nav
@@ -83,7 +89,7 @@ export default function Shell({ items, children }: { items: LessonLink[]; childr
 
       <div className="mx-auto grid w-full max-w-[110rem] flex-1 grid-cols-1 min-[900px]:grid-cols-[14.5rem_minmax(0,1fr)] min-[1200px]:grid-cols-[16rem_minmax(0,1fr)]">
         <SideBar items={items} open={open} onNavigate={() => setOpen(false)} />
-        <main className="w-full min-w-0 px-4 py-8 sm:px-6 min-[1200px]:px-10 2xl:px-14">{children}</main>
+        <main id="content" tabIndex={-1} className="w-full min-w-0 px-4 py-8 outline-none sm:px-6 min-[1200px]:px-10 2xl:px-14">{children}</main>
       </div>
 
       <footer className="border-t border-border px-4 py-6 text-center text-xs text-muted">
