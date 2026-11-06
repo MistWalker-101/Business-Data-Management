@@ -74,7 +74,7 @@ export default function Home() {
             One lesson per page. Pick one here or in the side bar, then use Next at the bottom to carry on.
           </p>
         </div>
-        <div className="grid items-start gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))]">
+        <div className="space-y-4">
           {modules.map((m) => (
             <div key={m.id} className="rounded-xl border border-border bg-panel p-5">
               <div className="font-mono text-xs text-accent">MODULE {m.id}</div>

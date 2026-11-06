@@ -22,7 +22,7 @@ export default function ProgressView() {
         </div>
       </div>
 
-      <div className="grid items-start gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))]">
+      <div className="space-y-6">
       {modules.map((m) => (
         <div key={m.id} className="rounded-lg border border-border bg-panel p-4">
           <h2 className="font-semibold mb-2">
