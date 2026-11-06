@@ -3,6 +3,7 @@ import Quiz from "@/components/Quiz";
 import DoneButton from "@/components/DoneButton";
 import DoneMark from "@/components/DoneMark";
 import Sandbox from "@/components/sandbox/Sandbox";
+import Rich from "@/components/Rich";
 import type { Topic } from "@/lib/content";
 
 /** One lesson, rendered as a section of the single scrolling page. Its id is the jump target. */
@@ -37,7 +38,9 @@ export default function Lesson({ t }: { t: Topic }) {
           )}
           <ul className="list-disc pl-5 space-y-3 text-base leading-relaxed">
             {t.points?.map((p, i) => (
-              <li key={i}>{p}</li>
+              <li key={i}>
+                <Rich text={p} label />
+              </li>
             ))}
           </ul>
           {t.lists?.map((l) => (
@@ -45,7 +48,9 @@ export default function Lesson({ t }: { t: Topic }) {
               <h4 className="font-mono text-xs text-accent mb-2 uppercase">{l.title}</h4>
               <ul className="list-disc pl-5 space-y-2 text-sm leading-relaxed">
                 {l.items.map((it, i) => (
-                  <li key={i}>{it}</li>
+                  <li key={i}>
+                    <Rich text={it} label />
+                  </li>
                 ))}
               </ul>
             </div>
@@ -69,7 +74,7 @@ export default function Lesson({ t }: { t: Topic }) {
                       <tr key={i} className="border-b border-border last:border-0 align-top">
                         {r.map((c, j) => (
                           <td key={j} className={`px-4 py-2 ${j === 0 ? "font-medium" : "text-muted"} min-w-32`}>
-                            {c}
+                            <Rich text={c} />
                           </td>
                         ))}
                       </tr>
@@ -85,7 +90,9 @@ export default function Lesson({ t }: { t: Topic }) {
               <p className="font-medium">{t.worked.problem}</p>
               <ol className="mt-2 list-decimal pl-5 space-y-1 text-muted">
                 {t.worked.steps.map((s, i) => (
-                  <li key={i}>{s}</li>
+                  <li key={i}>
+                    <Rich text={s} />
+                  </li>
                 ))}
               </ol>
             </div>
@@ -94,7 +101,9 @@ export default function Lesson({ t }: { t: Topic }) {
           {t.takeaway && (
             <div className="rounded-lg border border-accent bg-panel p-5 text-center">
               <div className="font-mono text-xs text-accent mb-1">IN ONE LINE</div>
-              <p className="text-xl font-semibold">{t.takeaway}</p>
+              <p className="text-xl font-semibold">
+                <Rich text={t.takeaway} />
+              </p>
             </div>
           )}
           {t.checks && (
