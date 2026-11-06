@@ -60,10 +60,9 @@ export default function Home() {
         </dl>
       </section>
 
-      <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] xl:items-start">
-        <WelcomeProgress />
-        <CourseIntro />
-      </div>
+      <WelcomeProgress />
+
+      <CourseIntro />
 
       <section aria-labelledby="lessons-heading" className="space-y-4">
         <div>
