@@ -1,8 +1,12 @@
-import Link from "next/link";
-import DoneMark from "@/components/DoneMark";
+import Lesson from "@/components/Lesson";
+import LessonBar from "@/components/LessonBar";
 import { modules } from "@/lib/content";
 
 export default function Home() {
+  const items = modules.flatMap((m) =>
+    m.topics.map((t) => ({ id: t.id, title: t.title, lecture: t.lecture, module: m.id })),
+  );
+
   return (
     <div className="space-y-8">
       <section>
@@ -13,31 +17,21 @@ export default function Home() {
         </p>
         <p className="mt-2 font-mono text-xs text-accent">Phase 1: lectures L1.1 to L3.6 (DMU)</p>
       </section>
-      <div className="grid gap-4">
-        {modules.map((m) => (
-          <div key={m.id} className="rounded-lg border border-border bg-panel p-5">
-            <h2 className="text-lg font-semibold">
-              Module {m.id}: {m.title}
-            </h2>
-            <p className="text-sm text-muted mb-3">{m.blurb}</p>
-            <ul className="grid gap-1 sm:grid-cols-2">
-              {m.topics.map((t) => (
-                <li key={t.id}>
-                  <Link href={`/module/${m.id}/${t.id}`} className="text-sm hover:text-accent">
-                    {t.title}
-                    <DoneMark topicId={t.id} />
-                    <span className="font-mono text-xs text-muted">
-                      {" "}
-                      {t.lecture}
-                      {t.ready ? "" : " · soon"}
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+
+      <LessonBar items={items} />
+
+      {modules.map((m) => (
+        <div key={m.id} className="space-y-8">
+          <div className="rounded-lg border border-border bg-panel p-5">
+            <div className="font-mono text-xs text-accent">MODULE {m.id}</div>
+            <h2 className="text-xl font-semibold">{m.title}</h2>
+            <p className="text-sm text-muted">{m.blurb}</p>
           </div>
-        ))}
-      </div>
+          {m.topics.map((t) => (
+            <Lesson key={t.id} t={t} />
+          ))}
+        </div>
+      ))}
     </div>
   );
 }

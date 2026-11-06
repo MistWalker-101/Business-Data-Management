@@ -36,7 +36,7 @@ export default function ProgressView() {
               const s = p.scores[t.id];
               return (
                 <li key={t.id} className="flex justify-between gap-3">
-                  <Link href={`/module/${m.id}/${t.id}`} className="hover:text-accent">
+                  <Link href={`/#${t.id}`} className="hover:text-accent">
                     {p.done[t.id] ? "✓ " : "○ "}
                     {t.title}
                   </Link>

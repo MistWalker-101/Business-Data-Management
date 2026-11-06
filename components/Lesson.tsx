@@ -1,29 +1,25 @@
-import Link from "next/link";
-import { notFound } from "next/navigation";
 import OneLiner from "@/components/OneLiner";
 import Quiz from "@/components/Quiz";
 import DoneButton from "@/components/DoneButton";
+import DoneMark from "@/components/DoneMark";
 import Sandbox from "@/components/sandbox/Sandbox";
-import { findModule, findTopic, modules } from "@/lib/content";
+import type { Topic } from "@/lib/content";
 
-export function generateStaticParams() {
-  return modules.flatMap((m) => m.topics.map((t) => ({ id: m.id, topic: t.id })));
-}
-
-export default async function TopicPage({ params }: { params: Promise<{ id: string; topic: string }> }) {
-  const { id, topic } = await params;
-  const m = findModule(id);
-  const t = m && findTopic(m, topic);
-  if (!m || !t) notFound();
-
+/** One lesson, rendered as a section of the single scrolling page. Its id is the jump target. */
+export default function Lesson({ t }: { t: Topic }) {
   return (
-    <article className="space-y-6">
+    <section
+      id={t.id}
+      data-lesson
+      className="space-y-6 border-t border-border pt-8"
+      style={{ scrollMarginTop: "calc(var(--header-h, 56px) + var(--bar-h, 48px) + 12px)" }}
+    >
       <div>
-        <Link href="/" className="font-mono text-xs text-muted hover:text-accent">
-          ← Module {m.id}: {m.title}
-        </Link>
-        <h1 className="mt-1 text-2xl font-semibold">{t.title}</h1>
         <p className="font-mono text-xs text-muted">Transcript {t.lecture}</p>
+        <h3 className="mt-1 text-2xl font-semibold">
+          {t.title}
+          <DoneMark topicId={t.id} />
+        </h3>
         <p className="mt-2 text-muted">{t.summary}</p>
       </div>
       {!t.ready ? (
@@ -63,14 +59,14 @@ export default async function TopicPage({ params }: { params: Promise<{ id: stri
             </div>
           )}
           {t.checks && (
-            <section>
-              <h2 className="font-semibold mb-3">Check yourself</h2>
+            <div>
+              <h4 className="font-semibold mb-3">Check yourself</h4>
               <Quiz questions={t.checks} scoreId={t.id} />
-            </section>
+            </div>
           )}
           <DoneButton topicId={t.id} />
         </>
       )}
-    </article>
+    </section>
   );
 }

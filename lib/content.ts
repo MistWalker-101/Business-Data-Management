@@ -722,9 +722,6 @@ export const modules: Module[] = [
   },
 ];
 
-export const findModule = (id: string) => modules.find((m) => m.id === id);
-export const findTopic = (m: Module, id: string) => m.topics.find((t) => t.id === id);
-
 export type Card = { id: string; front: string; definition: string; remember: string };
 
 /** Plain, simple definitions shown on the back of each flashcard. */
