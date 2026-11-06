@@ -58,7 +58,30 @@ export default function Lesson({ t }: { t: Topic }) {
           {t.table && (
             <div className="rounded-lg border border-border bg-panel">
               <h4 className="font-mono text-xs text-accent uppercase px-4 pt-4 pb-2">{t.table.title}</h4>
-              <div className="overflow-x-auto">
+              {/* Phone: one card per row, each value labelled with its column */}
+              <div className="space-y-2 px-3 pb-3 sm:hidden">
+                {t.table.rows.map((r, i) => (
+                  <div key={i} className="rounded-md border border-border bg-background/40 p-3 text-sm">
+                    <div className="mb-1.5 font-semibold">
+                      <Rich text={r[0]} />
+                    </div>
+                    <dl className="space-y-1">
+                      {r.slice(1).map((c, j) => (
+                        <div key={j} className="flex gap-2">
+                          <dt className="w-20 shrink-0 font-mono text-[11px] uppercase leading-5 text-accent">
+                            {t.table!.head[j + 1]}
+                          </dt>
+                          <dd className="min-w-0 flex-1 text-muted">
+                            <Rich text={c} />
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+              {/* Wider screens: the real table */}
+              <div className="hidden overflow-x-auto sm:block">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-border text-left">

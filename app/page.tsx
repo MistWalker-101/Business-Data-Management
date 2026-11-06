@@ -4,7 +4,7 @@ import { modules } from "@/lib/content";
 
 export default function Home() {
   const items = modules.flatMap((m) =>
-    m.topics.map((t) => ({ id: t.id, title: t.title, lecture: t.lecture, module: m.id })),
+    m.topics.map((t) => ({ id: t.id, title: t.title, lecture: t.lecture, module: m.id, moduleTitle: m.title })),
   );
 
   return (
@@ -15,7 +15,12 @@ export default function Home() {
           Business Data Management for engineers: constraints, trade-offs and incentives, explained in plain words with
           everyday one-liners you will actually remember.
         </p>
-        <p className="mt-2 font-mono text-xs text-accent">Phase 1: lectures L1.1 to L3.6 (DMU)</p>
+        <p className="mt-3 font-mono text-xs text-accent">
+          <span className="whitespace-nowrap">Phase 1</span> ·{" "}
+          <span className="whitespace-nowrap">Lectures L1.1 to L3.6</span> ·{" "}
+          <span className="whitespace-nowrap">{items.length} lessons</span>
+        </p>
+        <p className="mt-1 text-xs text-muted">Economics foundations, demand and supply, and how businesses buy.</p>
       </section>
 
       <LessonBar items={items} />

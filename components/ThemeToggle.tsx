@@ -11,9 +11,14 @@ export default function ThemeToggle() {
     <button
       onClick={toggle}
       aria-label="Toggle light/dark theme"
-      className="rounded border border-border px-2 py-1 font-mono text-xs text-muted hover:text-foreground"
+      title="Toggle light/dark theme"
+      className="grid h-8 w-8 shrink-0 place-items-center rounded border border-border text-muted hover:text-foreground"
     >
-      theme
+      {/* Half-filled circle: reads as "theme" in both modes. */}
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+      </svg>
     </button>
   );
 }
