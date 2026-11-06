@@ -1,7 +1,22 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/*
+ * Three themes, chosen with data-theme on <html> (set before paint by the script in layout.tsx):
+ *   light    the default colours below
+ *   dark     the dark palette
+ *   reading  warm paper, serif text, a narrower and slightly larger column
+ * With no saved choice the system light/dark setting decides. Components use the tokens
+ * (bg-panel, text-muted, text-accent, border-border ...), so every theme works everywhere.
+ */
 :root {
+  color-scheme: light;
+  --header-h: 3.5rem;
+  /* Type scale: 16px up to a 1512px-wide window, then growing gently on larger or higher-resolution screens
+     (about 18px at 1920 wide, 22px at 2560, capped at 24px). Everything is rem-based, so the whole UI follows. */
+  --fluid-rem: clamp(100%, calc(100% + (100vw - 94.5rem) * 0.006), 150%);
+  font-size: var(--fluid-rem);
+  --font-reading: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --background: #fafaf9;
   --foreground: #1c1917;
   --panel: #ffffff;
@@ -11,7 +26,8 @@
   --love: #e11d48;
   --cafe: #b45309;
 }
-.dark {
+:root[data-theme="dark"] {
+  color-scheme: dark;
   --background: #0b0f14;
   --foreground: #e6edf3;
   --panel: #121820;
@@ -20,6 +36,32 @@
   --accent: #2dd4bf;
   --love: #fb7185;
   --cafe: #fbbf24;
+}
+/* Same dark palette when scripts are off and the system prefers dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --background: #0b0f14;
+    --foreground: #e6edf3;
+    --panel: #121820;
+    --border: #243040;
+    --muted: #8b98a8;
+    --accent: #2dd4bf;
+    --love: #fb7185;
+    --cafe: #fbbf24;
+  }
+}
+/* Paper palette from the System Commands book, with its rust accent swapped for BDM's teal. */
+:root[data-theme="reading"] {
+  color-scheme: light;
+  --background: #f4ecd8;
+  --foreground: #3b3226;
+  --panel: #fbf5e4;
+  --border: #decfae;
+  --muted: #6d6050;
+  --accent: #0d655d;
+  --love: #b4233f;
+  --cafe: #9a4507;
 }
 
 @theme inline {
@@ -39,4 +81,28 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Reading mode: 12.5% larger than the other themes (the fluid scale still applies), serif text, roomier lines. */
+:root[data-theme="reading"] {
+  font-size: calc(var(--fluid-rem) * 1.125);
+}
+:root[data-theme="reading"] body {
+  font-family: var(--font-reading);
+}
+:root[data-theme="reading"] main :is(p, li, dd, td) {
+  line-height: 1.8;
+}
+
+/* Short landscape phones: a slimmer header leaves room to read. */
+@media (max-height: 480px) and (orientation: landscape) {
+  :root {
+    --header-h: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

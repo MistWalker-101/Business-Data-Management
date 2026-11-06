@@ -6,14 +6,16 @@ Phase 1 covers lectures **L1.1 to L3.6**: economics foundations, demand and supp
 
 ## Features
 
-- **One scrolling page of lessons.** All 18 lessons in order, with a sticky row of lesson labels that jumps to each one and highlights the lesson you're reading.
+- **One lesson per page.** All 18 lessons in order. Move on with the side bar (a menu drawer on phones) or the Previous / Next buttons at the bottom of each lesson. The side bar highlights where you are and ticks the lessons you've finished.
+- **A welcome page** with the course heading, your progress (readiness score and a button to your next lesson) and an introduction to BSMS2001 based on the official course page.
 - **Notes that stand out.** Key terms are bold and the idea to remember is highlighted.
 - **Two everyday one-liners per lesson** (a relationship angle and a cafe angle), an engineer's view, a worked example and a one-line takeaway.
 - **Comparison tables** for things like the five types of elasticity and the B2C vs B2B differences.
 - **Interactive sandboxes** for supply and demand, elasticity and revenue, and marginal utility.
 - **Check-yourself questions** after every lesson, with instant feedback and explanations.
 - **Flashcards** with plain definitions, and a **progress page** with a readiness score.
-- **Dark and light themes.**
+- **Fits any screen.** The middle fills the width next to the side bar. Wide screens get two-column lessons, and large or high-resolution displays get a proportionally larger type scale.
+- **Light, dark and reading themes.** The site follows your system setting until you pick one. Reading mode is warm paper with larger serif text in a narrower column.
 
 Progress is saved in your browser (localStorage) only. There are no accounts and no server.
 
@@ -45,19 +47,29 @@ Then open http://localhost:3000.
 
 ```
 app/
-  page.tsx            Home: every lesson on one page
+  page.tsx            Welcome page: heading, progress, course intro, lesson list
+  lesson/[id]/        One page per lesson
   flashcards/         Flashcards page
   progress/           Progress and readiness page
-  layout.tsx          Header, navigation and theme
+  layout.tsx          Page frame and the script that sets the theme before paint
 components/
   Lesson.tsx          Renders one lesson
-  LessonBar.tsx       Sticky lesson labels that jump and highlight
+  LessonNav.tsx       Previous / Next buttons at the bottom of a lesson
+  Shell.tsx           Header, menu button, page frame and footer
+  WelcomeProgress.tsx Progress card on the welcome page
+  CourseIntro.tsx     About-the-course intro (from the official course page)
+  SideBar.tsx         Lesson side bar: current lesson and done marks
+  ThemeToggle.tsx     Light / dark / reading switch
   Rich.tsx            Bold and highlight markup for lesson text
   Quiz.tsx            Check-yourself questions
   sandbox/            Interactive charts
 lib/
   content.ts          All lesson content, questions and flashcards
   progress.ts         Progress saved in localStorage
+  lessons.ts          Lessons in reading order (Previous / Next and the side bar follow it)
+  routes.ts           lessonHref(): the URL of a lesson
+  readiness.ts        Readiness numbers shared by the welcome and progress pages
+  theme.ts            Theme choice (light, dark, reading)
 ```
 
 ## Editing the notes
@@ -87,4 +99,4 @@ Because it is a static export, `npm run build` also produces a plain `out/` fold
 
 ## Credits
 
-Content is based on the BSMS2001 Business Data Management lecture transcripts from the IIT Madras BS programme. This is an unofficial personal study aid, not affiliated with or endorsed by IIT Madras.
+Created by **Jashvanth J**. Content is based on the BSMS2001 Business Data Management lecture transcripts from the IIT Madras BS programme, and the course introduction on the welcome page follows the [official course page](https://study.iitm.ac.in/ds/course_pages/BSMS2001.html). This is an unofficial personal study aid, not affiliated with or endorsed by IIT Madras.

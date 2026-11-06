@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const links = [
-  { href: "/", label: "Modules", match: (p: string) => p === "/" || p.startsWith("/module") },
+  { href: "/", label: "Welcome", match: (p: string) => p === "/" },
   { href: "/flashcards", label: "Flashcards", match: (p: string) => p.startsWith("/flashcards") },
   { href: "/progress", label: "Progress", match: (p: string) => p.startsWith("/progress") },
 ];
 
-export default function NavLinks() {
+export default function NavLinks({ onNavigate }: { onNavigate?: () => void } = {}) {
   const path = usePathname();
   return (
     <>
@@ -19,6 +19,7 @@ export default function NavLinks() {
           <Link
             key={l.href}
             href={l.href}
+            onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={`rounded px-1.5 sm:px-2 py-1 transition-colors ${
               active
