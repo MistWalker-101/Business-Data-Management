@@ -21,9 +21,13 @@ A static Next.js study site for the IIT Madras course *Business Data Management*
 ## How the site is built
 
 - `next.config.ts` sets `output: "export"`. There is no server: no API routes, no server actions, no runtime data fetching.
-- The home page (`app/page.tsx`) renders every lesson on one scrolling page. Each lesson is a `<section id={topic.id} data-lesson>`, and `components/LessonBar.tsx` uses those ids to jump and highlight. Links to a lesson use `/#<topic-id>`.
+- Each lesson is its own page at `/lesson/<topic-id>` (`app/lesson/[id]/page.tsx`). It is prebuilt with `generateStaticParams` and `dynamicParams = false`, which a static export needs, so a new topic only needs an entry in `lib/content.ts`. Always link with `lessonHref(id)` from `lib/routes.ts`, never a hash link. Previous / Next (`components/LessonNav.tsx`) follow the order in `lib/lessons.ts`, and `components/SideBar.tsx` highlights the lesson for the current route. The home page is the welcome page with a lesson list.
 - Progress (done marks, quiz scores, flashcard levels) lives in localStorage under `bdm-progress-v1` (`lib/progress.ts`). Changing its shape needs a new key or a migration.
-- Colours are CSS variables in `app/globals.css` with a `.dark` variant. Use the Tailwind tokens (`text-muted`, `bg-panel`, `text-accent`, `border-border`) instead of raw colours, so both themes work.
+- There are three themes: light, dark and reading. `<html data-theme>` selects one. The inline script in `app/layout.tsx` sets it before paint (saved choice in localStorage `theme`, otherwise the system light/dark setting), and `components/ThemeToggle.tsx` + `lib/theme.ts` change it.
+- Colours are CSS variables in `app/globals.css`, one set per theme. Use the Tailwind tokens (`text-muted`, `bg-panel`, `text-accent`, `border-border`) instead of raw colours or `dark:` variants, so all three themes work. A new token needs a value in all three sets. Check text contrast (4.5:1) in each theme.
+- The type scale is fluid: the root font size is 16px up to a 1512px-wide window and grows gently on larger screens (`--fluid-rem` in `globals.css`). Reading mode is 12.5% larger again and uses a serif body. Size text and spacing in `rem`/Tailwind units, never `px`, so the whole UI follows.
+- The middle column fills the width the side bar leaves (up to `110rem`); don't add fixed `max-w` caps to pages. Use the room instead: lessons, the welcome page and quizzes go two-column from `xl` (1280px), card lists use `repeat(auto-fit, minmax(min(100%, Nrem), 1fr))`, and the comparison table picks cards or a table with a container query (`@container` / `@2xl:`), not the screen width.
+- `components/Shell.tsx` owns the header and the phone drawer; `components/SideBar.tsx` is the lesson list. The side bar is a sticky column from 900px up and a drawer below that. Header height is the `--header-h` CSS variable: sticky offsets use it, so don't hard-code 56px.
 
 ## Content
 
@@ -32,6 +36,7 @@ All lesson content is in `lib/content.ts`.
 - A `Topic` has `summary`, `oneLiner` (love and cafe), `points`, optional `lists` and `table`, `worked`, `takeaway` and `checks`.
 - Notes must come from the lecture transcripts. Don't invent facts, numbers or examples. Where a lecture gives a specific example (the 250-laptop supplier scores, the hybrid-wheat case), use it as given.
 - Write in plain, short sentences for engineers. Keep the existing tone.
+- The welcome section at the top of `app/page.tsx` (heading, byline, progress card, course intro) is separate from the lessons. The course facts in `components/CourseIntro.tsx` come from the official course page (https://study.iitm.ac.in/ds/course_pages/BSMS2001.html); change them only to match it. Progress numbers come from `lib/readiness.ts`, shared by the welcome and progress pages.
 - Every `ready` topic needs a matching entry in the `definitions` map so it gets a flashcard.
 - Numeric `checks` answers are parsed with `parseFloat`, so never ask for an answer that needs commas (ask in lakh or thousands instead).
 

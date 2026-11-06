@@ -1,17 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { cards, modules, readyTopics } from "@/lib/content";
-import { resetProgress, useProgress } from "@/lib/progress";
+import { modules } from "@/lib/content";
+import { resetProgress } from "@/lib/progress";
+import { lessonHref } from "@/lib/routes";
+import { useReadiness } from "@/lib/readiness";
 
 export default function ProgressView() {
-  const p = useProgress();
-  const doneCount = readyTopics.filter((t) => p.done[t.id]).length;
-  const mastered = cards.filter((c) => (p.cards[c.id] ?? 1) === 3).length;
-  // Readiness: lessons 70%, flashcards 30%.
-  const readiness = Math.round(
-    (doneCount / readyTopics.length) * 70 + (mastered / Math.max(cards.length, 1)) * 30,
-  );
+  const { progress: p, doneCount, totalLessons, mastered, totalCards, readiness } = useReadiness();
 
   return (
     <div className="space-y-6">
@@ -19,13 +15,14 @@ export default function ProgressView() {
         <div className="font-mono text-xs text-accent">READINESS</div>
         <p className="text-5xl font-semibold my-2">{readiness}%</p>
         <p className="text-sm text-muted">
-          Lessons {doneCount}/{readyTopics.length} · Flashcards mastered {mastered}/{cards.length}
+          Lessons {doneCount}/{totalLessons} · Flashcards mastered {mastered}/{totalCards}
         </p>
         <div className="mt-3 h-2 rounded bg-border overflow-hidden">
           <div className="h-full bg-accent" style={{ width: `${readiness}%` }} />
         </div>
       </div>
 
+      <div className="grid items-start gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr))]">
       {modules.map((m) => (
         <div key={m.id} className="rounded-lg border border-border bg-panel p-4">
           <h2 className="font-semibold mb-2">
@@ -36,7 +33,7 @@ export default function ProgressView() {
               const s = p.scores[t.id];
               return (
                 <li key={t.id} className="flex justify-between gap-3">
-                  <Link href={`/#${t.id}`} className="hover:text-accent">
+                  <Link href={lessonHref(t.id)} className="hover:text-accent">
                     {p.done[t.id] ? "✓ " : "○ "}
                     {t.title}
                   </Link>
@@ -47,6 +44,7 @@ export default function ProgressView() {
           </ul>
         </div>
       ))}
+      </div>
 
       <button onClick={() => confirm("Erase all progress?") && resetProgress()} className="text-xs text-muted underline">
         Reset all progress

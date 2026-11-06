@@ -86,9 +86,11 @@ export default function Quiz({ questions, scoreId }: { questions: Question[]; sc
 
   return (
     <div className="space-y-4">
-      {questions.map((q, i) => (
-        <QuestionCard key={i} q={q} onResult={record} />
-      ))}
+      <div className="grid items-start gap-4 xl:grid-cols-2">
+        {questions.map((q, i) => (
+          <QuestionCard key={i} q={q} onResult={record} />
+        ))}
+      </div>
       <p className="font-mono text-sm text-muted">
         Score: {correct} / {answered} answered ({questions.length} total)
       </p>
