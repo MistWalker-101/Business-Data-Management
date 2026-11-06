@@ -86,15 +86,13 @@ export default function Shell({ items, children }: { items: LessonLink[]; childr
         <main className="w-full min-w-0 px-4 py-8 sm:px-6 min-[1200px]:px-10 2xl:px-14">{children}</main>
       </div>
 
-      <div className="mx-auto w-full max-w-[110rem] px-2 pb-2 pt-4 sm:px-4 sm:pb-4">
-        <footer className="rounded-xl border border-border bg-panel/60 px-4 py-5 text-center text-xs text-muted">
-          <p>
-            Business Data Management (BSMS2001) · Created by{" "}
-            <span className="font-medium text-foreground">Jashvanth J</span>
-          </p>
-          <p className="mt-1">An unofficial study aid, not affiliated with or endorsed by IIT Madras.</p>
-        </footer>
-      </div>
+      <footer className="border-t border-border px-4 py-6 text-center text-xs text-muted">
+        <p>
+          Business Data Management (BSMS2001) · Created by{" "}
+          <span className="font-medium text-foreground">Jashvanth J</span>
+        </p>
+        <p className="mt-1">An unofficial study aid, not affiliated with or endorsed by IIT Madras.</p>
+      </footer>
     </>
   );
 }
