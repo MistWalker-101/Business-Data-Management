@@ -15,7 +15,7 @@ export type Topic = {
   table?: { title: string; head: string[]; rows: string[][] }; // comparison table
   worked?: { problem: string; steps: string[] };
   checks?: Question[];
-  sandbox?: "supply-demand" | "elasticity" | "utility"; // interactive widget shown before the checks
+  sandbox?: "supply-demand" | "elasticity" | "utility" | "scarcity" | "opportunity-cost" | "specialisation"; // interactive widget shown before the checks
   ready: boolean; // false = outline only, content still to be written
 };
 
@@ -172,6 +172,7 @@ export const modules: Module[] = [
       },
       {
         id: "scarcity",
+        sandbox: "scarcity",
         title: "Scarcity and its three causes",
         lecture: "L1.2",
         summary: "We want more than there is. Why the gap appears, and the three kinds of scarcity.",
@@ -369,6 +370,7 @@ export const modules: Module[] = [
       },
       {
         id: "rationality",
+        sandbox: "opportunity-cost",
         title: "Rationality, cost-benefit and opportunity cost",
         lecture: "L1.2",
         summary: "We think before we choose, and every yes is also a no to something else.",
@@ -439,6 +441,7 @@ export const modules: Module[] = [
       },
       {
         id: "specialization",
+        sandbox: "specialisation",
         title: "Specialisation and the four sectors",
         lecture: "L1.2",
         summary: "Everyone does one thing well, and the economy splits into four kinds of work.",

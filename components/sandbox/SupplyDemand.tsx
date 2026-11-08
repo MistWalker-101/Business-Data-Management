@@ -2,10 +2,53 @@
 
 import { useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceDot, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import Predict, { type Prediction } from "@/components/activities/Predict";
 
 const B = 10; // demand slope: each Rs 1 rise cuts quantity by 10
 const C = 10; // supply slope: each Rs 1 rise adds 10 to quantity
 const MAX_P = 14;
+
+type Shifts = { d: number; s: number };
+
+const PRICE_AND_QTY = ["Price up, quantity up", "Price up, quantity down", "Price down, quantity up", "Price down, quantity down"];
+
+const PREDICTIONS: Prediction<Shifts>[] = [
+  {
+    setup: "Summer arrives and demand for ice cream shifts right. Supply stays the same. What happens to the equilibrium?",
+    options: PRICE_AND_QTY,
+    answer: 0,
+    why: "More demand against the same supply pushes price and quantity both up.",
+    apply: { d: 30, s: 0 },
+  },
+  {
+    setup: "A health scare cuts demand for sugary drinks. Supply stays the same. What happens?",
+    options: PRICE_AND_QTY,
+    answer: 3,
+    why: "Demand shifts left, so both price and quantity fall.",
+    apply: { d: -30, s: 0 },
+  },
+  {
+    setup: "Cheaper inputs let firms supply more at every price. Demand stays the same. What happens?",
+    options: PRICE_AND_QTY,
+    answer: 2,
+    why: "Supply shifts right: the price falls and buyers buy more.",
+    apply: { d: 0, s: 30 },
+  },
+  {
+    setup: "Costs rise and firms supply less at every price. Demand stays the same. What happens?",
+    options: PRICE_AND_QTY,
+    answer: 1,
+    why: "Supply shifts left: the price rises and the quantity falls.",
+    apply: { d: 0, s: -30 },
+  },
+  {
+    setup: "Demand and supply both shift right by the same amount. What happens?",
+    options: ["Price up, quantity down", "Quantity up, price about the same", "Price down, quantity down", "Nothing changes"],
+    answer: 1,
+    why: "Both push quantity up. Demand pushes the price up and supply pushes it down, and equal shifts cancel out.",
+    apply: { d: 30, s: 30 },
+  },
+];
 
 function Slider({ label, value, set, min, max, hint }: { label: string; value: number; set: (n: number) => void; min: number; max: number; hint: string }) {
   return (
@@ -42,6 +85,17 @@ export default function SupplyDemand() {
   return (
     <div className="rounded-lg border border-border bg-panel p-4 space-y-4">
       <div className="font-mono text-xs text-accent">SANDBOX: SUPPLY AND DEMAND</div>
+      <Predict
+        items={PREDICTIONS}
+        onReveal={({ d, s }) => {
+          setD(d);
+          setS(s);
+        }}
+        onNext={() => {
+          setD(0);
+          setS(0);
+        }}
+      />
       <div className="grid gap-4 sm:grid-cols-2">
         <Slider label="Demand shift" value={dShift} set={setD} min={-40} max={40} hint="Right = more buyers, hot summer. Left = a health scare." />
         <Slider label="Supply shift" value={sShift} set={setS} min={-40} max={40} hint="Right = cheaper inputs or better tech. Left = costs rise." />

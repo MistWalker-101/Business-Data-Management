@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Question } from "@/lib/content";
 import { saveScore } from "@/lib/progress";
 
-function QuestionCard({ q, onResult }: { q: Question; onResult: (ok: boolean) => void }) {
+export function QuestionCard({ q, onResult }: { q: Question; onResult: (ok: boolean) => void }) {
   const [picked, setPicked] = useState<number | null>(null);
   const [text, setText] = useState("");
   const [checked, setChecked] = useState<boolean | null>(null);
