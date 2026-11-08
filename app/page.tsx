@@ -46,6 +46,9 @@ export default function Home() {
             <Link href="/flashcards" className="rounded-md border border-border px-4 py-2 font-medium hover:bg-border/60">
               Flashcards
             </Link>
+            <Link href="/mock" className="rounded-md border border-border px-4 py-2 font-medium hover:bg-border/60">
+              Mock test
+            </Link>
           </div>
           <p className="mt-6 font-mono text-xs text-muted">Phase 1 · Lectures L1.1 to L3.6</p>
         </div>

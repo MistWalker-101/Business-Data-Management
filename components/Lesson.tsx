@@ -3,6 +3,8 @@ import Quiz from "@/components/Quiz";
 import DoneButton from "@/components/DoneButton";
 import DoneMark from "@/components/DoneMark";
 import Sandbox from "@/components/sandbox/Sandbox";
+import Activities from "@/components/activities/Activities";
+import { activities } from "@/lib/activities";
 import Rich from "@/components/Rich";
 import type { Topic } from "@/lib/content";
 
@@ -12,6 +14,7 @@ import type { Topic } from "@/lib/content";
  * narrower screens stack them in the same reading order.
  */
 export default function Lesson({ t }: { t: Topic }) {
+  const practice = activities[t.id];
   const hasAside = !!(t.lists?.length || t.table || t.worked);
 
   return (
@@ -133,6 +136,7 @@ export default function Lesson({ t }: { t: Topic }) {
             )}
           </div>
           {t.sandbox && <Sandbox kind={t.sandbox} />}
+          {practice && <Activities {...practice} />}
           {t.takeaway && (
             <div className="rounded-lg border border-accent bg-panel p-5 text-center">
               <div className="font-mono text-xs text-accent mb-1">IN ONE LINE</div>

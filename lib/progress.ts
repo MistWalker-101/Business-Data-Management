@@ -8,9 +8,20 @@ export type Progress = {
   done: Record<string, boolean>; // topicId -> completed
   scores: Record<string, { correct: number; total: number }>; // topicId -> best score
   cards: Record<string, number>; // cardId -> Leitner box 1..3
+  missed: Record<string, boolean>; // cardId -> true while the card sits in the "missed" pile
+  mocks: MockResult[]; // most recent mock tests, newest first
 };
 
-const EMPTY: Progress = { done: {}, scores: {}, cards: {} };
+/** One finished mock test. `byModule` is keyed by module id. */
+export type MockResult = {
+  at: number; // finished at (ms since epoch)
+  correct: number;
+  total: number;
+  seconds: number; // time actually used
+  byModule: Record<string, { correct: number; total: number }>;
+};
+
+const EMPTY: Progress = { done: {}, scores: {}, cards: {}, missed: {}, mocks: [] };
 
 let cache: Progress | null = null;
 const listeners = new Set<() => void>();
@@ -65,6 +76,15 @@ export function toggleDone(topicId: string) {
 export function rateCard(cardId: string, knew: boolean) {
   updateProgress((p) => {
     const box = p.cards[cardId] ?? 1;
-    return { ...p, cards: { ...p.cards, [cardId]: knew ? Math.min(3, box + 1) : 1 } };
+    const missed = { ...p.missed };
+    if (knew) delete missed[cardId];
+    else missed[cardId] = true;
+    return { ...p, cards: { ...p.cards, [cardId]: knew ? Math.min(3, box + 1) : 1 }, missed };
   });
+}
+
+const MOCKS_KEPT = 10;
+
+export function saveMock(result: MockResult) {
+  updateProgress((p) => ({ ...p, mocks: [result, ...p.mocks].slice(0, MOCKS_KEPT) }));
 }
