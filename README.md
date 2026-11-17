@@ -2,11 +2,11 @@
 
 **Think like an economist.** A study site for *Business Data Management* (BSMS2001) in the IIT Madras BS in Data Science and Applications, built for engineers who want the ideas in plain words.
 
-Phase 1 covers lectures **L1.1 to L3.6**: economics foundations, demand and supply, and B2C/B2B buying up to the Decision Making Unit. Week 5 adds **L5.1 to L5.10**: finance and accounting basics.
+Phase 1 covers lectures **L1.1 to L3.6**: economics foundations, demand and supply, and B2C/B2B buying up to the Decision Making Unit. Weeks 5 and 6 add **L5.1 to L6.9**: finance and accounting basics, recording transactions and the three financial statements.
 
 ## Features
 
-- **One lesson per page.** All 26 lessons in order. Move on with the side bar (a menu drawer on phones) or the Previous / Next buttons at the bottom of each lesson. The side bar highlights where you are and ticks the lessons you've finished.
+- **One lesson per page.** All 34 lessons in order. Move on with the side bar (a menu drawer on phones) or the Previous / Next buttons at the bottom of each lesson. The side bar highlights where you are and ticks the lessons you've finished.
 - **A welcome page** with the course heading, your progress (readiness score and a button to your next lesson) and an introduction to BSMS2001 based on the official course page.
 - **Notes that stand out.** Key terms are bold and the idea to remember is highlighted.
 - **Two everyday one-liners per lesson** (a relationship angle and a cafe angle), an engineer's view, a worked example and a one-line takeaway.

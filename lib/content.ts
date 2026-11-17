@@ -2064,6 +2064,710 @@ export const modules: Module[] = [
       },
     ],
   },
+  {
+    id: "6",
+    title: "Recording transactions and financial statements",
+    blurb: "Accounts, debit and credit, inventory and depreciation, and how the three financial statements connect.",
+    topics: [
+      {
+        id: "types-of-accounts",
+        title: "What an account is: the five types",
+        lecture: "L6.1 / L6.2",
+        summary: "An account is a bucket that tracks every transaction for one item. There are five types: assets, liabilities, equity, revenue and expenses.",
+        oneLiner: {
+          love: "You keep separate jars for rent, savings and date nights. Every rupee goes into exactly one jar, and you can see each jar's story.",
+          cafe: "The cafe has one tin for cash, one folder for sales slips and one for rent. Each is an account.",
+        },
+        takeaway: "Every transaction lands in a named account, and every account is one of five types.",
+        points: [
+          "This week's aim: see how financial statements are built, and how each transaction affects them. Financial data is one of the most widely used kinds of business data, so without knowing how it is made, analysis can be superficial or misleading.",
+          "An **account** is a record that tracks and summarises ==all transactions for one specific item==. Cash inflows and outflows go in the cash account, sales in the sales account, rent payments in the rent expense account.",
+          "Think of a big warehouse with many buckets. Every bucket is an account, and every transaction goes into its bucket.",
+          "If ==revenue is higher than expenses==, the business makes a profit. If it is lower, it makes a loss.",
+          "The three statements (income statement, balance sheet, cash flow statement) are built from these accounts, and they are interconnected.",
+        ],
+        lists: [
+          {
+            title: "Worked through Rohan Juice Stall (owner's capital Rs 50,000)",
+            items: [
+              "Assets (owned or controlled): equipment such as a juicer and mixer (Rs 15,000), inventory of fruit (Rs 10,000), receivables from juice sold on credit (Rs 3,000), furniture and fixtures, and cash (Rs 20,000).",
+              "Liabilities (owed to outsiders): accounts payable to suppliers, loans, salaries payable to the helper, and taxes payable (for example Rs 1,000 of GST collected but not yet paid).",
+              "Equity (the owner's interest): the owner's capital (the Rs 50,000 invested), ==retained earnings== (accumulated profit, for example Rs 8,000) and drawings. ==Drawings reduce equity and are not an expense==: Rohan taking Rs 3,000 for personal use comes out of his capital.",
+              "Revenue (income earned): sales revenue (Rs 12,000 from selling juice, the core business), service income (catering juice for parties) and other income (interest on a fixed deposit).",
+              "Expenses (money going out to earn revenue): rent, salaries (Rs 4,000 for the helper), advertising and utilities such as electricity and water. Remember the matching concept: an expense is made to earn income.",
+            ],
+          },
+        ],
+        table: {
+          title: "The five types of accounts",
+          head: ["Type", "What it holds", "Example"],
+          rows: [
+            ["Assets", "What the business owns or controls", "Cash, inventory, equipment, receivables"],
+            ["Liabilities", "What it owes to outsiders", "Accounts payable, loans, salaries payable"],
+            ["Equity", "The owner's claim", "Capital, retained earnings, drawings"],
+            ["Revenue", "Income earned", "Sales, service income, interest income"],
+            ["Expenses", "Costs of earning revenue", "Rent, salaries, advertising, utilities"],
+          ],
+        },
+        worked: {
+          problem: "Rohan Juice Stall (a) owes its fruit vendor, (b) earns interest on a fixed deposit, (c) pays the electricity bill, (d) holds a juicer. Name the account type of each.",
+          steps: [
+            "(a) Accounts payable: a liability.",
+            "(b) Interest income: revenue (other income, outside the core business).",
+            "(c) Utilities: an expense.",
+            "(d) Equipment: an asset.",
+          ],
+        },
+        checks: [
+          {
+            kind: "mcq",
+            q: "Rohan takes Rs 3,000 from the business for personal use. This is...",
+            options: ["An expense", "Drawings, which reduce equity", "Revenue", "A liability"],
+            answer: 1,
+            why: "A withdrawal by the owner comes out of equity. It is not an expense.",
+          },
+          {
+            kind: "mcq",
+            q: "Interest earned on a fixed deposit is classified as...",
+            options: ["Sales revenue", "Other income (revenue account)", "An expense", "An asset"],
+            answer: 1,
+            why: "It comes from outside the core business, so it is other (interest) income in the revenue accounts.",
+          },
+          {
+            kind: "mcq",
+            q: "Salaries owed to the helper but not yet paid are...",
+            options: ["Equity", "Revenue", "A liability (salaries payable)", "A fixed asset"],
+            answer: 2,
+            why: "The business owes this to a third party, so it is a liability.",
+          },
+          {
+            kind: "mcq",
+            q: "Retained earnings are part of which account type?",
+            options: ["Assets", "Expenses", "Equity", "Revenue"],
+            answer: 2,
+            why: "Accumulated profit belongs to the owners, so it is part of equity.",
+          },
+          {
+            kind: "mcq",
+            q: "If revenues are lower than expenses, the business has...",
+            options: ["A profit", "A loss", "More equity", "No accounts"],
+            answer: 1,
+            why: "Revenue minus expenses is negative, which is a loss.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "double-entry",
+        title: "Double entry and the golden rules",
+        lecture: "L6.3",
+        summary: "Every transaction touches at least two accounts: one is debited and one is credited. Three golden rules tell you which.",
+        oneLiner: {
+          love: "When you hand over Rs 500 for dinner, your wallet loses 500 and the restaurant gains 500. Two sides, same amount.",
+          cafe: "The cafe sells a coffee for Rs 100. Cash goes up and sales go up, by the same Rs 100.",
+        },
+        takeaway: "Every debit has an equal credit. Ask what comes in, who receives, and what is an expense or income.",
+        points: [
+          "The double-entry system was invented by the Italian mathematician Luca Pacioli, called the ==father of accounting==.",
+          "It says every transaction has a ==dual aspect==: at least two accounts are affected, one with a ==debit== effect and one with a ==credit== effect.",
+          "The steps that turn transactions into statements: 1) record each transaction as a ==journal entry== (debit and credit), 2) post it into ==ledger accounts==, 3) compile balances into a ==trial balance== to check accuracy, 4) prepare the profit and loss account, balance sheet and cash flow statement.",
+        ],
+        lists: [
+          {
+            title: "The three golden rules",
+            items: [
+              "Rule 1: ==debit what comes in, credit what goes out==.",
+              "Rule 2: ==debit the receiver, credit the giver==.",
+              "Rule 3: ==debit all expenses and losses, credit all incomes and gains==.",
+            ],
+          },
+          {
+            title: "Rohan Juice Stall's seven transactions",
+            items: [
+              "Rohan invests Rs 50,000 as capital: debit cash 50,000, credit capital 50,000.",
+              "Takes a loan of Rs 10,000 from SBI: debit cash 10,000, credit SBI loan 10,000.",
+              "Buys equipment for Rs 15,000 cash: debit equipment 15,000, credit cash 15,000.",
+              "Buys fruit worth Rs 10,000 on credit from supplier A: debit raw materials 10,000, credit supplier A 10,000.",
+              "Earns Rs 14,500 of sales in cash: debit cash 14,500, credit sales 14,500.",
+              "Pays Rs 10,000 rent in cash: debit rent expense 10,000, credit cash 10,000.",
+              "Withdraws Rs 3,000 for personal use: debit equity (drawings) 3,000, credit cash 3,000. A withdrawal is not an expense.",
+            ],
+          },
+        ],
+        worked: {
+          problem: "Rohan buys Rs 4,000 of fruit on credit from a vendor. Write the journal entry.",
+          steps: [
+            "What comes in? Fruit (raw materials or inventory), so debit raw materials 4,000 (Rule 1).",
+            "Nothing was paid in cash, so cash is not credited.",
+            "The vendor is the giver, since Rohan now owes them. Credit the vendor (accounts payable) 4,000 (Rule 2).",
+            "Total debits 4,000 = total credits 4,000.",
+          ],
+        },
+        checks: [
+          {
+            kind: "mcq",
+            q: "Rohan invests Rs 50,000 cash as capital. The journal entry is...",
+            options: ["Debit capital, credit cash", "Debit cash, credit capital", "Debit sales, credit cash", "Debit cash, credit loan"],
+            answer: 1,
+            why: "Cash comes in, so debit cash. The owner is the giver, so credit capital.",
+          },
+          {
+            kind: "mcq",
+            q: "The business pays Rs 10,000 rent in cash. What is debited?",
+            options: ["Cash", "Rent expense", "Capital", "Sales"],
+            answer: 1,
+            why: "Rule 3: debit all expenses. Cash is credited because it goes out.",
+          },
+          {
+            kind: "mcq",
+            q: "Rohan buys fruit on credit from supplier A. Which account is credited?",
+            options: ["Cash", "Supplier A (accounts payable)", "Sales", "Equipment"],
+            answer: 1,
+            why: "No cash goes out. Supplier A is the giver, so it is credited.",
+          },
+          {
+            kind: "mcq",
+            q: "What is the correct order of the four steps?",
+            options: [
+              "Trial balance, journal, ledger, statements",
+              "Journal entries, ledger accounts, trial balance, financial statements",
+              "Statements, journal, ledger, trial balance",
+              "Ledger, statements, journal, trial balance",
+            ],
+            answer: 1,
+            why: "Record in a journal, post to ledgers, check with a trial balance, then prepare the statements.",
+          },
+          {
+            kind: "mcq",
+            q: "Who invented the double-entry system?",
+            options: ["Warren Buffett", "Luca Pacioli", "Adam Smith", "Siddharth Arora"],
+            answer: 1,
+            why: "Luca Pacioli, an Italian mathematician, is called the father of accounting.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "balance-sheet-accounts",
+        title: "Why debits equal credits, and classifying balance sheet accounts",
+        lecture: "L6.4",
+        summary: "Total debits always equal total credits, and a trial balance checks it. Balance sheet accounts split into current and fixed assets, current and long-term liabilities, and equity.",
+        oneLiner: {
+          love: "Splitting a bill, what you hand over always equals what the restaurant receives. If it doesn't, someone counted wrong.",
+          cafe: "At closing the owner counts the till and checks the slips. If the totals disagree, an entry is missing.",
+        },
+        takeaway: "Debits equal credits by design. The owner and the business are separate, so the owner's equity is the business's debt to the owner.",
+        points: [
+          "Every transaction has equal debit and credit entries, so total debits always equal total credits.",
+          "A ==trial balance== checks this. If totals match, the entries are ==arithmetically accurate== and nothing was left unrecorded. A difference was once parked in a suspense account. With computers, a mismatch is rare.",
+          "Examples: investing Rs 5,000 cash is debit cash, credit capital. Buying Rs 800 of goods for cash is debit purchases, credit cash. Buying Rs 500 of equipment on credit credits the supplier, not cash.",
+          "==Equity is shown with liabilities== because the owner and the business are two distinct entities. The business effectively owes the owner. Mr Rohan and Rohan Juice are not the same.",
+          "Retained earnings are accumulated net profit, which is either paid out as dividends or kept as reserves for future investments or surprises. If the stall earns Rs 8,000 and keeps it, that Rs 8,000 is retained earnings.",
+        ],
+        lists: [
+          {
+            title: "Assets",
+            items: [
+              "Current assets: liquid and meant to run daily operations. Cash and cash equivalents (marketable securities), receivables, inventory (raw materials, work in progress, finished goods) and prepaid expenses.",
+              "Prepaid example: six months of rent paid in advance. Only the first month is an expense, and the other five months stay as a current asset.",
+              "Fixed assets: stay for more than a year and help the business make money. Tangible ones are plant, property, furniture and land. Intangible ones are brand, goodwill, trademarks and patents.",
+              "Rohan's juicer, blender, tables and chairs are fixed assets. A valued brand can be worth more than the tangible assets.",
+            ],
+          },
+          {
+            title: "Liabilities",
+            items: [
+              "Current liabilities: due within about a year. Short-term loans, payables to suppliers, outstanding expenses (salary, rent, electricity bills).",
+              "Long-term liabilities: fund long-term assets and are repaid over years, like a home loan. Long-term loans usually run two to three years or more.",
+            ],
+          },
+        ],
+        worked: {
+          problem: "Why does the trial balance tally, and what does it tell you? Use: owner invests Rs 5,000, firm buys Rs 800 of goods for cash.",
+          steps: [
+            "Entry 1: debit cash 5,000, credit capital 5,000.",
+            "Entry 2: debit purchases 800, credit cash 800.",
+            "Debits 5,800 and credits 5,800. Every entry has equal sides, so the totals must match.",
+            "If they didn't, something was recorded wrongly or missed.",
+          ],
+        },
+        checks: [
+          {
+            kind: "mcq",
+            q: "What does a trial balance check?",
+            options: ["That the business made a profit", "That total debits equal total credits", "That cash equals sales", "That assets are fixed"],
+            answer: 1,
+            why: "If debits equal credits, the entries are arithmetically accurate.",
+          },
+          {
+            kind: "mcq",
+            q: "Why is owner's equity placed with liabilities on the balance sheet?",
+            options: ["It is a loan from a bank", "The owner and the business are separate entities", "It is paid in a year", "It is always zero"],
+            answer: 1,
+            why: "Because the business is distinct from the owner, the money the owner put in is owed back to the owner.",
+          },
+          {
+            kind: "mcq",
+            q: "Six months of rent is paid in advance. After the first month, the other five months are...",
+            options: ["An expense", "A current asset (prepaid)", "A liability", "A long-term loan"],
+            answer: 1,
+            why: "The unused months are a prepaid expense, which is a current asset.",
+          },
+          {
+            kind: "mcq",
+            q: "Which is an intangible fixed asset?",
+            options: ["Land", "A trademark or patent", "A juicer", "Inventory"],
+            answer: 1,
+            why: "Trademarks and patents have no physical form but last for years.",
+          },
+          {
+            kind: "mcq",
+            q: "Retained earnings are...",
+            options: ["Profits kept in the business", "A bank loan", "Money owed to suppliers", "Cash in the till"],
+            answer: 0,
+            why: "Retained earnings are accumulated net profit that stays in the business.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "inventory-valuation",
+        title: "Inventory valuation: FIFO, LIFO and weighted average",
+        lecture: "L6.5",
+        summary: "Cost of goods sold = opening inventory + purchases - closing inventory. How you value the closing inventory changes the numbers.",
+        oneLiner: {
+          love: "Two shelves of the same snack bought at different prices. Which one you say you ate first changes how much you think you spent.",
+          cafe: "A cafe buys milk at Rs 50 on Monday and Rs 60 on Friday. Which carton counts as sold first changes its profit.",
+        },
+        takeaway: "Pick one valuation method that fits the business and stick with it. The method changes the closing stock and the profit.",
+        points: [
+          "**Inventory** is the stock of goods held to sell, or to turn into goods to sell. It moves from ==raw materials, to work in progress, to finished goods==. In a car maker: steel and rubber, a half-built skeleton, a finished car.",
+          "Valuing inventory gives it a money value at the end of a period, so statements aren't distorted. If every firm valued it differently, or kept changing the method, the statements wouldn't be consistent.",
+          "==Cost of goods sold (COGS) = opening inventory + purchases - closing inventory==. Opening plus purchases is the cost of goods available for sale. Transport costs on purchases are added.",
+          "Bottles example: opening 10, bought 100, closing 20. Bottles sold = 10 + 100 - 20 = 90.",
+          "The key task is ==valuing the closing inventory==. Three methods: FIFO, LIFO and weighted average. A firm should use one consistently, in line with accounting standards. An analyst should check which method is used and what it implies.",
+        ],
+        lists: [
+          {
+            title: "The three methods (opening 100 units at Rs 5, bought 200 units at Rs 7, sold 150 units)",
+            items: [
+              "FIFO (first in, first out): the oldest goods are assumed sold first. Sold: 100 x 5 + 50 x 7 = Rs 850. Closing 150 units at Rs 7 = ==Rs 1,050==. Suits perishables like fruit and vegetables.",
+              "LIFO (last in, first out): the newest goods are assumed sold first. Sold: 150 x 7 = Rs 1,050. Closing = 50 x 7 + 100 x 5 = ==Rs 850==. Suits fashion, where the latest trending stock sells first.",
+              "Weighted average: average cost = (500 + 1,400) / 300 = about Rs 6.33 a unit. Closing = 150 x 6.33 = ==about Rs 950==, between the other two.",
+            ],
+          },
+        ],
+        table: {
+          title: "Same facts, three closing values",
+          head: ["Method", "Assumes", "Closing inventory"],
+          rows: [
+            ["FIFO", "Oldest sold first", "Rs 1,050"],
+            ["LIFO", "Newest sold first", "Rs 850"],
+            ["Weighted average", "Everything at the average cost", "Rs 950"],
+          ],
+        },
+        worked: {
+          problem: "A shop has 100 units at Rs 5 (opening) and buys 200 units at Rs 7. It sells 150. Find COGS and closing inventory under FIFO.",
+          steps: [
+            "Units available: 100 + 200 = 300. Closing units: 300 - 150 = 150.",
+            "FIFO sells the oldest first: 100 units at Rs 5 plus 50 units at Rs 7, so COGS = 500 + 350 = Rs 850.",
+            "The 150 left over are the newest, at Rs 7: closing inventory = Rs 1,050.",
+            "Check: opening 500 + purchases 1,400 - closing 1,050 = 850.",
+          ],
+        },
+        checks: [
+          {
+            kind: "num",
+            q: "Opening stock 10 bottles, bought 100, closing stock 20. How many bottles were sold?",
+            answer: 90,
+            why: "10 + 100 - 20 = 90.",
+          },
+          {
+            kind: "num",
+            q: "Opening 100 units at Rs 5, bought 200 at Rs 7, sold 150. What is closing inventory under FIFO, in rupees? (Type without commas.)",
+            answer: 1050,
+            why: "FIFO leaves the newest 150 units, valued at Rs 7 each: 150 x 7 = 1050.",
+          },
+          {
+            kind: "num",
+            q: "Same facts. What is closing inventory under LIFO, in rupees?",
+            answer: 850,
+            why: "LIFO leaves 50 units at Rs 7 plus 100 units at Rs 5: 350 + 500 = 850.",
+          },
+          {
+            kind: "mcq",
+            q: "Which method suits a fruit and vegetable seller?",
+            options: ["FIFO", "LIFO", "Neither can be used", "Depreciation"],
+            answer: 0,
+            why: "Perishables bought first have to be sold first, which is the FIFO logic.",
+          },
+          {
+            kind: "mcq",
+            q: "What is the formula for cost of goods sold?",
+            options: [
+              "Opening inventory + purchases - closing inventory",
+              "Sales - expenses",
+              "Closing inventory - purchases",
+              "Opening inventory - sales",
+            ],
+            answer: 0,
+            why: "COGS is what was available to sell, minus what is still left.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "depreciation",
+        title: "Depreciation: straight line and written down value",
+        lecture: "L6.6",
+        summary: "Depreciation spreads the cost of a fixed asset over its useful life as an expense, instead of charging it all in year one.",
+        oneLiner: {
+          love: "A new phone feels pricier in year one and cheaper each year after. You don't count its whole price against only the first month.",
+          cafe: "A Rs 1 lakh espresso machine is worn down over years of use. The cafe charges a slice of its cost each year.",
+        },
+        takeaway: "Depreciation is a non-cash expense that spreads an asset's cost across the years it earns.",
+        points: [
+          "**Depreciation** is the fall in a fixed asset's value from wear and tear, use or obsolescence. Rather than charging the whole cost in one year, it is charged as an expense over the asset's ==useful life==.",
+          "It is an ==indirect expense== in the profit and loss account, and the same amount reduces the asset's value on the balance sheet.",
+          "It is a ==non-cash expense==: no money leaves. But the asset is being used up, so a cost should be charged every year. It also sets funds aside indirectly, to replace the asset at the end of its life.",
+          "Why not charge it all in year one? The asset gives value over its whole life, so it is not prudent to deduct everything at once.",
+        ],
+        lists: [
+          {
+            title: "Straight line method",
+            items: [
+              "Same depreciation every year: ==(cost - residual or salvage value) / useful life==.",
+              "Example: a machine costs Rs 11,000, lasts five years, salvage Rs 1,000. Depreciation = (11,000 - 1,000) / 5 = Rs 2,000 a year. Value falls 11,000, 9,000, 7,000 and so on.",
+            ],
+          },
+          {
+            title: "Written down value (WDV or reducing balance) method",
+            items: [
+              "A fixed percentage of the ==opening book value== each year, not of the original cost.",
+              "Example: a machine of Rs 10,000 at 20%. Year 1: 2,000, closing 8,000. Year 2: 20% of 8,000 = 1,600, closing 6,400. Year 3: 20% of 6,400 = 1,280, closing 5,120.",
+              "So WDV charges more in the early years and less later.",
+            ],
+          },
+        ],
+        worked: {
+          problem: "A machine costs Rs 10,000 and is depreciated at 20% on written down value. What is its book value at the end of year 2?",
+          steps: [
+            "Year 1: 20% of 10,000 = 2,000. Closing value 8,000.",
+            "Year 2: 20% of the opening 8,000 = 1,600. Closing value 6,400.",
+            "Note the percentage is applied to the book value, not the original 10,000.",
+          ],
+        },
+        checks: [
+          {
+            kind: "num",
+            q: "A machine costs Rs 11,000, has a salvage value of Rs 1,000 and lasts 5 years. What is the straight-line depreciation per year, in rupees?",
+            answer: 2000,
+            why: "(11000 - 1000) / 5 = 2000.",
+          },
+          {
+            kind: "num",
+            q: "A Rs 10,000 machine depreciates at 20% on written down value. What is the year 2 depreciation, in rupees?",
+            answer: 1600,
+            why: "Year 1 leaves 8,000. 20% of 8,000 is 1,600.",
+          },
+          {
+            kind: "num",
+            q: "Same machine. What is its book value at the end of year 3, in rupees? (Type without commas.)",
+            answer: 5120,
+            why: "6,400 less 20% of 6,400 (1,280) is 5,120.",
+          },
+          {
+            kind: "mcq",
+            q: "Depreciation is a...",
+            options: ["Cash expense", "Non-cash expense", "Liability", "Revenue"],
+            answer: 1,
+            why: "No money is paid, but the asset's cost is charged over time.",
+          },
+          {
+            kind: "mcq",
+            q: "Under the WDV method, depreciation is calculated on the...",
+            options: ["Original cost every year", "Opening book value of that year", "Salvage value only", "Sales of the year"],
+            answer: 1,
+            why: "WDV applies a fixed percentage to the book value at the start of each year.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "financial-statements",
+        title: "The three financial statements",
+        lecture: "L6.7",
+        summary: "Companies produce three reports: the income statement, the balance sheet and the cash flow statement. Each answers a different question.",
+        oneLiner: {
+          love: "A relationship check-in has three questions. How did this month go, where do we stand today, and is there money in the account?",
+          cafe: "The cafe owner asks: did we make a profit this year, what do we own and owe today, and how much cash actually moved?",
+        },
+        takeaway: "Income statement: did we profit? Balance sheet: what do we own and owe? Cash flow: where did the cash go?",
+        points: [
+          "**Financial statements** are formal records that consolidate and summarise a business's activities and position for a period. Internal users include employees, management and the board. External users include shareholders, investors, lenders and government agencies.",
+          "They are built from journal entries, then ledger accounts, then the trial balance.",
+          "==Income statement== (trading and profit and loss account): the business's ==performance== over a period, usually 12 months. Listed companies report quarterly or half-yearly too. It answers: did the company make a profit? Profit = total revenue minus total expenses.",
+          "==Balance sheet==: the financial ==position== on a specific date, usually the last day of the financial year, such as 31 March 2026. It answers: what does the company own, who owns it and by how much? Assets always equal liabilities plus equity.",
+          "==Cash flow statement==: the ==liquidity== position. It tracks the movement of cash and uses data from the other two statements. It became mandatory in India only in 1997.",
+          "A sale on credit doesn't mean the company is healthy. To see its true health you need to understand where cash came from and went.",
+        ],
+        table: {
+          title: "Three statements side by side",
+          head: ["Statement", "Shows", "Period", "Key question"],
+          rows: [
+            ["Income statement", "Performance (profit or loss)", "A period, usually 12 months", "Did the company make a profit?"],
+            ["Balance sheet", "Position (assets, liabilities, equity)", "One date", "What does it own and owe?"],
+            ["Cash flow statement", "Movement of cash", "A period", "Where did the cash come from and go?"],
+          ],
+        },
+        worked: {
+          problem: "A company is asked three questions: (a) What was our profit last year? (b) What do we own on 31 March? (c) Why is our bank balance falling although sales are up? Which statement answers each?",
+          steps: [
+            "(a) Income statement: revenue minus expenses over the year.",
+            "(b) Balance sheet: a snapshot of assets, liabilities and equity on that date.",
+            "(c) Cash flow statement: it shows the cash actually received and paid, which can differ from sales made on credit.",
+          ],
+        },
+        checks: [
+          {
+            kind: "mcq",
+            q: "Which statement shows the financial position on one specific date?",
+            options: ["Income statement", "Balance sheet", "Cash flow statement", "Trial balance"],
+            answer: 1,
+            why: "The balance sheet is a snapshot on a date, for example 31 March.",
+          },
+          {
+            kind: "mcq",
+            q: "Which statement shows performance over a period?",
+            options: ["Balance sheet", "Income statement", "Ledger", "Suspense account"],
+            answer: 1,
+            why: "The income statement (profit and loss account) covers a period such as a year.",
+          },
+          {
+            kind: "mcq",
+            q: "Which statement tracks the liquidity position?",
+            options: ["Cash flow statement", "Income statement", "Trial balance", "Journal"],
+            answer: 0,
+            why: "The cash flow statement tracks the movement of cash.",
+          },
+          {
+            kind: "mcq",
+            q: "In India the cash flow statement became mandatory in...",
+            options: ["1947", "1991", "1997", "2010"],
+            answer: 2,
+            why: "The lecture says it became mandatory in India in 1997.",
+          },
+          {
+            kind: "mcq",
+            q: "Who is an EXTERNAL user of financial statements?",
+            options: ["The board of directors", "Employees", "Lenders and investors", "The management"],
+            answer: 2,
+            why: "Lenders, investors, shareholders and government agencies are outside the company.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "statement-structure",
+        title: "Inside the three statements",
+        lecture: "L6.8",
+        summary: "The trading account gives gross profit, the profit and loss account gives net profit. The balance sheet shows sources and uses of funds. The cash flow statement splits into operating, investing and financing.",
+        oneLiner: {
+          love: "Your salary minus rent and groceries is one number. What is left after fun spending and subscriptions is another.",
+          cafe: "The cafe's gross profit is what is left after beans, milk and baristas. Net profit is what remains after marketing, office costs and the rest.",
+        },
+        takeaway: "Gross profit from direct items, net profit after indirect ones. Cash is sorted into operating, investing and financing.",
+        points: [
+          "The income statement has two parts: the ==trading account== (calculates ==gross profit==) and the ==profit and loss account== (calculates ==net profit==).",
+          "Gross profit or loss = direct income minus direct expenses. It is carried into the profit and loss account.",
+          "Net profit or loss goes to the balance sheet under equity, added to the owner's capital in ==reserves and surplus==, because profit belongs to the owners.",
+          "The balance sheet's liability and capital side shows the ==sources of funds==. Its asset side shows the ==application of funds==, meaning where the money was deployed.",
+          "Current assets show the liquidity position. Examples: stock sold within 12 months, debtors collected in 60 to 90 days, bills receivable, marketable securities, bank cash.",
+        ],
+        lists: [
+          {
+            title: "Trading account",
+            items: [
+              "Credit side (direct income): sales from the main business, and closing stock.",
+              "Debit side (direct expenses): opening stock, purchases, and direct expenses such as factory workers' wages, factory rent and freight on purchases.",
+            ],
+          },
+          {
+            title: "Profit and loss account",
+            items: [
+              "Credit side (indirect income): income outside the main business, such as rent from surplus buildings, royalty and interest income.",
+              "Debit side (indirect expenses): not directly needed for production, such as office salaries, selling expenses, stationery, telephone bills and insurance premium.",
+            ],
+          },
+          {
+            title: "Cash flow statement: three activities",
+            items: [
+              "Operating: core business. Cash from customers, payments to suppliers, wages, rent and utility bills.",
+              "Investing: buying and selling long-term assets. Selling obsolete plant, buying machinery to expand, investing in other companies for mergers and acquisitions.",
+              "Financing: raising and repaying money. Raising capital, borrowing, repaying loans and paying dividends. Dividends are neither operating nor investing.",
+              "Operating + investing + financing gives the net change in cash.",
+            ],
+          },
+        ],
+        worked: {
+          problem: "A car maker pays factory workers, pays office salaries, earns rent on a spare building, sells an old machine for cash and pays a dividend. Place each.",
+          steps: [
+            "Factory workers' wages: a direct expense (trading account), and an operating cash outflow.",
+            "Office salaries: an indirect expense (profit and loss account).",
+            "Rent on a spare building: indirect income (profit and loss account).",
+            "Selling an old machine: investing cash inflow.",
+            "Paying a dividend: financing cash outflow.",
+          ],
+        },
+        checks: [
+          {
+            kind: "mcq",
+            q: "The trading account calculates...",
+            options: ["Net profit", "Gross profit", "Cash flow", "Equity"],
+            answer: 1,
+            why: "The trading account gives gross profit or loss. The profit and loss account then gives net profit.",
+          },
+          {
+            kind: "mcq",
+            q: "Which is an indirect expense?",
+            options: ["Factory workers' wages", "Opening stock", "Office salaries", "Freight on purchases"],
+            answer: 2,
+            why: "Office salaries don't directly make the product, so they are indirect expenses.",
+          },
+          {
+            kind: "mcq",
+            q: "Selling obsolete plant and machinery is a cash flow from...",
+            options: ["Operating activities", "Investing activities", "Financing activities", "None of these"],
+            answer: 1,
+            why: "Buying and selling long-term assets is an investing activity.",
+          },
+          {
+            kind: "mcq",
+            q: "Paying dividends to shareholders is classified as...",
+            options: ["Operating activity", "Investing activity", "Financing activity", "An expense"],
+            answer: 2,
+            why: "Raising and paying money to owners and lenders is financing.",
+          },
+          {
+            kind: "mcq",
+            q: "Where does net profit go on the balance sheet?",
+            options: ["Assets", "Equity (reserves and surplus)", "Current liabilities", "Prepaid expenses"],
+            answer: 1,
+            why: "Profit belongs to the owners, so it is added to equity.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "transaction-impact",
+        title: "How a transaction hits all three statements",
+        lecture: "L6.9",
+        summary: "Because of double entry, one transaction can change the income statement, the balance sheet and the cash flow statement, and the accounting equation stays balanced.",
+        oneLiner: {
+          love: "A splurge on a trip shows up as a lower balance, a smaller savings pile and a memory. One event, several places.",
+          cafe: "Selling a cake changes sales, the stock on the shelf and the cash in the till all at once.",
+        },
+        takeaway: "Ask three questions for every transaction: which accounts, which way, and does it touch profit, position or cash?",
+        points: [
+          "Every transaction has a ==dual effect==, so the three statements are heavily interconnected.",
+          "For each transaction: find the accounts affected, classify them as assets, liabilities or equity, decide whether each increased or decreased, and check that Assets = Liabilities + Equity still holds.",
+        ],
+        lists: [
+          {
+            title: "Three starter cases",
+            items: [
+              "Ramesh invests Rs 2 lakh: assets (cash) up 2 lakh, equity up 2 lakh. Balanced.",
+              "Business buys equipment worth Rs 1.2 lakh in cash: cash down 1.2 lakh, equipment up 1.2 lakh. Left side nets to zero. No liability or equity change.",
+              "Maya, a tax consultant, earns Rs 60,000 and spends 15,000 on rent, 5,000 on supplies and 30,000 on salaries. Expenses are Rs 50,000, so profit is Rs 10,000. Assets (cash) up 10,000, equity up 10,000.",
+            ],
+          },
+          {
+            title: "Fixed asset (plant and machinery)",
+            items: [
+              "Income statement: depreciation is an indirect expense.",
+              "Balance sheet: shown as an asset, reduced by accumulated depreciation.",
+              "Cash flow: if it is sold, the proceeds are in investing activities.",
+            ],
+          },
+          {
+            title: "Inventory (a current asset)",
+            items: [
+              "Income statement: opening stock is debited as an expense and closing stock is credited, in the trading account.",
+              "Balance sheet: a current asset.",
+              "Cash flow: a fall in inventory (say from 100 to 60) means a sale of 40, treated as a cash inflow.",
+            ],
+          },
+          {
+            title: "Long-term loan",
+            items: [
+              "Income statement: the interest is a financial expense.",
+              "Balance sheet: a long-term liability.",
+              "Cash flow: borrowing is a financing inflow, and repaying principal or interest is a financing outflow.",
+            ],
+          },
+          {
+            title: "Creditors and equity",
+            items: [
+              "Creditors: purchases are a direct expense in the income statement, a current liability on the balance sheet. A fall in creditors means suppliers were paid, an operating cash outflow.",
+              "Equity: a liability-side item on the balance sheet. Raising it is a financing inflow, and a buyback or dividend is a financing outflow. Dividends are appropriated from profit.",
+            ],
+          },
+          {
+            title: "Two full examples",
+            items: [
+              "Pay Rs 5,000 for last month's utility bill: debit the liability (outstanding expense), credit cash. Assets fall 5,000 and liabilities fall 5,000. ==No income statement impact== (the expense was recorded last month). Operating cash flow falls 5,000.",
+              "Sell inventory for Rs 10,000 cash that cost Rs 4,000: debit cash, credit sales 10,000. Profit = 10,000 - 4,000 = ==Rs 6,000==. Cash up 10,000 and inventory down 4,000, so net assets up 6,000, and equity up 6,000. Operating cash inflow of 10,000.",
+            ],
+          },
+        ],
+        worked: {
+          problem: "A firm sells inventory worth Rs 4,000 (at cost) for Rs 10,000 cash. Trace it through the statements.",
+          steps: [
+            "Journal entry: debit cash 10,000, credit sales 10,000.",
+            "Income statement: sales 10,000 minus cost 4,000 is a profit of 6,000.",
+            "Balance sheet: cash +10,000, inventory -4,000, so assets +6,000. Equity +6,000 from the profit. Balanced.",
+            "Cash flow statement: operating inflow of 10,000.",
+          ],
+        },
+        checks: [
+          {
+            kind: "num",
+            q: "Maya earns Rs 60,000 and has expenses of 15,000 rent, 5,000 supplies and 30,000 salaries. What is her profit, in rupees?",
+            answer: 10000,
+            why: "Expenses total 50,000, and 60,000 minus 50,000 is 10,000.",
+          },
+          {
+            kind: "num",
+            q: "Inventory that cost Rs 4,000 is sold for Rs 10,000 cash. What is the profit, in rupees?",
+            answer: 6000,
+            why: "10,000 minus 4,000 is 6,000, which is added to equity.",
+          },
+          {
+            kind: "mcq",
+            q: "Paying last month's Rs 5,000 utility bill affects the income statement by...",
+            options: ["Reducing profit by 5,000", "Nothing, the expense was recorded last month", "Increasing sales", "Increasing equity"],
+            answer: 1,
+            why: "The expense was already recorded when the utility was used. Paying only reduces cash and the liability.",
+          },
+          {
+            kind: "mcq",
+            q: "Borrowing money from a bank appears in the cash flow statement under...",
+            options: ["Operating activities", "Investing activities", "Financing activities", "Depreciation"],
+            answer: 2,
+            why: "Raising and repaying money is a financing activity.",
+          },
+          {
+            kind: "mcq",
+            q: "Buying equipment for Rs 1.2 lakh cash changes the accounting equation by...",
+            options: ["Assets up, liabilities up", "Cash down, equipment up, so total assets are unchanged", "Equity up", "Equity down"],
+            answer: 1,
+            why: "One asset falls and another rises by the same amount.",
+          },
+        ],
+        ready: true,
+      },
+    ],
+  },
 ];
 
 export type Card = { id: string; front: string; definition: string; remember: string };
@@ -2102,6 +2806,14 @@ const definitions: Record<string, string> = {
   "income-statement-basics": "The income statement shows revenue minus expenses. A credit sale that is never paid becomes a bad debt. Assets earn for years, expenses are used up now.",
   "timing-dividends": "A prepaid expense is paid ahead and is an asset. An outstanding expense is used but unpaid and is a liability. A dividend is a share of profit paid to owners, not an expense.",
   "alpha-case": "In Alpha Consulting's first month, every transaction (prepaid insurance, credit sale, credit purchase, accrued salary, bad debt, dividend) keeps Assets = Liabilities + Equity.",
+  "types-of-accounts": "An account tracks all transactions for one item. The five types are assets, liabilities, equity, revenue and expenses. Owner drawings reduce equity and are not an expense.",
+  "double-entry": "Every transaction has a debit and an equal credit. Debit what comes in, credit what goes out. Debit the receiver, credit the giver. Debit expenses and losses, credit incomes and gains.",
+  "balance-sheet-accounts": "Total debits equal total credits, and the trial balance checks it. Equity sits with liabilities because the owner and the business are separate entities.",
+  "inventory-valuation": "COGS = opening inventory + purchases - closing inventory. FIFO sells the oldest first, LIFO the newest first, and weighted average uses one average cost. Use one method consistently.",
+  depreciation: "Depreciation spreads a fixed asset's cost over its life as a non-cash expense. Straight line charges the same each year. Written down value charges a percentage of the opening book value.",
+  "financial-statements": "The income statement shows performance over a period, the balance sheet shows position on a date, and the cash flow statement shows the movement of cash.",
+  "statement-structure": "The trading account gives gross profit and the profit and loss account gives net profit. Cash flow is split into operating, investing and financing activities.",
+  "transaction-impact": "One transaction can change the income statement, the balance sheet and the cash flow statement together, and Assets = Liabilities + Equity always stays balanced.",
 };
 
 /** One flashcard per finished lesson: term on the front, plain definition on the back. */
