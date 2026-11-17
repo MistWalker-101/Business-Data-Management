@@ -77,7 +77,8 @@ export default function CourseIntro() {
       <div className="rounded-lg border-l-4 border-accent bg-background/40 p-4 text-sm">
         <span className="font-mono text-xs text-accent">ON THIS SITE </span>
         The first phase follows the opening weeks: economics foundations, demand and supply, and how businesses buy, up
-        to the decision-making unit (lectures L1.1 to L3.6).
+        to the decision-making unit (lectures L1.1 to L3.6). Week 5 adds finance and accounting basics: assets,
+        liabilities, equity and the income statement (lectures L5.1 to L5.10).
       </div>
 
       <div className="space-y-3">

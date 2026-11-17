@@ -1367,6 +1367,703 @@ export const modules: Module[] = [
       },
     ],
   },
+  {
+    id: "5",
+    title: "Finance and accounting basics",
+    blurb: "Assets, liabilities, equity and the income statement: the numbers behind most business data.",
+    topics: [
+      {
+        id: "accounting-intro",
+        title: "What accounting is and why it matters",
+        lecture: "L5.1 / L5.2 / L5.3",
+        summary: "Accounting turns day-to-day business activity into structured numbers that other people can read and trust.",
+        oneLiner: {
+          love: "You keep a shared note of who paid for dinner and who owes whom. You both trust it because you write it the same way every time.",
+          cafe: "Every sale, bill and wage at a cafe is written down in the same way, so the owner and the bank read the same story.",
+        },
+        takeaway: "Accounting is the language of business, and GAAP makes sure everyone speaks it the same way.",
+        points: [
+          "Most of what we call data or big data is ==money in disguise==: transactions, inventory, payroll. A data analyst who doesn't understand the basics can get the business into trouble.",
+          "Warren Buffett: accounting is ==the language of business==. A business uses it to communicate its transactions: selling, purchasing, spending and investing.",
+          "**Financial accounting** converts day-to-day activity into ==structured financial information== that users can understand. Its key goal is to ==record and report the company's financial performance==.",
+          "Why a business needs it: to ==capture its activity== meaningfully, to ==track performance== (is the company making money or losing it?), and to ==build trust== by following one common set of rules.",
+          "**GAAP** (generally accepted accounting principles) are standard rules every company follows when preparing its statements. Without them you couldn't compare one company with another. In India, the Accounting Standards Board draws on these principles.",
+          "As a data analyst you can be an ==internal user== (on the company's own data team) or an ==external user== (a financial or credit analyst at another organisation). You could be either.",
+        ],
+        lists: [
+          {
+            title: "Four functions of financial accounting",
+            items: [
+              "Recording: logging every transaction. It started as bookkeeping, including the double-entry method.",
+              "Classifying: grouping similar transactions together. Sales in one bucket, each kind of expense in another, investments in another.",
+              "Summarising: turning the classified data into reports. The three main ones are the ==income statement== (profit and loss account), the ==balance sheet== and the ==cash flow statement==.",
+              "Interpreting and communicating: users read, analyse and use the reports to make decisions.",
+            ],
+          },
+          {
+            title: "Who uses accounting information",
+            items: [
+              "Internal users: the company's management, employees and suppliers, and the departments inside it.",
+              "External users: lenders (a bank like SBI that has loaned money), investors and shareholders, analysts who track listed companies, and government agencies.",
+            ],
+          },
+          {
+            title: "Three core principles (GAAP)",
+            items: [
+              "Revenue recognition: record a sale ==when the goods or services are provided== and accepted, at the amount you expect to receive, ==regardless of when the cash arrives==.",
+              "Expense recognition (the matching principle): record an expense in ==the same period as the revenue it helped generate==, even if you pay later.",
+              "Cost principle (the measurement principle): record an asset at its ==original historical price==, whatever its market value is today.",
+            ],
+          },
+        ],
+        table: {
+          title: "Three types of accounting",
+          head: ["Type", "Focus", "Who it serves"],
+          rows: [
+            ["Financial accounting", "Record, classify, summarise and report day-to-day transactions", "Internal and external users"],
+            ["Cost and management accounting", "Controlling costs, becoming more efficient, deciding on investments such as new machinery", "Inside the organisation"],
+            ["Tax accounting", "Following the tax rules set by the state or central government", "The company meeting its tax obligations"],
+          ],
+        },
+        worked: {
+          problem:
+            "A company delivers headphones in October and the customer pays in December. It pays a sales commission in November for that October sale. It bought machinery in 2010 for Rs 5 lakh that would sell for more today. When is each item recorded, and at what value?",
+          steps: [
+            "Revenue recognition: the sale is recorded in October, when the goods were delivered and accepted. December, when the cash arrives, doesn't matter.",
+            "Matching principle: the commission is an expense of October, the same period as the sale it helped generate, even though it is paid in November.",
+            "Cost principle: the machinery stays on the books at its historical cost of Rs 5 lakh, not its current market value.",
+          ],
+        },
+        checks: [
+          {
+            kind: "mcq",
+            q: "A company delivers goods in October and the client pays in December. When is the revenue recognised?",
+            options: ["October", "December", "When the invoice is paid in full", "At the end of the year"],
+            answer: 0,
+            why: "Revenue is recognised when the goods are provided to the customer, not when the cash comes in.",
+          },
+          {
+            kind: "mcq",
+            q: "Which principle says an expense belongs in the same period as the revenue it helped generate?",
+            options: ["Cost principle", "Matching principle", "Revenue recognition principle", "Measurement principle"],
+            answer: 1,
+            why: "The expense recognition (matching) principle pairs expenses with the revenue they helped earn.",
+          },
+          {
+            kind: "mcq",
+            q: "A machine bought for Rs 5 lakh in 2010 is worth more today. How does the cost principle record it?",
+            options: ["At today's market value", "At Rs 5 lakh, its original price", "At the average of both", "It isn't recorded"],
+            answer: 1,
+            why: "The cost principle records assets at their original historical price.",
+          },
+          {
+            kind: "mcq",
+            q: "Which type of accounting is mainly internal and helps management control costs and decide on investments?",
+            options: ["Financial accounting", "Tax accounting", "Cost and management accounting", "Public accounting"],
+            answer: 2,
+            why: "Cost and management accounting stays inside the organisation and focuses on costs and investment decisions.",
+          },
+          {
+            kind: "mcq",
+            q: "A credit analyst at a bank reads a company's statements before approving a loan. This analyst is a(n)...",
+            options: ["Internal user", "External user", "Gatekeeper", "Shareholder only"],
+            answer: 1,
+            why: "A lender looks at the company from outside, so it is an external user.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "assets",
+        title: "Assets: the asset side of the balance sheet",
+        lecture: "L5.4",
+        summary: "An asset is something the business owns or controls that will help it earn money in the future.",
+        oneLiner: {
+          love: "Your partner's car that gets you both to work is an asset. The petrol you burn driving it is not.",
+          cafe: "The cafe's espresso machine is an asset. The coffee beans it grinds today are used up today.",
+        },
+        takeaway: "If it will keep earning for you, it's an asset. If you hold it to sell, it's a product.",
+        points: [
+          "The **balance sheet** is a statement on a specific date. One side shows what the business owns (assets), the other shows what it owes and how it was funded.",
+          "An asset is something the business ==owns or controls== so that it can earn revenue or profit in the future. Example: a car owned by an Uber driver.",
+          "Intention matters. A car for an Uber driver or a transporter is an asset. A car for a ==car dealer who buys and sells cars is a product==, not an asset. A plot of land held by a real estate company that trades land is also a product.",
+          "Three tests for an asset: ==owned or controlled by the company==, ==creates future economic value==, and gives a ==competitive advantage==.",
+        ],
+        lists: [
+          {
+            title: "Fixed assets",
+            items: [
+              "Used for a long time: outside 12 months, and on average about three to five years.",
+              "Examples: land, the building the company works in, plant and machinery, furniture and fixtures.",
+            ],
+          },
+          {
+            title: "Current assets",
+            items: [
+              "Liquid or nearly liquid, used to ==run day-to-day operations==. Anything that is cash or can be turned into cash.",
+              "Cash and bank balances, plus marketable securities or short-term investments.",
+              "Debtors or receivables: customers who bought on credit and haven't paid yet.",
+              "Inventory: raw materials, work in progress and finished goods.",
+              "Short-term loans and advances given to other organisations, and prepaid expenses such as a year of insurance paid in advance.",
+              "The three key types to remember: ==cash and bank, debtors, inventory==.",
+            ],
+          },
+          {
+            title: "Investments",
+            items: [
+              "Long-term investments from surplus cash, such as government securities and bonds.",
+              "Strategic stakes in other companies. The lecture's example is Tata Motors holding a large stake in Jaguar Land Rover.",
+              "Equity or non-equity investments, including investing in startups as an angel or first-time investor.",
+            ],
+          },
+          {
+            title: "Tangible and intangible assets",
+            items: [
+              "Tangible: you can touch and feel it (machinery, building, plant, furniture, land).",
+              "Intangible: no physical form but real value, as long as the company owns it and it creates future value.",
+              "Examples: a pharmaceutical company's drug patents, a software company's source code, apps and platforms, a purchased customer database.",
+            ],
+          },
+        ],
+        worked: {
+          problem:
+            "An electronics distributor buys and sells laptops. It also owns a delivery van, holds Rs 3 lakh in unpaid customer bills and has a patent on a charging design. Classify each.",
+          steps: [
+            "Laptops held for sale: a product held as inventory, which is a current asset. The distributor buys and sells them rather than using them to earn.",
+            "Delivery van: a fixed, tangible asset, used for years to earn.",
+            "Unpaid customer bills: debtors (receivables), a current asset.",
+            "Patent: an intangible asset, because it has no physical form but creates future value.",
+          ],
+        },
+        checks: [
+          {
+            kind: "mcq",
+            q: "A dealer who buys and sells cars looks at the cars on the lot. For the dealer these are...",
+            options: ["Fixed assets", "Products, not assets", "Liabilities", "Equity"],
+            answer: 1,
+            why: "Something held to buy and sell is a product. The same car would be an asset for an Uber driver.",
+          },
+          {
+            kind: "mcq",
+            q: "Which one is a current asset?",
+            options: ["Factory building", "Debtors (receivables)", "Plant and machinery", "Land"],
+            answer: 1,
+            why: "Debtors will turn into cash soon, so they are current assets. The others are fixed assets.",
+          },
+          {
+            kind: "mcq",
+            q: "A drug company's patent on a new medicine is...",
+            options: ["A tangible fixed asset", "An intangible asset", "A current liability", "An expense"],
+            answer: 1,
+            why: "A patent can't be touched but is owned and creates future value, so it is an intangible asset.",
+          },
+          {
+            kind: "mcq",
+            q: "Fixed assets are usually used over a period of...",
+            options: ["Less than a week", "About a month", "More than 12 months", "Exactly one day"],
+            answer: 2,
+            why: "Fixed assets are long-term, beyond 12 months.",
+          },
+          {
+            kind: "mcq",
+            q: "A company pays a full year of insurance on day one. Right after paying, this is a...",
+            options: ["Fixed asset", "Current asset (prepaid expense)", "Long-term liability", "Dividend"],
+            answer: 1,
+            why: "It is paid in advance for a benefit to come, so it counts as a current asset called a prepaid expense.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "liabilities",
+        title: "Liabilities: the liability side of the balance sheet",
+        lecture: "L5.5",
+        summary: "A liability is something the business owes to someone else, from a past deal, to be paid in cash, goods or services.",
+        oneLiner: {
+          love: "You borrowed money from a friend for a phone. It is not yours to spend, because you owe it back.",
+          cafe: "The cafe got milk on credit and the supplier expects payment in 30 days. That bill is a liability.",
+        },
+        takeaway: "What you own is an asset. What you owe is a liability. Short debts are current, long debts are not.",
+        points: [
+          "A liability is ==what the business owes==, where an asset is what it owns. It is an obligation to a third party: a lender, a supplier, employees or the government.",
+          "Three characteristics: it ==arises from a past transaction==, it involves a ==future outflow of resources== (cash, goods or services), and it is a ==legal obligation==.",
+          "Lecture example: an electronic shop buys phones worth Rs 2 lakh on credit, payable in 30 days. Past transaction, future cash outflow, legal obligation, and due soon, so it is a current liability.",
+        ],
+        lists: [
+          {
+            title: "Current liabilities",
+            items: [
+              "Short-term obligations, paid within about 12 months. They arise from running day-to-day operations.",
+              "Creditors: suppliers who sold you raw materials on credit. Credit periods are usually 30 to 60 days, at most about 90.",
+              "Accrued or outstanding expenses, such as salaries not yet paid.",
+              "Income tax payable, and accounts or notes payable (promissory notes to suppliers).",
+            ],
+          },
+          {
+            title: "Non-current liabilities (long-term loans)",
+            items: [
+              "Paid back over more than 12 months, and meant to ==fund long-term assets== such as machinery, buildings and land.",
+              "The business repays the loan and also pays ==interest==. Think of a home loan of 10 to 30 years.",
+              "Lecture example: the electronic shop takes a Rs 20 lakh loan from SBI to repay over five years, a long-term liability.",
+            ],
+          },
+          {
+            title: "Secured and unsecured loans",
+            items: [
+              "Secured loan: backed by an asset (property, gold) called ==collateral==. It gives the lender a cushion, so the interest rate is ==lower== and terms are better.",
+              "Unsecured loan: no security. The lender takes more risk, so the interest rate is ==higher==. Higher risk, higher return.",
+            ],
+          },
+        ],
+        table: {
+          title: "Current vs non-current liabilities",
+          head: ["", "Current", "Non-current"],
+          rows: [
+            ["Due in", "Within about 12 months", "Beyond 12 months"],
+            ["Purpose", "Fund day-to-day operations", "Fund long-term assets"],
+            ["Examples", "Creditors, outstanding salaries, tax payable", "Long-term bank loans"],
+          ],
+        },
+        worked: {
+          problem: "Classify: (a) Rs 50,000 owed to a raw-material supplier due in 45 days, (b) a 15-year loan for a new factory, (c) salaries earned this month but unpaid.",
+          steps: [
+            "(a) Creditors, a current liability: due within a short period and part of daily operations.",
+            "(b) Non-current liability: it funds a long-term asset and is repaid over more than 12 months.",
+            "(c) Outstanding expense, a current liability: employees can't wait for a long time to be paid.",
+          ],
+        },
+        checks: [
+          {
+            kind: "mcq",
+            q: "Which is NOT one of the three characteristics of a liability?",
+            options: ["Arises from a past transaction", "Involves a future outflow of resources", "It must be a physical object", "It is a legal obligation"],
+            answer: 2,
+            why: "A liability needn't be physical. It is an obligation from a past deal, to be settled in the future.",
+          },
+          {
+            kind: "mcq",
+            q: "A supplier gives a business 45 days to pay for raw materials. This is a...",
+            options: ["Non-current liability", "Current liability", "Fixed asset", "Dividend"],
+            answer: 1,
+            why: "It is a short-term obligation from day-to-day operations, so it is a current liability (creditors).",
+          },
+          {
+            kind: "mcq",
+            q: "Why is a secured loan usually cheaper than an unsecured one?",
+            options: ["The bank is less risky because collateral backs it", "The bank hates interest", "The loan is shorter", "The law caps the rate"],
+            answer: 0,
+            why: "Collateral gives the lender a cushion, so it takes less risk and charges less interest.",
+          },
+          {
+            kind: "mcq",
+            q: "A Rs 20 lakh bank loan repaid over five years is mainly a...",
+            options: ["Current asset", "Long-term (non-current) liability", "Prepaid expense", "Intangible asset"],
+            answer: 1,
+            why: "It is repaid over more than 12 months, so it is a non-current liability.",
+          },
+          {
+            kind: "mcq",
+            q: "Unpaid employee salaries at month end are classed as...",
+            options: ["An accrued (outstanding) expense, a current liability", "A fixed asset", "A long-term loan", "Equity"],
+            answer: 0,
+            why: "The business owes the pay soon, so it is an outstanding expense and a current liability.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "accounting-equation",
+        title: "Capital and the accounting equation",
+        lecture: "L5.6",
+        summary: "Everything a company owns is funded either by what it owes or by what its owners put in: Assets = Liabilities + Owner's equity.",
+        oneLiner: {
+          love: "A flat you bought for Rs 50 lakh: say Rs 30 lakh is the home loan and Rs 20 lakh is your own money. The flat is always funded by the two together.",
+          cafe: "A cafe's new oven is paid for with the owner's savings, a bank loan, or both. There is no third source.",
+        },
+        takeaway: "Assets = Liabilities + Equity, and every transaction keeps both sides equal.",
+        points: [
+          "**Equity capital** is the owners' money in the business. It starts with the ==initial capital== (also called paid-up capital) and changes over time.",
+          "Equity = money invested + ==accumulated profits== (reserves) - accumulated losses - owners' withdrawals.",
+          "Reserves and surplus include the profit and loss balance, general reserves, ==capital reserve== (profit from selling a non-operating item such as machinery) and ==securities premium==.",
+          "Securities premium: if a share has a face value of Rs 10 and is issued at Rs 50, the Rs 40 difference is the share premium.",
+          "The accounting equation: ==Assets = Liabilities + Owner's equity==. Total assets are always funded either by liabilities or by the owners' money, so the equation always balances.",
+        ],
+        lists: [
+          {
+            title: "Equity capital vs preference capital",
+            items: [
+              "Preference shareholders get a ==fixed, guaranteed dividend== (for example 10%). Equity shareholders get no fixed return.",
+              "On liquidation, preference shareholders are paid ==first==. Example: Rs 100 equity and Rs 100 preference, with only Rs 150 to distribute. Preference gets the first Rs 100 and equity gets the remaining Rs 50.",
+              "Why equity still dominates: its return has ==no ceiling== if the company does well, and equity holders get ==voting rights==. Preference holders have none.",
+            ],
+          },
+        ],
+        worked: {
+          problem:
+            "Alpha Consulting starts with Rs 50,000 cash from the founder. It then buys servers worth Rs 10,000 on credit. Later it pays Rs 4,000 cash to the vendor. Check the equation after each step.",
+          steps: [
+            "Founder invests Rs 50,000: assets (cash) 50,000 = liabilities 0 + equity 50,000.",
+            "Buys servers on credit: assets 50,000 + 10,000 = 60,000. Liabilities 10,000 + equity 50,000 = 60,000.",
+            "Pays Rs 4,000 to the vendor: assets fall to 56,000. Liabilities fall to 6,000. Equity stays 50,000, so 6,000 + 50,000 = 56,000.",
+            "Each time, both sides moved together, so the equation balanced.",
+          ],
+        },
+        checks: [
+          {
+            kind: "mcq",
+            q: "The accounting equation is...",
+            options: ["Assets = Liabilities - Equity", "Assets = Liabilities + Owner's equity", "Equity = Assets + Liabilities", "Liabilities = Assets + Equity"],
+            answer: 1,
+            why: "Everything the company owns is funded by what it owes plus what the owners put in.",
+          },
+          {
+            kind: "num",
+            q: "Alpha Consulting has Rs 50,000 equity and buys servers worth Rs 10,000 on credit. What are its total assets, in rupees?",
+            answer: 60000,
+            why: "Cash 50,000 plus servers 10,000 is 60,000. The liability of 10,000 plus equity 50,000 also gives 60,000.",
+          },
+          {
+            kind: "num",
+            q: "It then pays Rs 4,000 cash to the vendor. What is its liability now, in rupees?",
+            answer: 6000,
+            why: "The Rs 10,000 owed falls by 4,000 to 6,000. Assets also fall by 4,000 to 56,000.",
+          },
+          {
+            kind: "mcq",
+            q: "On liquidation, who is repaid first?",
+            options: ["Equity shareholders", "Preference shareholders", "Both at the same time", "The founders"],
+            answer: 1,
+            why: "Preference shareholders get priority over equity shareholders.",
+          },
+          {
+            kind: "mcq",
+            q: "A share with face value Rs 10 is issued at Rs 50. The Rs 40 extra is called...",
+            options: ["Capital reserve", "Securities (share) premium", "Bad debt", "Prepaid expense"],
+            answer: 1,
+            why: "The premium charged over the face value is the securities premium.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "accounting-for-analysts",
+        title: "Why accounting matters for data analysts",
+        lecture: "L5.7",
+        summary: "Three numbers (assets, liabilities, equity) let an analyst judge a company's health, read its data correctly and suggest decisions.",
+        oneLiner: {
+          love: "Someone says they earn well. You only understand what that means once you see how much they owe and how much they have saved.",
+          cafe: "Sales are up 25% at the cafe, but the till is emptier and customers owe you more. Growth that isn't collected isn't real.",
+        },
+        takeaway: "Read data through accounting concepts and you see the health, the truth and the next decision.",
+        points: [
+          "Knowing assets tells you ==where the business invests its money==. Liabilities tell you ==how funds are raised and borrowed==. Equity tells you ==how much value is created for shareholders==.",
+          "Three ways accounting helps an analyst: understand the ==business health==, ==interpret data correctly==, and ==propose decisions== to senior stakeholders.",
+        ],
+        lists: [
+          {
+            title: "Example 1: business health (ABC Limited)",
+            items: [
+              "Assets Rs 100 crore, liabilities Rs 85 crore, equity Rs 15 crore.",
+              "Liabilities are far bigger than equity, so the company is ==highly leveraged== (heavily funded by debt).",
+              "A loss of just Rs 10 to 15 crore could wipe out all the equity, so its financial health looks ==fragile or risky==.",
+              "Be careful: that's only a first read. You need many other data points before a firm conclusion.",
+            ],
+          },
+          {
+            title: "Example 2: interpreting data",
+            items: [
+              "Sales are up 25%. But cash is declining, liabilities are rising and receivables are high.",
+              "Growth is not real if it is ==credit-driven==: the company isn't collecting the money it is owed.",
+              "Debt isn't automatically bad either. Judge it by what it was used for and what growth it brought.",
+            ],
+          },
+          {
+            title: "Example 3: proposing decisions",
+            items: [
+              "Rs 20 crore of cash sits idle, so the return on assets is low.",
+              "An analyst can propose: invest in an expansion project, pay off outstanding liabilities, or return the money as dividends.",
+            ],
+          },
+        ],
+        worked: {
+          problem: "A firm's sales grew 25% this year. Cash fell, receivables rose and liabilities rose. Is the growth healthy?",
+          steps: [
+            "Sales growth alone looks good.",
+            "But cash is falling and receivables are rising, so customers are buying on credit and not paying yet.",
+            "Liabilities are also rising, so the firm is probably borrowing to cover the gap.",
+            "Conclusion: the growth is credit-driven and not real. Check collections before celebrating.",
+          ],
+        },
+        checks: [
+          {
+            kind: "mcq",
+            q: "A company has assets of Rs 100 crore, liabilities of Rs 85 crore and equity of Rs 15 crore. It looks...",
+            options: ["Debt-free", "Highly leveraged", "Very liquid", "Overcapitalised"],
+            answer: 1,
+            why: "Liabilities are far larger than equity, so it depends heavily on debt.",
+          },
+          {
+            kind: "mcq",
+            q: "Sales rise 25%, but cash falls and receivables rise. What is the best reading?",
+            options: ["Growth is real and healthy", "Growth is credit-driven and may not be real", "The company will certainly go bankrupt", "Nothing can be said"],
+            answer: 1,
+            why: "The company is selling but not collecting, which is why cash is falling.",
+          },
+          {
+            kind: "mcq",
+            q: "Rs 20 crore of cash sits idle. Which is NOT one of the lecture's suggested uses?",
+            options: ["Invest in an expansion project", "Pay off outstanding liabilities", "Return it as dividends", "Hide it from shareholders"],
+            answer: 3,
+            why: "The lecture suggests investing, paying off liabilities or returning dividends.",
+          },
+          {
+            kind: "mcq",
+            q: "Idle cash tells an analyst that...",
+            options: ["Return on assets is low", "Equity is negative", "Debt is bad", "Sales are zero"],
+            answer: 0,
+            why: "Assets that sit idle aren't earning a return, so return on assets is low.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "income-statement-basics",
+        title: "The income statement: revenue and expenses",
+        lecture: "L5.8",
+        summary: "The income statement (profit and loss account) shows what a business earned and what it spent to earn it.",
+        oneLiner: {
+          love: "A friend who always orders big isn't richer. What matters is what is left after the bills.",
+          cafe: "A cafe can sell more than its rival and still earn less, if its costs run away.",
+        },
+        takeaway: "Higher revenue is not higher profit. Watch costs, and check that credit sales turn into cash.",
+        points: [
+          "The income statement is also called the trading and profit and loss account. Its top line is ==revenue (sales)==: money from selling goods or services.",
+          "Lecture example: Ravi's lemonade stall sells at Rs 10 a glass. On 1 June he sells 50 glasses, so revenue is Rs 500. At about 60 glasses a day for 30 days, June revenue is 1,800 glasses x Rs 10 = Rs 18,000.",
+          "==Expenses== are the costs of running the business and generating revenue: rent, salaries, marketing, utilities, raw materials.",
+          "==Revenue minus expenses = profit.== Companies often chase revenue first to scale, then control costs. Capital-heavy sectors like cement start with much higher costs than software.",
+          "Asset vs expense: an asset ==helps earn revenue in the future== (a juice machine). An expense is ==used up now== (lemons, sugar, cups, rent). Fuel for a car is an expense, the car is an asset.",
+          "Cash sale: paid on the spot. ==Credit sale==: the customer promises to pay later, often in 30 or 60 days. The buyer is a debtor or receivable.",
+          "==Bad debt==: if a credit customer never pays, the business writes it off as an expense. If Ravi sold Rs 200 on credit and Rs 50 was never paid, that Rs 50 is a loss.",
+          "Credit sales are normal, especially in B2B. But an analyst should compare sales growth with cash flow to see whether the sales are real.",
+        ],
+        lists: [
+          {
+            title: "Fixed and variable expenses",
+            items: [
+              "Variable: change with production or sales. Lemons, sugar and cups rise as Ravi sells more glasses.",
+              "Fixed: don't change with sales, at least in the short term. The shop rent is the same for 1 glass or 1,000.",
+              "Fixed costs can step up if the business scales a lot, such as renting a second shop.",
+            ],
+          },
+        ],
+        table: {
+          title: "Why revenue is not profit",
+          head: ["", "Revenue", "Expenses", "Profit"],
+          rows: [
+            ["Company A", "Rs 1,00,000", "Rs 50,000", "Rs 50,000"],
+            ["Company B", "Rs 1,50,000", "Rs 1,20,000", "Rs 30,000"],
+          ],
+        },
+        worked: {
+          problem: "Ravi spends Rs 200 on lemons, Rs 100 on sugar and Rs 50 on cups. He also buys a juice machine. Which of these are expenses and which is an asset?",
+          steps: [
+            "Lemons, sugar and cups are used up making lemonade: expenses, Rs 350 in total.",
+            "The juice machine will help earn revenue for a long time: an asset, not an expense.",
+          ],
+        },
+        checks: [
+          {
+            kind: "num",
+            q: "Ravi sells about 60 glasses a day at Rs 10 a glass for 30 days. What is his June revenue, in rupees?",
+            answer: 18000,
+            why: "60 x 30 = 1,800 glasses, and 1,800 x 10 = Rs 18,000.",
+          },
+          {
+            kind: "num",
+            q: "Company B has revenue of Rs 1,50,000 and expenses of Rs 1,20,000. What is its profit, in rupees? (Type without commas.)",
+            answer: 30000,
+            why: "150000 minus 120000 is 30000. Company B has more revenue than A but less profit.",
+          },
+          {
+            kind: "mcq",
+            q: "A customer who bought on credit never pays. The business writes it off as a...",
+            options: ["Dividend", "Bad debt (an expense)", "Fixed asset", "Capital reserve"],
+            answer: 1,
+            why: "Money that will never come back is a bad debt, treated as an expense or loss.",
+          },
+          {
+            kind: "mcq",
+            q: "Shop rent that stays the same whether Ravi sells 1 or 1,000 glasses is a...",
+            options: ["Variable expense", "Fixed expense", "Credit sale", "Prepaid asset"],
+            answer: 1,
+            why: "Fixed expenses don't change with sales volume in the short term.",
+          },
+          {
+            kind: "mcq",
+            q: "Ravi buys a juice machine that will serve him for years. It is...",
+            options: ["An expense", "An asset", "A bad debt", "A dividend"],
+            answer: 1,
+            why: "It helps generate future revenue, so it is an asset, unlike lemons that are used up.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "timing-dividends",
+        title: "Timing concepts and dividends",
+        lecture: "L5.9",
+        summary: "An expense counts when it is incurred, not when it is paid. Prepaid expenses are assets, outstanding expenses are liabilities, and dividends are not expenses.",
+        oneLiner: {
+          love: "Booking a year of gym in January doesn't make it January's cost. You use it one month at a time.",
+          cafe: "The cafe's weekly rent is due on Sunday, but Wednesday's coffee already used up three days of it.",
+        },
+        takeaway: "Expenses follow use, not payment. Dividends come out of profit, they are not a cost.",
+        points: [
+          "==Purchases== are expenses for key raw materials, or goods bought to process or sell. They can be cash purchases or ==credit purchases== (the supplier is a creditor or payable).",
+          "Other expenses, like utilities, electricity, gas, water and salaries, can also be credit expenses paid later.",
+          "Lecture example: lemons Rs 200 in cash, sugar Rs 100 on credit and rent Rs 300 as a credit expense. The day's expense is Rs 600, even though Rs 400 is unpaid.",
+          "==Not paying in cash doesn't mean it isn't an expense.== It still matches the revenue it helped earn.",
+          "==Dividend== = a part of net profit paid out to the owners or shareholders. Net profit = sales minus total expenses.",
+          "Example: Ravi's revenue is Rs 500 and expenses are Rs 400, so profit is Rs 100. He keeps Rs 60 for growth and takes Rs 40 as a dividend.",
+          "==A dividend is not an expense==. Expenses come before profit, dividends come after. No profit means no dividend. Investors judge companies by their dividend record.",
+        ],
+        lists: [
+          {
+            title: "Prepaid and outstanding expenses (rent Rs 2,100 a week = Rs 300 a day)",
+            items: [
+              "Prepaid expense: paid in advance. If Ravi has paid the whole week and used day one, Rs 300 is the expense and Rs 1,800 is a ==prepaid expense, which is an asset== because it gives future benefit.",
+              "Outstanding expense: used but not yet paid. If Ravi hasn't paid for three days, 3 x Rs 300 = Rs 900 is an ==outstanding expense, which is a liability==.",
+              "They are mirror images: prepaid is an asset, outstanding is a liability.",
+            ],
+          },
+        ],
+        worked: {
+          problem: "Rent is Rs 2,100 for a week (Rs 300 a day). (a) Ravi paid the full week up front and it is the end of day 1. (b) Ravi has paid nothing and it is the end of day 3. What is recorded?",
+          steps: [
+            "(a) Expense so far: Rs 300. Prepaid expense (asset): 2,100 minus 300 = Rs 1,800.",
+            "(b) Expense so far: 3 x 300 = Rs 900, unpaid. This is an outstanding expense (liability) of Rs 900.",
+          ],
+        },
+        checks: [
+          {
+            kind: "num",
+            q: "Weekly rent is Rs 2,100 and Ravi has paid for the whole week. At the end of day 1, how much is a prepaid expense (asset), in rupees?",
+            answer: 1800,
+            why: "Rs 300 is used up on day 1, so 2,100 minus 300 leaves Rs 1,800 as a prepaid asset.",
+          },
+          {
+            kind: "num",
+            q: "Ravi hasn't paid rent for three days (Rs 300 a day). What is the outstanding expense, in rupees?",
+            answer: 900,
+            why: "3 x 300 is 900. It is a liability because Ravi still has to pay it.",
+          },
+          {
+            kind: "mcq",
+            q: "A prepaid expense is recorded as a(n)...",
+            options: ["Asset", "Liability", "Dividend", "Revenue"],
+            answer: 0,
+            why: "It gives a future benefit, so it is an asset until used up.",
+          },
+          {
+            kind: "mcq",
+            q: "Dividends are...",
+            options: ["An expense that reduces profit", "A distribution of profit to owners", "A kind of bad debt", "A current asset"],
+            answer: 1,
+            why: "Dividends are paid out of profit, after expenses, so they are not an expense.",
+          },
+          {
+            kind: "mcq",
+            q: "A company buys sugar on credit. Is it an expense now?",
+            options: ["No, only when paid", "Yes, even though it isn't paid yet", "Only if above Rs 100", "Only at year end"],
+            answer: 1,
+            why: "Expenses are counted when incurred, even if the cash is paid later.",
+          },
+        ],
+        ready: true,
+      },
+      {
+        id: "alpha-case",
+        title: "Case: Alpha Consulting's first month",
+        lecture: "L5.10",
+        summary: "Seven transactions, each checked against Assets = Liabilities + Equity. This pulls the whole week together.",
+        oneLiner: {
+          love: "Splitting a trip bill, you note who paid, who owes and what each person's share is, and it all has to add up.",
+          cafe: "The cafe's first month: insurance prepaid, a big order on credit, a supplier bill, wages due. Each one nudges the books in a set way.",
+        },
+        takeaway: "Every transaction keeps assets equal to liabilities plus equity. Work out which side each part touches.",
+        points: [
+          "Each transaction below changes the balance sheet. Check that assets still equal liabilities plus equity afterwards.",
+        ],
+        lists: [
+          {
+            title: "The transactions",
+            items: [
+              "1. Pays Rs 6,000 cash for a six-month insurance policy. Cash falls 6,000 and a ==prepaid expense (current asset) rises 6,000==. Net effect on assets is zero. After one month, Rs 1,000 is expense and Rs 5,000 is still an asset.",
+              "2. Delivers an IT project for Rs 20,000: Rs 5,000 cash now and Rs 15,000 within 30 days. Assets rise by 5,000 cash plus 15,000 receivables. ==Equity rises by the 20,000 sale==.",
+              "3. Buys Rs 3,000 of supplies on credit, payable in 45 days. ==Inventory (asset) rises 3,000 and accounts payable (liability) rises 3,000==.",
+              "4. Pays Rs 2,000 cash for a Google ad campaign. Cash falls 2,000 and ==equity falls 2,000== (expense).",
+              "5. Employees earned Rs 8,000 of salary but payday is the 5th of next month. Assets don't change. ==Liabilities rise 8,000, equity falls 8,000==.",
+              "6. A small client who owes Rs 1,000 goes bankrupt. Receivables (assets) fall 1,000 and equity falls 1,000: a ==bad debt expense==.",
+              "7. The founders take Rs 4,000 as a dividend. Cash falls 4,000 and equity falls 4,000. Liabilities don't change.",
+            ],
+          },
+        ],
+        worked: {
+          problem: "Check transaction 2: a Rs 20,000 sale with Rs 5,000 paid now and Rs 15,000 due in 30 days. Does the equation balance?",
+          steps: [
+            "Assets: cash +5,000 and receivables +15,000 = +20,000.",
+            "Liabilities: no change, +0.",
+            "Equity: the sale adds +20,000.",
+            "20,000 = 0 + 20,000, so the equation balances. The whole 20,000 counts as a sale even though only 5,000 was paid.",
+          ],
+        },
+        checks: [
+          {
+            kind: "num",
+            q: "Alpha pays Rs 6,000 for a six-month insurance policy. After one month, how much is still a prepaid asset, in rupees?",
+            answer: 5000,
+            why: "6,000 over six months is Rs 1,000 a month. After one month, 5,000 is left as an asset.",
+          },
+          {
+            kind: "mcq",
+            q: "Alpha makes a Rs 20,000 sale: Rs 5,000 cash and Rs 15,000 on credit. How much revenue is recorded?",
+            options: ["Rs 5,000", "Rs 15,000", "Rs 20,000", "Rs 0"],
+            answer: 2,
+            why: "The full sale is revenue. The credit part is a receivable, an asset.",
+          },
+          {
+            kind: "mcq",
+            q: "Alpha buys Rs 3,000 of supplies on credit. What changes?",
+            options: ["Inventory up, accounts payable up", "Cash down, inventory up", "Equity up, cash up", "Nothing changes"],
+            answer: 0,
+            why: "An asset (inventory) and a liability (payable) both rise by 3,000.",
+          },
+          {
+            kind: "mcq",
+            q: "Employees earned Rs 8,000 but won't be paid until next month. The effect is...",
+            options: ["Assets fall 8,000", "Liabilities up 8,000 and equity down 8,000", "Equity up 8,000", "No effect"],
+            answer: 1,
+            why: "The salary is an expense (equity down) and the business owes it (liability up).",
+          },
+          {
+            kind: "mcq",
+            q: "A client who owed Rs 1,000 goes bankrupt. Alpha writes it off. This reduces...",
+            options: ["Receivables and equity", "Cash and liabilities", "Inventory and equity", "Liabilities only"],
+            answer: 0,
+            why: "The receivable (asset) disappears and the bad debt expense lowers equity.",
+          },
+          {
+            kind: "mcq",
+            q: "The founders take Rs 4,000 as a dividend. What happens?",
+            options: ["Cash and equity fall by 4,000", "Liabilities rise by 4,000", "Revenue falls by 4,000", "Receivables fall by 4,000"],
+            answer: 0,
+            why: "Cash leaves the business and equity shrinks by the same amount.",
+          },
+        ],
+        ready: true,
+      },
+    ],
+  },
 ];
 
 export type Card = { id: string; front: string; definition: string; remember: string };
@@ -1395,6 +2092,16 @@ const definitions: Record<string, string> = {
   "org-buying": "Organisational buying is how a company purchases: eight steps, from problem recognition to post-usage review, with suppliers chosen by weighted score.",
   "b2b-situations": "Straight rebuy: reorder routine items. Modified rebuy: reorder with changes. New task: a first-time, expensive purchase.",
   "buying-dmu": "The DMU (buying center) is the group that decides a company purchase: users, initiators, gatekeepers, influencers and the decision maker.",
+  "accounting-intro":
+    "Financial accounting records, classifies, summarises and reports a company's transactions. GAAP is the common rulebook: recognise revenue when earned, match expenses to revenue, and record assets at cost.",
+  assets: "An asset is something a business owns or controls that will earn it money later. Fixed assets last over 12 months. Current assets are cash or turn into cash soon. Goods held for sale are products.",
+  liabilities:
+    "A liability is what a business owes from a past deal, to be paid later. Current liabilities fall due within about 12 months. Non-current ones, like long-term loans, fund long-term assets.",
+  "accounting-equation": "Assets = Liabilities + Owner's equity. Equity is the owners' capital plus accumulated profits, less losses and withdrawals.",
+  "accounting-for-analysts": "Assets, liabilities and equity let an analyst judge business health, read data properly and propose decisions. Credit-driven growth is not real growth.",
+  "income-statement-basics": "The income statement shows revenue minus expenses. A credit sale that is never paid becomes a bad debt. Assets earn for years, expenses are used up now.",
+  "timing-dividends": "A prepaid expense is paid ahead and is an asset. An outstanding expense is used but unpaid and is a liability. A dividend is a share of profit paid to owners, not an expense.",
+  "alpha-case": "In Alpha Consulting's first month, every transaction (prepaid insurance, credit sale, credit purchase, accrued salary, bad debt, dividend) keeps Assets = Liabilities + Equity.",
 };
 
 /** One flashcard per finished lesson: term on the front, plain definition on the back. */
