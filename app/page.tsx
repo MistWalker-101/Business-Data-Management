@@ -50,7 +50,7 @@ export default function Home() {
               Mock test
             </Link>
           </div>
-          <p className="mt-6 font-mono text-xs text-muted">Lectures L1.1 to L3.6 · L5.1 to L6.9</p>
+          <p className="mt-6 font-mono text-xs text-muted">Lectures L1.1 to L3.6 · L5.1 to L7.5</p>
         </div>
 
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-2">
