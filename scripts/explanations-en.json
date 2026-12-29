@@ -1,0 +1,1018 @@
+{
+ "2929-6": {
+  "w": "<p>Microeconomics looks at the decisions of <b>one</b> consumer, one firm or one market. Swiggy (one firm) gives discounts by looking at its own customers' orders, so this is micro.</p><p class=\"wr\"><b>Why not the others?</b> Macroeconomics looks at the whole economy: GDP, inflation, unemployment. An open economy means trade with other countries, which is not happening here.</p>",
+  "nt": "A way to remember: one company or one product means micro; \"country\", \"GDP\" or \"nationwide\" means macro."
+ },
+ "2930-9": {
+  "w": "<p>Marginal utility = the extra enjoyment from <b>one more unit</b>. The first samosa is the best, the second a little less, the fifth even less. The marginal utility of each extra unit falls.</p><p class=\"wr\"><b>Why not the others?</b> <b>Total</b> utility does not fall, it keeps rising (only more slowly). Total is highest when marginal utility reaches zero.</p>"
+ },
+ "2930-10": {
+  "w": "<p>This is the famous <b>diamond-water paradox</b>. In a desert, <b>one more bottle</b> of water is worth a life, so its marginal utility is far higher than a diamond's. Marginal utility decides what a thing is worth, not total utility.</p><p class=\"wr\"><b>Why not the others?</b> The \"intrinsic value\" of water is the same at home too. What changed? Scarcity, and that raised its marginal utility.</p>"
+ },
+ "m1-5": {
+  "w": "<p>The budget is ₹50 lakh and the demands are many times that. <b>What to choose and what to give up</b>: that is economics. Money is only one limited resource; time, land and people are limited in the same way.</p><p class=\"wr\"><b>Why not the others?</b> Accounting tells you where the money <b>went</b>. Economics tells you where it <b>should go</b>. And economics does not need a market or a sale.</p>"
+ },
+ "m2-5": {
+  "w": "<p>The rule comes from the government, but its effect is being studied on <b>one market</b> (delivery) and its customers. So it is micro.</p><p class=\"wr\"><b>Why not the others?</b> Do not pick fiscal or monetary policy just because you see \"government\". Fiscal = the government's tax and spending, monetary = the RBI's interest rate.</p>"
+ },
+ "m3-5": {
+  "w": "<p><b>Unemployment</b> in the whole country and <b>spending</b> across the whole retail sector: the picture is large, so it is macro.</p><p class=\"wr\"><b>Why not the others?</b> A policy can be about just one thing, but look at <b>which level</b> its effect is measured. For one city or one product it would be micro.</p>"
+ },
+ "m4-6": {
+  "w": "<p>In Country X the government only makes safety rules and business is private: <b>capitalist</b>. In Country Y the government gives subsidies and also <b>runs</b> a bus service itself: <b>mixed</b>. India is a mixed economy too.</p><p class=\"wr\"><b>Why not the others?</b> Every country has rules, and rules alone do not make an economy mixed. In a socialist economy most business is in the government's hands.</p>"
+ },
+ "q3": {
+  "w": "<p>Wants are <b>unlimited</b>, money is <b>limited</b>: that is scarcity. It is why the team has to choose, and wherever there is a choice there is an opportunity cost too.</p><p class=\"wr\"><b>Why not the others?</b> Inflation means prices rising across the whole market. Macroeconomics is about a whole country, not one team.</p>"
+ },
+ "2929-5": {
+  "w": "<p class=\"fm\"><span>Formula</span>Opportunity cost = the other thing you had to give up</p><ul class=\"st\"><li>C to D: roads 20 → 30 km (10 km more)</li><li>Pumping stations 38 → 22</li><li>Given up = 38 − 22 = 16</li></ul><p>The crew is limited on the PPF, so building 10 km more road means giving up repairs to 16 pumping stations. Opportunity cost is always written in units of the <b>other</b> thing.</p><p class=\"wr\"><b>Why not the others?</b> 22 is the repair work <b>still left</b> at D, not the work given up. 10 km is the gain, not the cost.</p>"
+ },
+ "2930-5": {
+  "w": "<p class=\"fm\"><span>Formula</span>Opportunity cost = the other thing you had to give up</p><ul class=\"st\"><li>R (20 kits, 84 barrels) → S (30 kits, 64 barrels)</li><li>Given up = 84 − 64 = 20 barrels</li></ul><p>To make 10 more kits, 20 barrels of crude oil had to be given up.</p><p class=\"wr\"><b>Why not the others?</b> 12 barrels is the cost of going from Q to R (96 − 84), and 28 barrels from S to T (64 − 36). Notice that each next step costs more: that is why the PPF is <b>bowed</b> outward.</p>"
+ },
+ "2930-24": {
+  "w": "<p class=\"fm\"><span>Formula</span>Opportunity cost = Amount × Rate × Time</p><ul class=\"st\"><li>= 10,00,000 × 7% × 6/12</li><li>= ₹35,000</li></ul><p>The cash lay idle, so the interest an FD would have paid was lost. That is the opportunity cost.</p><p class=\"wr\"><b>Why not the others?</b> ₹70,000 is the interest for a full <b>year</b>. Here it is 6 months, so half.</p>"
+ },
+ "m1-4": {
+  "w": "<p class=\"fm\"><span>Formula</span>Opportunity cost = the other thing you had to give up</p><ul class=\"st\"><li>Tomatoes are 76 at C and 52 at D</li><li>Given up = 76 − 52 = 24 tonnes</li></ul><p>The land stays the same. For 20 tonnes more onions, 24 tonnes of tomatoes have to be given up.</p><p class=\"wr\"><b>Why not the others?</b> 16 is the cost of going from B to C (92 − 76). 52 is what is still being grown at D. The onions are being <b>gained</b>, so they are not the cost.</p>"
+ },
+ "m1-6": {
+  "w": "<p>The startup is working <b>on</b> the PPF, so no engineer is free. Giving more hours to Imaging means giving up updates to the Drone Software. That is the opportunity cost.</p><p class=\"wr\"><b>Why not the others?</b> Salaries and electricity are money spent, not opportunity cost. It would be \"zero\" only if the company were <b>inside</b> the PPF, with resources lying idle.</p>"
+ },
+ "m2-6": {
+  "w": "<p class=\"fm\"><span>Formula</span>AFC = Total fixed cost ÷ Quantity</p><p>The number on top is fixed and the one below keeps growing, so AFC <b>keeps falling</b>. It gets close to zero but never becomes zero. This is why software companies earn so much at a large scale.</p><p class=\"wr\"><b>Why not the others?</b> Variable cost is not zero: every new user adds a little server cost.</p>"
+ },
+ "m2-20": {
+  "w": "<p>₹5,500 is a <b>sunk cost</b>: go or don't go, it will not come back. If you choose the match, what you give up is <b>the ₹10,000 value</b> of the trip. So the match must give you at least that much.</p><p class=\"wr\"><b>Why not the others?</b> ₹8,000 is the market price of the match ticket, but you got it free. ₹16,000 is the price of both tickets.</p>"
+ },
+ "m3-4": {
+  "w": "<p class=\"fm\"><span>Formula</span>Opportunity cost = the other thing you had to give up</p><ul class=\"st\"><li>56 fans at Q, 36 fans at S</li><li>Given up = 56 − 36 = 20 hundred fans</li></ul><p>There are <b>two steps</b> together here: Q to R (8) and R to S (12). 8 + 12 = 20.</p><p class=\"wr\"><b>Why not the others?</b> 20 hundred <b>coolers</b> is what was gained, not given up. If you stop at 8 or 12, you have missed one step.</p>"
+ },
+ "m3-6": {
+  "w": "<p class=\"fm\"><span>Formula</span>MC &lt; ATC → ATC falls; MC &gt; ATC → ATC rises</p><p>Think of a class average: the average is 75, and if a new student scores 40, the average drops. Here the average is 1,500 and the new chip costs only 800, so ATC <b>falls</b>.</p><p class=\"wr\"><b>Why not the others?</b> <b>Total</b> cost never falls: making one more chip still costs ₹800. Keep average and total apart.</p>"
+ },
+ "m4-4": {
+  "w": "<p class=\"fm\"><span>Formula</span>Opportunity cost = the <b>best</b> one among the options you gave up</p><p>The boat could make only one trip. If it had not carried vegetables, it would have carried tourists (₹45,000). It would not have chosen the mail anyway.</p><p class=\"wr\"><b>Why not the others?</b> ₹83,000 is the two added together, but both jobs could never be done at once. ₹15,000 is the difference in gain, not the opportunity cost.</p>"
+ },
+ "m4-5": {
+  "w": "<p>Whatever <b>cannot come back</b> is a sunk cost, whether money or time. Decide only by the time still ahead: take the highway.</p><p class=\"wr\"><b>Why not the others?</b> Opportunity cost is the value of the option given up <b>from here on</b>. Fixed cost is something like factory rent.</p>"
+ },
+ "q1": {
+  "w": "<ul class=\"st\"><li>Cost of E3 = 10 × 400 = ₹4,000</li><li>Budget left = 20,000 − 4,000 = ₹16,000</li><li>E2 = 16,000 ÷ 100 = 160 vehicles</li></ul><p>The 10 three-wheelers are <b>fixed</b> by the contract. Set their money aside first, then use the rest for E2.</p><p class=\"wr\"><b>Why not the others?</b> You get 200 when you forget the contract and spend the full ₹20,000 on E2.</p>"
+ },
+ "q2": {
+  "w": "<p class=\"fm\"><span>Formula</span>Profit = 500 × E2 + 1,500 × E3</p><ul class=\"st\"><li>500 × 160 = 80,000</li><li>1,500 × 10 = 15,000</li><li>Total = ₹95,000</li></ul><p>Without the contract, 200 E2 would have earned ₹1,00,000. So the opportunity cost of the contract is ₹5,000 a day: for ₹400, one E3 earns ₹1,500 while four E2 would earn ₹2,000.</p><p class=\"wr\"><b>Why not the others?</b> ₹80,000 forgets to add the profit from the three-wheelers.</p>"
+ },
+ "q4": {
+  "w": "<p>All of Ramu's burners and milk are already in use. The resources for 50 more cups of coffee can only come <b>from tea</b>, so tea will fall.</p><p class=\"wr\"><b>Why not the others?</b> Tea would be zero only if everything went into coffee. \"It stays at 300\" would be true only if Ramu were <b>inside</b> the PPF, with a burner lying idle.</p>"
+ },
+ "q5": {
+  "w": "<p class=\"fm\"><span>Formula</span>AFC = Total fixed cost ÷ Quantity</p><ul class=\"st\"><li>Example: 5,000 ÷ 10,000 cups = ₹0.50</li><li>5,000 ÷ 5,000 cups = ₹1.00 → <b>double</b></li></ul><p>The rent stayed the same and the cups halved. So the share of rent on each cup doubled.</p><p class=\"wr\"><b>Why not the others?</b> \"Rent is fixed, so AFC is the same too\" is the most common mistake. <b>Total</b> fixed cost stays the same, the <b>average</b> does not.</p>"
+ },
+ "q6": {
+  "w": "<p class=\"fm\"><span>Formula</span>AVC = (Total cost − Fixed cost) ÷ Quantity</p><ul class=\"st\"><li>15,000 − 8,000 = 7,000</li><li>7,000 ÷ 200 = ₹35 per cup</li></ul><p>Variable cost is what rises with each cup: milk, tea leaves, sugar.</p><p class=\"wr\"><b>Why not the others?</b> ₹40 is the average <b>fixed</b> cost (8,000 ÷ 200). Add the two and ATC = 75, which matches 15,000 ÷ 200 ✓</p>"
+ },
+ "q7": {
+  "w": "<p>Opportunity cost = <b>the benefit of the option you gave up</b>. Option B was given up, and its benefit was the monthly saving. That is the answer.</p><p class=\"wr\"><b>Why not the others?</b> The ₹1.5 lakh penalty is really paid out of pocket, so it is an <b>explicit cost</b>. ₹5 lakh is what the chosen option earns.</p>"
+ },
+ "q8": {
+  "w": "<p class=\"fm\"><span>Formula</span>Opportunity cost = Saving per month × Months</p><ul class=\"st\"><li>10,000 × 6 = ₹60,000</li></ul><p>With the upgrade, ₹10,000 would have been saved every month. A delay of 6 months means ₹60,000 lost.</p><p class=\"wr\"><b>Why not the others?</b> ₹10,000 is for just one month. ₹2.10 lakh has the penalty added in too: that is the <b>total economic cost</b>.</p>"
+ },
+ "q9": {
+  "w": "<p class=\"fm\"><span>Formula</span>Economic cost = Explicit cost + Opportunity cost</p><ul class=\"st\"><li>Penalty (explicit) = 1.50 lakh</li><li>Saving lost (opportunity) = 0.60 lakh</li><li>Total = ₹2.10 lakh</li></ul><p>An accountant sees only ₹1.50 lakh. An economist also adds the benefit that was lost.</p><p class=\"wr\"><b>Why not the others?</b> Option A is still fine: it earns ₹5 lakh and costs ₹2.10 lakh, a gain of ₹2.90 lakh.</p>"
+ },
+ "q35": {
+  "w": "<ul class=\"st\"><li>10,00,000 × 7% = ₹70,000 every year</li></ul><p>Nothing left your pocket, but <b>a benefit you would have received was lost</b>. That is the opportunity cost.</p><p class=\"wr\"><b>Why not the others?</b> A sunk cost is money that is <b>already spent</b> and cannot come back. Here the money is still in the bank.</p>"
+ },
+ "2929-2": {
+  "w": "<p class=\"fm\"><span>Formula</span>At equilibrium: Qd = Qs</p><ul class=\"st\"><li>8,000 − 100P = 150P</li><li>8,000 = 250P, so P* = 32</li><li>Q* = 150 × 32 = 4,800</li></ul><p>Use <b>both</b> new equations from after the flood; the pre-flood ones are only a distraction. Demand rose and supply fell, so the price went up: P* was 20 before and is 32 now.</p><p class=\"wr\"><b>Why not the others?</b> Put P = 25, 40 or 28 into both equations: Qd and Qs do not come out equal. This is the fastest way to check the options.</p>"
+ },
+ "2929-4": {
+  "w": "<p class=\"fm\"><span>Formula</span>Shortage = Qd − Qs (at the capped price)</p><ul class=\"st\"><li>Qd = 12,000 − 100 × 40 = 8,000 kg</li><li>Qs = −1,000 + 100 × 40 = 3,000 kg</li><li>Shortage = 8,000 − 3,000 = 5,000 kg</li></ul><p>The equilibrium price is 65 (12,000 − 100P = −1,000 + 100P). The cap of 40 is below it, so people want to buy more and sellers want to sell less: <b>shortage</b>.</p><p class=\"wr\"><b>Why not the others?</b> 8,000 kg is only the demand, not the shortage. A surplus appears when the price is fixed <b>above</b> equilibrium (a price floor).</p>"
+ },
+ "2930-3": {
+  "w": "<p class=\"fm\"><span>Formula</span>First Qs at the cap, then the price on the demand curve at that Q</p><ul class=\"st\"><li>Qs = 500 + 30 × 30 = 1,400</li><li>Demand: 1,400 = 4,000 − 40P</li><li>40P = 2,600, so P = 65</li></ul><p>With a cap of ₹30, only 1,400 litres reach the market. The <b>demand</b> curve tells you how much the neediest buyer will pay for so small a quantity: ₹65.</p><p class=\"wr\"><b>Why not the others?</b> The equilibrium price is 50 (4,000 − 40P = 500 + 30P). The black market price goes even higher, because the quantity is below equilibrium.</p>"
+ },
+ "2930-4": {
+  "w": "<p>Warehouses flooded and roads broke, so less can be sold <b>at every price</b> than before. The whole supply curve shifts <b>left</b>. Result: price up, quantity down.</p><p class=\"wr\"><b>Why not the others?</b> A \"movement along the curve\" happens only when the <b>price</b> of that product changes. Here the cause is from outside (a flood), so it is a shift.</p>"
+ },
+ "2930-22": {
+  "w": "<p class=\"fm\"><span>Formula</span>Qd = Qs</p><ul class=\"st\"><li>2,00,000 − 10P = 80,000</li><li>10P = 1,20,000, so P* = 12,000</li></ul><p>Seats are fixed at 80,000 whatever the price. So the supply curve is vertical and Es = <b>0</b>. At the official price of ₹5,000 the demand is 1,50,000, which is why tickets sell on the black market.</p><p class=\"wr\"><b>Why not the others?</b> Es = ∞ is for a horizontal supply curve. The question itself says \"perfectly inelastic (Es = 0)\".</p>"
+ },
+ "2978-3": {
+  "w": "<p class=\"fm\"><span>Formula</span>Equilibrium is where Qd = Qs</p><ul class=\"st\"><li>₹10: demand 500, supply 100</li><li>₹20: demand 300, supply 250 (closest)</li><li>₹30: demand 150, supply 400</li></ul><p>At ₹20 the two are closest, so equilibrium is about ₹20 (a little above). The ₹15 ceiling is below it, so demand (about 400) is more than supply (about 175): <b>shortage</b>.</p><p class=\"wr\"><b>Why not the others?</b> A surplus happens when the price is above equilibrium. \"There is no exact number\" does not mean it cannot be determined: the question asks for an \"approximate\" value.</p>"
+ },
+ "m1-1": {
+  "w": "<p class=\"fm\"><span>Formula</span>At equilibrium: Qd = Qs</p><ul class=\"st\"><li>9,000 − 100P = 100P − 1,000</li><li>10,000 = 200P, so P = 50</li><li>Q = 9,000 − 100 × 50 = 4,000 kg</li></ul><p>Only supply fell and demand stayed the same. When that happens the price <b>always</b> rises and the quantity falls: 40 to 50, and 5,000 to 4,000.</p><p class=\"wr\"><b>Why not the others?</b> ₹40 and 5,000 kg is the equilibrium <b>before</b> the rain. In the other two, Qd and Qs are not equal.</p>"
+ },
+ "m1-2": {
+  "w": "<p class=\"fm\"><span>Formula</span>Shortage = Qd − Qs (at the capped price)</p><ul class=\"st\"><li>Qd = 9,000 − 3,500 = 5,500 kg</li><li>Qs = 3,500 − 1,000 = 2,500 kg</li><li>Shortage = 5,500 − 2,500 = 3,000 kg</li></ul><p>The cap (₹35) is below the new equilibrium (₹50), so there are more buyers and fewer sellers.</p><p class=\"wr\"><b>Why not the others?</b> 5,500 kg is only the demand. Using the old supply (1,000 + 100P) gives 1,000 kg: always check <b>which</b> equation the question asks for.</p>"
+ },
+ "m2-1": {
+  "w": "<p>There is more crop than before at every price, so the supply curve moves <b>right</b>. Demand is the same, so the price <b>falls</b> and the quantity rises.</p><p class=\"wr\"><b>Why not the others?</b> A movement up the curve happens when sellers bring more because the <b>price</b> rose. Here the cause is rain and seeds, not price.</p>"
+ },
+ "m2-2": {
+  "w": "<p class=\"fm\"><span>Formula</span>Surplus = Qs − Qd (at the MSP)</p><ul class=\"st\"><li>Equilibrium: 12,000 − 50P = 2,000 + 50P → P = 100</li><li>Qs = 2,000 + 6,000 = 8,000</li><li>Qd = 12,000 − 6,000 = 6,000</li><li>Surplus = 2,000 tonnes</li></ul><p>The MSP is a <b>price floor</b>. It is set above equilibrium (₹100), so farmers bring more and buyers take less: surplus.</p><p class=\"wr\"><b>Why not the others?</b> A shortage is the opposite case: a price ceiling below equilibrium. 8,000 is only the supply.</p>"
+ },
+ "m2-3": {
+  "w": "<p class=\"fm\"><span>Formula</span>Cost = Surplus × MSP</p><ul class=\"st\"><li>Surplus = 2,000 tonnes = 20,00,000 kg</li><li>20,00,000 × ₹120 = ₹24,00,00,000 = ₹24 crore</li></ul><p>A price floor holds only if someone buys the surplus. Otherwise farmers quietly sell for less.</p><p class=\"wr\"><b>Why not the others?</b> ₹20 crore uses the old equilibrium price (₹100) in place of the MSP. ₹96 crore buys the entire supply (8,000 tonnes).</p>"
+ },
+ "m3-1": {
+  "w": "<p class=\"fm\"><span>Formula</span>At equilibrium: Qd = Qs</p><ul class=\"st\"><li>13,000 − P = 1,000 + 2P</li><li>12,000 = 3P, so P = 4,000</li><li>Q = 13,000 − 4,000 = 9,000</li></ul><p>Only demand moved right, so price <b>and</b> quantity both rose. If supply had fallen, the price would rise but the quantity would drop: remember this difference.</p><p class=\"wr\"><b>Why not the others?</b> ₹3,000 and 7,000 is the equilibrium before the heat wave.</p>"
+ },
+ "m3-2": {
+  "w": "<p class=\"fm\"><span>Formula</span>First Qs at the cap, then the price from demand at that Q</p><ul class=\"st\"><li>Qs = 1,000 + 2 × 3,000 = 7,000</li><li>Demand: 7,000 = 13,000 − P</li><li>P = 6,000</li></ul><p>Because of the cap only 7,000 coolers came. For so few coolers, the person who needs one most will pay up to ₹6,000.</p><p class=\"wr\"><b>Why not the others?</b> ₹4,000 is the equilibrium without a cap. The black market price is <b>above</b> even that, so rule out any option at or below ₹4,000 straight away.</p>"
+ },
+ "m4-1": {
+  "w": "<ul class=\"st\"><li>Supply left: price ↑, quantity ↓</li><li>Demand left: price ↓, quantity ↓</li></ul><p>Quantity <b>falls</b> in both, so that is certain. Price goes up in one and down in the other, so <b>the bigger shift</b> decides.</p><p class=\"wr\"><b>Why not the others?</b> Method: write the effect of each shift separately. Where the arrows agree it is certain; where they disagree it \"depends\".</p>"
+ },
+ "m4-2": {
+  "w": "<p class=\"fm\"><span>Formula</span>At equilibrium: Qd = Qs</p><ul class=\"st\"><li>4,000 − 50P = 50P − 1,000</li><li>5,000 = 100P, so P = 50</li><li>Q = 4,000 − 2,500 = 1,500</li></ul><p>Demand and supply both fell by 1,000, so the price stayed at ₹50 and the quantity went from 2,500 to 1,500. This shows the previous question's idea in numbers.</p><p class=\"wr\"><b>Why not the others?</b> ₹50 and 2,500 kg is the earlier equilibrium. The other two change only <b>one</b> curve.</p>"
+ },
+ "q14": {
+  "w": "<p>Demand = <b>wanting to buy</b> (willing) + <b>being able to buy</b> (able), in a given period. If I want a Ferrari but have no money, that is not demand, only a wish.</p><p class=\"wr\"><b>Why not the others?</b> Rule out the option as soon as you read \"Regardless of ability to pay\".</p>"
+ },
+ "q15": {
+  "w": "<p>With everything else the same, people buy less when the price rises. So the demand curve goes <b>down</b>.</p><p class=\"wr\"><b>Why not the others?</b> \"Supply automatically increases\" is about supply, not demand.</p>"
+ },
+ "q16": {
+  "w": "<p>When the price is good, sellers bring more. <i>Ceteris paribus</i> means assuming everything else stays <b>the same</b>.</p><p class=\"wr\"><b>Why not the others?</b> Price and quantity supplied move in the same direction. For demand they move in opposite directions.</p>"
+ },
+ "q17": {
+  "w": "<p>Price goes up (y-axis) and quantity goes right (x-axis). When the price falls the quantity rises, so the line runs <b>from top to bottom</b>.</p><p class=\"wr\"><b>Why not the others?</b> An upward slope is supply. Vertical = perfectly inelastic, horizontal = perfectly elastic.</p>"
+ },
+ "q18": {
+  "w": "<ul class=\"st\"><li>Example: at ₹20, A 3 kg, B 2 kg, C 5 kg → market demand 10 kg</li></ul><p><b>Add</b> everyone's quantity at each price (not the prices) and you get market demand.</p><p class=\"wr\"><b>Why not the others?</b> The biggest buyer is only one part of the market.</p>"
+ },
+ "q19": {
+  "w": "<p class=\"fm\"><span>Formula</span>Qd = Qs</p><p>At this price, as much is bought as is sold. No stock is left over and no queue forms.</p><p class=\"wr\"><b>Why not the others?</b> A maximum price set by the government is called a <b>price ceiling</b>. When demand is higher, it is a shortage.</p>"
+ },
+ "2929-3": {
+  "w": "<p class=\"fm\"><span>Formula</span>PED = % change in quantity ÷ % change in price</p><ul class=\"st\"><li>% change in Q = (800 − 1,000) ÷ 1,000 = −20%</li><li>% change in P = (300 − 200) ÷ 200 = +50%</li><li>PED = −20 ÷ 50 = −0.40</li></ul><p>|PED| is less than 1, so demand is <b>inelastic</b>. Emergency rations are a necessity: the price rose 50%, yet the quantity fell only 20%.</p><p class=\"wr\"><b>Why not the others?</b> You get −2.50 when the formula is turned upside down (price ÷ quantity). Quantity always goes <b>on top</b>.</p>",
+  "nt": "The base is always the old value (1,000 and 200), not the new one."
+ },
+ "2929-7": {
+  "w": "<p class=\"fm\"><span>Formula</span>PES = % change in Qs ÷ % change in P = 0</p><p>In the graph the quantity is 100 units at all three prices P1, P2 and P3. Whatever the price, the seller cannot supply more, so supply is <b>perfectly inelastic</b>. Examples: stadium seats, an original painting.</p><p class=\"wr\"><b>Why not the others?</b> A \"perfectly elastic\" supply curve is <b>horizontal</b>, not vertical. Exams often swap these two.</p>"
+ },
+ "2929-8": {
+  "w": "<p class=\"fm\"><span>Formula</span>Ed = % change in quantity ÷ % change in price</p><ul class=\"st\"><li>% change in Q = 100%</li><li>% change in P = 1%</li><li>Ed = 100 ÷ 1 = 100</li></ul><p>Exactly the same stream is available on other platforms for ₹500 (perfect substitutes), so a 1% price rise made every customer leave. Ed is very large, so demand is <b>highly elastic</b>, close to perfectly elastic (∞).</p><p class=\"wr\"><b>Why not the others?</b> You get Ed = 0.01 when the formula is upside down. Ed = 0 would mean nobody left even after the price rose.</p>"
+ },
+ "2930-2": {
+  "w": "<p class=\"fm\"><span>Formula</span>PES = % change in quantity supplied ÷ % change in price</p><ul class=\"st\"><li>% change in Qs = (120 − 100) ÷ 100 = 20%</li><li>% change in P = (8,000 − 5,000) ÷ 5,000 = 60%</li><li>PES = 20 ÷ 60 = 0.33</li></ul><p>PES is less than 1, so supply is <b>inelastic</b>. The highway is closed and new boats cannot arrive at once, so supply rose only a little even though the price went up.</p><p class=\"wr\"><b>Why not the others?</b> 3.00 comes from dividing the wrong way round. 0.60 is only the change in price.</p>"
+ },
+ "m1-3": {
+  "w": "<p class=\"fm\"><span>Formula</span>PED = % change in quantity ÷ % change in price</p><ul class=\"st\"><li>% change in Q = −100 ÷ 2,000 = −5%</li><li>% change in P = 10 ÷ 40 = +25%</li><li>PED = −5 ÷ 25 = −0.20</li></ul><p>Even at a 25% higher price, purchases fell only 5%. |PED| is less than 1, so demand is <b>inelastic</b>.</p><p class=\"wr\"><b>Why not the others?</b> −5.00 comes from dividing the wrong way round (25 ÷ 5). Quantity always goes on top.</p>"
+ },
+ "m1-7": {
+  "w": "<p class=\"fm\"><span>Formula</span>Total revenue = Price × Quantity</p><p><b>Elastic</b>: the price rose a little, many customers left, revenue <b>fell</b>. <b>Inelastic</b>: the price rose but customers stayed, revenue <b>rose</b>. So it is easy to raise the price of petrol and medicine, but not of branded clothes.</p><p class=\"wr\"><b>Why not the others?</b> \"Elastic: revenue increases\" is exactly backwards. Remember: elastic = rubber, the customer stretches far away.</p>"
+ },
+ "m1-20": {
+  "w": "<p class=\"fm\"><span>Formula</span>PED = % change in quantity ÷ % change in price</p><ul class=\"st\"><li>% Q = −30%, % P = +20%</li><li>|PED| = 30 ÷ 20 = 1.5 → elastic</li><li>Old revenue = 1,000 × 100 = 1,00,000</li><li>New revenue = 700 × 120 = 84,000</li></ul><p>With elastic demand, raising the price hurts: revenue fell by ₹16,000.</p><p class=\"wr\"><b>Why not the others?</b> 0.67 is divided the wrong way round. In \"PED 1.5, revenue increases\" the PED is right but the revenue is wrong: check both parts.</p>"
+ },
+ "m2-4": {
+  "w": "<p class=\"fm\"><span>Formula</span>PES = % change in quantity supplied ÷ % change in price</p><ul class=\"st\"><li>% Q = 40 ÷ 400 = 10%</li><li>% P = 20 ÷ 80 = 25%</li><li>PES = 10 ÷ 25 = 0.40</li></ul><p>A new crop cannot grow within the same season, so supply is <b>inelastic</b>. Next year farmers will plant more land, and then it will be elastic.</p><p class=\"wr\"><b>Why not the others?</b> 2.50 is divided the wrong way round. 0.25 is only the change in price.</p>"
+ },
+ "m2-7": {
+  "w": "<p>Without the medicine the patient could die and there is no other option, so the quantity does not fall at all (Ed = 0). The price rose and the quantity stayed the same, so <b>revenue rises directly</b>.</p><p class=\"wr\"><b>Why not the others?</b> An option that puts \"Inelastic\" together with \"significant fall\" contradicts itself. The fewer the substitutes, the more inelastic the demand.</p>"
+ },
+ "m3-3": {
+  "w": "<p class=\"fm\"><span>Formula</span>PES = % change in quantity supplied ÷ % change in price</p><ul class=\"st\"><li>% Q = 30 ÷ 500 = 6%</li><li>% P = 600 ÷ 3,000 = 20%</li><li>PES = 6 ÷ 20 = 0.30</li></ul><p>The factory is already on full shift and the motors arrive in three weeks, so supply cannot rise at once.</p><p class=\"wr\"><b>Why not the others?</b> 3.33 is divided the wrong way round. 0.20 is only the price change and 0.06 only the quantity change.</p>"
+ },
+ "m3-7": {
+  "w": "<p>The price rose and a great many customers left, which means demand reacted strongly: <b>elastic</b>. Entertainment is not a necessity and there are other OTT services.</p><p class=\"wr\"><b>Why not the others?</b> Read the <b>reason</b> along with the first word: \"Inelastic, because many cancelled\" contradicts itself.</p>"
+ },
+ "m4-3": {
+  "w": "<p class=\"fm\"><span>Formula</span>PED = % change in quantity ÷ % change in price</p><ul class=\"st\"><li>% Q = 20 ÷ 40 = +50%</li><li>% P = −1,000 ÷ 4,000 = −25%</li><li>PED = 50 ÷ (−25) = −2.0</li><li>Revenue: 40 × 4,000 = 1,60,000 → 60 × 3,000 = 1,80,000</li></ul><p>Demand is elastic, so the discount brought in more people and revenue rose by ₹20,000. This is why hotels cut their rates in the off season.</p><p class=\"wr\"><b>Why not the others?</b> −0.5 is divided the wrong way round. ₹1,20,000 does not count the new bookings (40 × 3,000).</p>"
+ },
+ "m4-7": {
+  "w": "<p>Without insulin a diabetic patient's life is at risk, and there is no other option. Even if the price doubles, they must buy the same amount.</p><p class=\"wr\"><b>Why not the others?</b> Handbag, restaurant, branded clothes: people can manage without all three and there are cheaper options, so they are elastic.</p>"
+ },
+ "q20": {
+  "w": "<p class=\"fm\"><span>Formula</span>PED = % change in quantity demanded ÷ % change in price</p><p>When the price moved a little, <b>how much</b> did customers move? That is elasticity.</p><p class=\"wr\"><b>Why not the others?</b> Elasticity affects total revenue, but that is not the definition of elasticity.</p>"
+ },
+ "q21": {
+  "w": "<p>|PED| &gt; 1 elastic, = 1 unit elastic, &lt; 1 inelastic, = 0 perfectly inelastic, ∞ perfectly elastic.</p><p class=\"wr\"><b>Why not the others?</b> Drop the minus sign and look only at the <b>size</b>: −2.5 is elastic too.</p>"
+ },
+ "q22": {
+  "w": "<p class=\"fm\"><span>Formula</span>PES = % change in quantity supplied ÷ % change in price</p><p>When the price rises, <b>how quickly</b> can the seller bring more goods? The more time there is, the more elastic the supply.</p><p class=\"wr\"><b>Why not the others?</b> The link between income and spending is <b>income elasticity</b>, a different thing.</p>"
+ },
+ "q23": {
+  "w": "<p>At first people could not buy a new car, and nobody could dig a new oil well. Years later people bought cars that use less petrol (elastic demand) and other countries produced oil (elastic supply).</p><p class=\"wr\"><b>Why not the others?</b> \"Permanently higher prices\" is wrong: oil prices fell in the 1980s.</p>",
+  "nt": "Three options are right. The May 2026 papers had no multi-select like this, but it is good for making the idea firm."
+ },
+ "2929-14": {
+  "w": "<p>In B2B, demand is usually <b>inelastic</b> (the item is needed for the work), but it can become elastic when conditions change, for example when another supplier offers the same item for less. So the right answer is: both, depending on the situation.</p><p class=\"wr\"><b>Why not the others?</b> The options with \"only\" are wrong. In this course, stop and think whenever you see \"only\".</p>",
+  "nt": "The course also asks the same thing as \"price inelastic but conditional\". Both mean the same."
+ },
+ "2930-15": {
+  "w": "<p>A company like Airbus has only a handful of customers, but one order is worth crores. Everything else follows from this: a long purchase time, more contracts, more people in the decision, a bigger effect of jilting.</p><p class=\"wr\"><b>Why not the others?</b> \"Low, high\" is B2C: small purchases, lakhs of customers.</p>"
+ },
+ "m2-12": {
+  "w": "<p>B2B involves a long relationship, contracts and large sums of money. If someone backs out midway, both sides lose heavily, so jilting belongs to <b>B2B</b>.</p><p class=\"wr\"><b>Why not the others?</b> \"B2C but sometimes B2B\" looks tempting. But in B2C, switching shops breaks no commitment at all.</p>"
+ },
+ "m3-12": {
+  "w": "<p>A business needs the goods, so it does not stop buying at once even when the price rises (<b>inelastic</b>). But if another supplier offers the same item for less, it switches. So it is <b>conditional</b>.</p><p class=\"wr\"><b>Why not the others?</b> \"Price inelastic\" alone is an incomplete answer. The May 2026 paper asked the same thing as \"both elastic and inelastic, depending on the situation\".</p>"
+ },
+ "q10": {
+  "w": "<p><b>B2B</b> = Business to Business. Intel sells a processor to Dell: B2B. Dell sells you a laptop: B2C.</p><p class=\"wr\"><b>Why not the others?</b> One company can do both, so look at who the customer is in <b>that one deal</b>.</p>"
+ },
+ "q12": {
+  "w": "<p>Seeing a chocolate at the counter and picking it up is impulse buying, found only in <b>B2C</b>. A company has a budget, approvals and a committee.</p><p class=\"wr\"><b>Why not the others?</b> In B2B, buying happens only because of a <b>problem or a need</b>, not a mood.</p>"
+ },
+ "q13": {
+  "w": "<p>One B2B order is worth lakhs, so delivery, quality and payment are all agreed <b>in writing</b>.</p><p class=\"wr\"><b>Why not the others?</b> In B2C the purchase value is low, so in \"B2C, higher purchase value\" the reason itself is wrong.</p>"
+ },
+ "2929-13": {
+  "w": "<p>There are three kinds of attributes: <b>Search</b> (you can tell before buying, like a shirt), <b>Experience</b> (you can tell after using it, like a flight or a class), <b>Credence</b> (you cannot be sure even after using it, like surgery, legal services or insurance).</p><p class=\"wr\"><b>Why not the others?</b> The question says \"even post feeling them\". That line rules out experience and leaves only credence.</p>"
+ },
+ "m1-13": {
+  "w": "<p>A service cannot be seen or touched beforehand (<b>intangible</b>) and can be different each time (<b>heterogeneous</b>). So the customer feels more risk, as with a new salon or a new doctor.</p><p class=\"wr\"><b>Why not the others?</b> You can look at a product in the shop, and return it if it is faulty.</p>"
+ },
+ "m3-13": {
+  "w": "<p>Products have <b>search</b> attributes: you can check the colour and size first. With services you find out after using them (<b>experience</b>), and sometimes not even then (<b>credence</b>).</p><p class=\"wr\"><b>Why not the others?</b> For services, rule out any option that contains \"search\".</p>"
+ },
+ "m2-13": {
+  "w": "<p><b>New task</b>: a first-time and expensive purchase, so all 8 steps. <b>Straight rebuy</b>: the same item again, only the ordering steps. <b>Modified rebuy</b>: something needs to change, a middle path.</p><p class=\"wr\"><b>Why not the others?</b> In a straight rebuy the supplier is already fixed, so there is no need to search again.</p>"
+ },
+ "m4-12": {
+  "w": "<p><b>RFQ</b> (Request for Quotation): we know what we want, now tell us the <b>price</b>. <b>RFI</b> (Request for Information): we only want information for now, about what is available.</p><p class=\"wr\"><b>Why not the others?</b> The specification is ready and 4 vendors have been chosen, so the RFI stage is over. Order: RFI → RFQ.</p>"
+ },
+ "m4-13": {
+  "w": "<p>Buying center = <b>Decision Making Unit (DMU)</b>. It has users, influencers, gatekeepers, initiators and the decision maker, usually 5 to 15 people.</p><p class=\"wr\"><b>Why not the others?</b> The selling center is the team of the company that is <b>selling</b>. A gatekeeper is only one role in this team.</p>",
+  "nt": "Buying center and DMU are two names for the same thing. If both are given as separate options, the \"both\" option will be right."
+ },
+ "m4-29": {
+  "w": "<p>The person who first said \"there is a problem, something must be done\" is the <b>initiator</b>. Later Dr. Imran will use the system and so will be a <b>user</b> too: one person can have several roles.</p><p class=\"wr\"><b>Why not the others?</b> The <b>gatekeeper</b> decides who gets in or which vendor's file moves ahead. The <b>decision maker</b> gives the final yes, here possibly the managing director.</p>"
+ },
+ "m4-30": {
+  "w": "<p>It is the <b>first time</b> and it is expensive (<b>₹2 crore</b>): new task. All eight steps apply, from recognising the problem to the performance review.</p><p class=\"wr\"><b>Why not the others?</b> Renewing the licence for the same system next year would be a straight rebuy. Adding new features to it would be a modified rebuy.</p>"
+ },
+ "q11": {
+  "w": "<p>The same item again and again from the same supplier: <b>straight rebuy</b>. Think of an airline's fuel: expensive, but bought every day.</p><p class=\"wr\"><b>Why not the others?</b> Do not choose new task just because you see \"high price\". A new task has to be the <b>first time</b>.</p>"
+ },
+ "2930-13": {
+  "w": "<p class=\"fm\"><span>Formula</span>Final score = Σ (weight × rating)</p><ul class=\"st\"><li>Quality: 60% × 5 = 3.0</li><li>Brand image: 20% × 5 = 1.0</li><li>Services: 20% × 3 = 0.6</li><li>Total = 4.6</li></ul><p>Exceptional = 5, moderate = 3. The remaining 40% is split equally between two CSFs, so 20-20. A score of 4.6 is not among the options, so \"None of these\".</p>",
+  "nt": "Trust your calculation: 4.5 and 4.7 are placed close by to scare you. In this course \"None of these\" really can be the right answer."
+ },
+ "m1-12": {
+  "w": "<p>An organisation sets its <b>CSF / KSF</b> (critical or key success factors): price, quality, service, brand, delivery. Each gets a weight and a rating, and the highest total wins. The decision is never made on price or quality alone.</p><p class=\"wr\"><b>Why not the others?</b> \"Both price and quality\" is what most people choose. But service, delivery and brand are on the list too, so that answer is incomplete.</p>"
+ },
+ "m2-19": {
+  "w": "<p class=\"fm\"><span>Formula</span>Rating = Σ (weight × score)</p><ul class=\"st\"><li>Pricing: 50% × 5 = 2.5</li><li>Service quality: 30% × 4 = 1.2</li><li>The other two: 10% × 1 + 10% × 1 = 0.2</li><li>Total = 3.9</li></ul><p>First give each weight to the right factor (price sensitive → pricing 50%), then multiply and add.</p><p class=\"wr\"><b>Why not the others?</b> The plain average (5 + 4 + 1 + 1) ÷ 4 = 2.75 is wrong, because the factors are not equally important.</p>"
+ },
+ "m4-31": {
+  "w": "<p class=\"fm\"><span>Formula</span>Score = Σ (weight × rating)</p><ul class=\"st\"><li>A: 1.6 + 0.9 + 1.0 + 0.4 = 3.9</li><li>B: 2.0 + 0.9 + 0.6 + 0.3 = 3.8</li><li>C: 1.2 + 1.5 + 0.8 + 0.2 = 3.7</li></ul><p>B has the best quality (5) and C is the cheapest, yet A is ahead on the <b>total</b>. That is why weights are used.</p><p class=\"wr\"><b>Why not the others?</b> 4.0 is vendor A's plain average: (4 + 3 + 5 + 4) ÷ 4. It forgets the weights.</p>"
+ },
+ "2929-9": {
+  "w": "<p class=\"fm\"><span>Formula</span>Revenue recognition: record revenue when the goods or service have been delivered</p><p>The customer received the product in October, so the company has <b>earned</b> the revenue. The entry is made in October. Until it is paid, the ₹ owed by the customer shows as <b>Accounts Receivable</b> (an asset).</p><p class=\"wr\"><b>Why not the others?</b> The December answer is cash basis. Company accounts are made on <b>accrual basis</b>: it does not matter when the money came.</p>"
+ },
+ "m2-8": {
+  "w": "<p><b>Measurement (cost) principle</b>: record an asset at the amount paid when it was bought. The market price changes daily and has no proof; a bill is proof.</p><p class=\"wr\"><b>Why not the others?</b> The gain of ₹4,00,000 is recorded only when the land is actually <b>sold</b>.</p>"
+ },
+ "q24": {
+  "w": "<p>Budgets, forecasts and decisions such as \"which product should we make\" are taken by managers inside the company. <b>Managerial accounting</b> is for them.</p><p class=\"wr\"><b>Why not the others?</b> Financial accounting shows <b>past</b> accounts to outsiders. Cost accounting only finds the cost of a product, not the whole decision.</p>"
+ },
+ "2929-25": {
+  "w": "<p class=\"fm\"><span>Formula</span>Issue price = Face value + Premium</p><ul class=\"st\"><li>60 = 20 + 40</li></ul><p>₹20 goes to <b>share capital</b> and the ₹40 above it to <b>Securities Premium</b>, which is part of Reserves &amp; Surplus.</p><p class=\"wr\"><b>Why not the others?</b> Paid-up capital is only the face value part. It does not go to the P&amp;L, because selling shares is not business income, it is the owners' money.</p>",
+  "nt": "The course asked this same question with ₹10 and ₹50."
+ },
+ "2930-16": {
+  "w": "<p>\"Single, specific date\" = <b>Balance Sheet</b>. Its heading says \"as at 31 March 2026\".</p><p class=\"wr\"><b>Why not the others?</b> The income statement and cash flow are \"for the year ended...\", covering a whole period. A trial balance is not a financial statement, only a check that debit = credit.</p>"
+ },
+ "m1-8": {
+  "w": "<p>The thing is the same, the <b>purpose</b> is different. A factory uses the building: fixed asset. A real estate company keeps the building <b>to sell</b>: inventory (current asset).</p><p class=\"wr\"><b>Why not the others?</b> A building can be seen and touched, so it is not intangible. And it is certainly not a liability.</p>"
+ },
+ "m4-8": {
+  "w": "<p>The machine will make juice for years, so it is an <b>asset</b>. The sugar was used up today, so it is an <b>expense</b>. Always ask: how long will the benefit last?</p><p class=\"wr\"><b>Why not the others?</b> Being expensive is not the reason. A ₹500 calculator can be an asset, and ₹50,000 of diesel an expense.</p>"
+ },
+ "q25": {
+  "w": "<p><b>Current</b>: turns into cash within a year (stock, receivables). <b>Fixed</b>: useful for years (machine, building).</p><p class=\"wr\"><b>Why not the others?</b> \"Fixed assets are easily converted to cash\" is backwards: selling a building takes months.</p>"
+ },
+ "2929-10": {
+  "w": "<ul class=\"st\"><li>Last month: Utility expense ↑, Utilities payable (liability) ↑</li><li>This month: Utilities payable ↓ ₹15,000, Cash ↓ ₹15,000</li></ul><p>The expense was already in last month's income statement. This month only the liability is being paid, so the effect is only on the <b>balance sheet</b> (cash and liability both fall).</p><p class=\"wr\"><b>Why not the others?</b> Choosing \"Net income decreases\" would count the same expense twice.</p>",
+  "nt": "The course asked this same question with ₹5,000: exams often change only the number."
+ },
+ "2929-12": {
+  "w": "<p class=\"fm\"><span>Formula</span>Net profit = Gross profit − indirect expenses (admin, marketing, interest, tax)</p><p>Gross profit is good, so the making cost (COGS) is under control. If net profit is low, the money is going <b>in between</b>, to indirect expenses such as admin and marketing.</p><p class=\"wr\"><b>Why not the others?</b> If the manufacturing cost were high or the selling price low, <b>gross</b> profit itself would be low.</p>"
+ },
+ "2929-17": {
+  "w": "<p class=\"fm\"><span>Formula</span>Retained earnings = Profit − Dividend</p><ul class=\"st\"><li>Revenue = 60 × ₹10 × 30 = ₹18,000</li><li>Expenses = 350 × 30 + 500 = ₹11,000</li><li>Profit = 18,000 − 11,000 = ₹7,000</li><li>50% dividend = ₹3,500, so ₹3,500 is left</li></ul><p>The daily expense is multiplied by 30 days, but the rent is already <b>monthly</b>, so subtract it only once.</p><p class=\"wr\"><b>Why not the others?</b> ₹7,000 is the full profit, before the dividend is taken out.</p>"
+ },
+ "2929-19": {
+  "w": "<p class=\"fm\"><span>Formula</span>Net income = Revenue − Expenses</p><ul class=\"st\"><li>Expenses = 15,000 + 5,000 + 30,000 = 50,000</li><li>Net income = 60,000 − 50,000 = 10,000</li></ul><p>The service <b>has been delivered</b>, so ₹60,000 is revenue even if the money has not come yet. In cash terms Maya would have −50,000, but the question asks for net income, not cash.</p><p class=\"wr\"><b>Why not the others?</b> 50,000 is total expenses and 60,000 is total revenue: both are numbers from the middle of the working.</p>"
+ },
+ "m2-25": {
+  "w": "<p class=\"fm\"><span>Formula</span>Gross profit = Sales − COGS</p><p>Only <b>direct</b> costs are subtracted here (material, labour). Rent, marketing, interest and tax are still to come.</p><p class=\"wr\"><b>Why not the others?</b> EBIT also subtracts operating expenses. Net profit comes last of all.</p>"
+ },
+ "m3-8": {
+  "w": "<ul class=\"st\"><li>One day's rent = 2,100 ÷ 7 = 300 → today's expense</li><li>Left = 2,100 − 300 = 1,800 → <b>prepaid expense</b></li></ul><p>6 days of space are still to be used, so the benefit lies ahead: it is an <b>asset</b>. Each day ₹300 of it becomes an expense.</p><p class=\"wr\"><b>Why not the others?</b> An accrued liability is the opposite: the service has been used but the money is <b>still to be paid</b>.</p>"
+ },
+ "m3-18": {
+  "w": "<p class=\"fm\"><span>Formula</span>Net income = Revenue − Expenses (accrual basis)</p><ul class=\"st\"><li>Revenue = 90,000 (the work was done in March)</li><li>Expenses = 30,000 + 4,000 = 34,000</li><li>Net income = 56,000</li></ul><p>In accrual there is only one question: <b>which month does the work or cost belong to?</b> When the money came or went does not matter.</p><p class=\"wr\"><b>Why not the others?</b> ₹25,000 is entirely on a cash basis (55,000 − 30,000). ₹60,000 forgets the electricity. ₹21,000 takes revenue from cash.</p>"
+ },
+ "m4-19": {
+  "w": "<p class=\"fm\"><span>Formula</span>Expense = Amount × Months passed ÷ 12</p><ul class=\"st\"><li>Per month = 1,20,000 ÷ 12 = 10,000</li><li>3 months = 30,000 → expense</li><li>Left = 90,000 → prepaid (asset)</li></ul><p>Only what has been used is an expense, the rest is still an <b>asset</b>.</p><p class=\"wr\"><b>Why not the others?</b> ₹1,20,000 is entirely cash basis. Swapping ₹90,000 and ₹30,000 is also a common mistake.</p>"
+ },
+ "q26": {
+  "w": "<ul class=\"st\"><li>300 + 200 = ₹500</li></ul><p>Once the goods are handed over the revenue is certain, even if ₹200 comes later. For now that ₹200 is <b>Accounts Receivable</b>.</p><p class=\"wr\"><b>Why not the others?</b> ₹300 is only the cash part: that is cash-basis thinking.</p>"
+ },
+ "q29": {
+  "w": "<p>Trading account: costs on the <b>debit</b> side (opening stock, purchases, wages), sales and closing stock on the <b>credit</b> side. The difference is gross profit.</p><p class=\"wr\"><b>Why not the others?</b> Asset side and liability side are parts of the <b>balance sheet</b>, not of the trading account.</p>"
+ },
+ "2930-30": {
+  "w": "<p class=\"fm\"><span>Formula</span>Total assets = Cash + Receivables + Equipment</p><ul class=\"st\"><li>Cash = 50,000 − 5,000 + 8,000 = 53,000</li><li>Receivables = 12,000 − 1,500 = 10,500</li><li>Servers = 15,000</li><li>Total = 78,500</li></ul><p>For each transaction look only at the effect on <b>assets</b>. The servers came on credit, so assets rose by the full ₹15,000. Repaying ₹5,000 of the loan used cash. The bad debt of ₹1,500 reduces receivables.</p><p class=\"wr\"><b>Why not the others?</b> ₹80,000 forgets the bad debt (1,500). ₹63,500 does not count the servers (15,000) at all.</p>"
+ },
+ "m1-9": {
+  "w": "<p class=\"fm\"><span>Formula</span>Assets = Liabilities + Equity</p><p>One asset (cash) went out and another (the truck) came in, for the same amount. Total assets are <b>the same</b>.</p><p class=\"wr\"><b>Why not the others?</b> If the truck were bought on <b>credit</b>, total assets and liabilities would both rise. So notice the words \"for cash\".</p>"
+ },
+ "m2-9": {
+  "w": "<p><b>Business entity concept</b>: the owner and the business are treated as two separate persons. The money the owner put in is what the business <b>owes</b> the owner. So capital is written on the liability side.</p><p class=\"wr\"><b>Why not the others?</b> Capital does not have to be returned within a year, nor does it need interest. Those are features of a loan.</p>"
+ },
+ "m2-27": {
+  "w": "<p class=\"fm\"><span>Formula</span>Total assets = Cash + Stock + Machine</p><ul class=\"st\"><li>Cash = 2,00,000 − 80,000 + 45,000 − 20,000 = 1,45,000</li><li>Stock = 50,000 − 30,000 = 20,000</li><li>Machine = 80,000</li><li>Total = 2,45,000</li></ul><p>Check: Liabilities (50,000 − 20,000 = 30,000) + Equity (2,00,000 + 15,000 profit) = 2,45,000 ✓ When both sides are equal, the answer is certain.</p><p class=\"wr\"><b>Why not the others?</b> ₹2,65,000 does not subtract the ₹20,000 paid to the supplier. ₹2,15,000 is only the equity. ₹2,30,000 forgets the profit (15,000).</p>"
+ },
+ "m4-9": {
+  "w": "<ul class=\"st\"><li>Cash (asset) − 3,000</li><li>Accounts payable (liability) − 3,000</li></ul><p>Money went out and the same amount of debt was cleared. There is no effect on equity, because this is not a new expense.</p><p class=\"wr\"><b>Why not the others?</b> \"Only liabilities\" is impossible: both sides of the equation must stay equal.</p>"
+ },
+ "q27": {
+  "w": "<ul class=\"st\"><li>Cash (asset) − 3,000</li><li>Owner's equity − 3,000</li></ul><p>House rent is not a business expense. The owner took out their own money: <b>drawings</b>.</p><p class=\"wr\"><b>Why not the others?</b> It would be a rent expense only if it were the <b>shop's</b> rent.</p>"
+ },
+ "q28": {
+  "w": "<ul class=\"st\"><li>Cash (asset) + 2,00,000</li><li>Capital (equity) + 2,00,000</li></ul><p>Money came in, and the owner's claim on it rose by the same amount.</p><p class=\"wr\"><b>Why not the others?</b> If it came from a bank, <b>liabilities</b> would rise. The owner put it in, so it is equity.</p>"
+ },
+ "2929-27": {
+  "w": "<p class=\"fm\"><span>Formula</span>Net profit = Sales − COGS − Operating expenses</p><ul class=\"st\"><li>FIFO COGS (oldest first): 200 × 10 + 200 × 15 = 5,000</li><li>LIFO COGS (newest first): 300 × 15 + 100 × 10 = 5,500</li><li>FIFO profit = 10,000 − 5,000 − 1,500 = 3,500</li><li>LIFO profit = 10,000 − 5,500 − 1,500 = 3,000</li><li>Difference = 500</li></ul><p>Sales and operating expenses are the same in both methods, so the difference is <b>only in COGS</b>: 5,500 − 5,000 = 500. In the exam, find the difference in COGS directly and save time.</p>",
+  "nt": "When prices are rising (10 → 15), FIFO gives a lower COGS and a <b>higher</b> profit; LIFO does the opposite."
+ },
+ "m1-17": {
+  "w": "<p class=\"fm\"><span>Formula</span>Depreciation = (Cost − Salvage) ÷ Life</p><ul class=\"st\"><li>(11,000 − 1,000) ÷ 5 = 2,000 every year</li><li>2 years = 4,000</li><li>Book value = 11,000 − 4,000 = 7,000</li></ul><p>Subtract the salvage value first, and only then divide by the life.</p><p class=\"wr\"><b>Why not the others?</b> ₹9,000 is after just one year. ₹6,400 comes from applying 20% WDV on ₹10,000.</p>"
+ },
+ "m1-26": {
+  "w": "<p class=\"fm\"><span>Formula</span>Weighted average cost = Total value ÷ Total units</p><ul class=\"st\"><li>Units left = 100 + 300 − 320 = 80</li><li>FIFO: old stock went first, new is left: 80 × 24 = 1,920</li><li>Average cost = (2,000 + 7,200) ÷ 400 = 23</li><li>Weighted average: 80 × 23 = 1,840</li><li>Difference = 1,920 − 1,840 = 80</li></ul><p>In FIFO the <b>new</b> stock is left, so when prices are rising the closing stock looks higher (and so does profit).</p><p class=\"wr\"><b>Why not the others?</b> You get ₹320 by multiplying the units left by the gap between 20 and 24: 80 × 4. That is the difference between FIFO and LIFO.</p>"
+ },
+ "m2-16": {
+  "w": "<p class=\"fm\"><span>Formula</span>WDV depreciation = Rate × Value still left</p><ul class=\"st\"><li>Year 1: 20% × 10,000 = 2,000 → 8,000 left</li><li>Year 2: 20% × 8,000 = 1,600</li></ul><p>In WDV the depreciation <b>falls</b> every year, because the value is falling. In straight line it stays the same.</p><p class=\"wr\"><b>Why not the others?</b> ₹2,000 is for the first year, ₹1,280 for the third (20% × 6,400).</p>"
+ },
+ "m3-16": {
+  "w": "<p class=\"fm\"><span>Formula</span>Average cost = Total value ÷ Total units</p><ul class=\"st\"><li>100 × 5 + 200 × 8 = 500 + 1,600 = 2,100</li><li>2,100 ÷ 300 = ₹7</li></ul><p>More of the units cost ₹8, so the average comes out closer to 8.</p><p class=\"wr\"><b>Why not the others?</b> ₹6.50 is the plain average: (5 + 8) ÷ 2. It forgets the number of units.</p>"
+ },
+ "m3-26": {
+  "w": "<p class=\"fm\"><span>Formula</span>Net profit = Sales − COGS − Operating expenses</p><ul class=\"st\"><li>Sales = 300 × 80 = 24,000</li><li>FIFO COGS = 150 × 40 + 150 × 50 = 13,500</li><li>LIFO COGS = 250 × 50 + 50 × 40 = 14,500</li><li>FIFO profit = 24,000 − 13,500 − 4,000 = 6,500</li><li>LIFO profit = 24,000 − 14,500 − 4,000 = 5,500</li></ul><p>Prices are rising (40 → 50). FIFO sends out the old, <b>cheaper</b> stock first, so COGS is lower and profit higher.</p><p class=\"wr\"><b>Why not the others?</b> ₹10,500 does not subtract the operating expenses, so it is gross profit. ₹5,500 is the LIFO profit.</p>"
+ },
+ "m3-28": {
+  "w": "<p class=\"fm\"><span>Formula</span>Profit or loss = Sale price − Book value</p><ul class=\"st\"><li>After year 1: 2,00,000 × 0.9 = 1,80,000</li><li>After year 2: 1,80,000 × 0.9 = 1,62,000</li><li>1,50,000 − 1,62,000 = −12,000 → loss</li></ul><p>The comparison is with the <b>book value</b>, not the old purchase price.</p><p class=\"wr\"><b>Why not the others?</b> A ₹10,000 loss comes from straight line (book value 1,60,000). ₹50,000 does not count depreciation at all.</p>"
+ },
+ "2929-18": {
+  "w": "<p class=\"fm\"><span>Formula</span>CFO = Net income + Depreciation − ↑ Current assets + ↑ Current liabilities</p><ul class=\"st\"><li>1,72,500 + 50,000 = 2,22,500</li><li>Inventory rose: − 20,000 → 2,02,500</li><li>Accounts payable rose: + 5,000 → 2,07,500</li></ul><p>Depreciation uses no cash, so add it back. Higher inventory means cash is <b>stuck</b> in stock (minus). Higher payables means the supplier has not been paid yet, so the cash is <b>still with you</b> (plus).</p><p class=\"wr\"><b>Why not the others?</b> ₹1,97,500 takes payables the wrong way (minus). ₹2,42,500 comes from adding inventory and ignoring payables.</p>",
+  "nt": "Remember: when a current <b>asset</b> rises, minus; when a current <b>liability</b> rises, plus."
+ },
+ "2930-31": {
+  "w": "<p class=\"fm\"><span>Formula</span>CFO = Net income + Depreciation − ↑ Inventory − ↓ Payables</p><ul class=\"st\"><li>1,72,500 + 50,000 = 2,22,500</li><li>Inventory rose: − 30,000 → 1,92,500</li><li>Payables fell: − 15,000 → 1,77,500</li></ul><p>The ₹40,000 from selling the van is an <b>Investing</b> activity (fixed asset), not operating. Leaving this number out is the real test in this question.</p><p class=\"wr\"><b>Why not the others?</b> ₹2,17,500 = 1,77,500 + 40,000: the van money was added by mistake. ₹2,07,500 has the wrong sign on payables.</p>"
+ },
+ "m1-10": {
+  "w": "<p>When a lot is sold on credit, profit shows but the cash has not come in. The <b>cash flow statement</b> is what tells you where the money is stuck.</p><p class=\"wr\"><b>Why not the others?</b> The other three are ratios. Inventory turnover shows how fast stock moves, not the bank balance.</p>"
+ },
+ "m2-26": {
+  "w": "<p class=\"fm\"><span>Formula</span>CFO = Net income + Depreciation − ↑ Current assets + ↑ Current liabilities</p><ul class=\"st\"><li>2,40,000 + 60,000 = 3,00,000</li><li>Receivables rose: − 35,000 → 2,65,000</li><li>Payables rose: + 15,000 → 2,80,000</li></ul><p>A bank loan is a <b>Financing</b> activity, so it does not come here. Every question of this kind has one item put in as a trap.</p><p class=\"wr\"><b>Why not the others?</b> ₹3,80,000 adds the loan. ₹2,50,000 has the wrong sign on payables. ₹3,20,000 adds receivables and subtracts payables.</p>"
+ },
+ "m3-9": {
+  "w": "<p>Depreciation was subtracted to get net income, but no cash ever left. So the cash flow <b>adds it back</b>.</p><p class=\"wr\"><b>Why not the others?</b> Depreciation is not a \"cash inflow\". It was simply an expense that existed only on paper.</p>"
+ },
+ "m3-25": {
+  "w": "<p><b>Operating</b>: daily work (goods, salaries). <b>Investing</b>: buying or selling long-term assets. <b>Financing</b>: loans, shares, dividends. Building = investing.</p><p class=\"wr\"><b>Why not the others?</b> The cash flow statement has no part called \"Liquidity activity\".</p>"
+ },
+ "m4-26": {
+  "w": "<p class=\"fm\"><span>Formula</span>CFO = Net income + Depreciation − ↑ Inventory + ↑ Payables</p><ul class=\"st\"><li>3,10,000 = NI + 70,000 − 40,000 + 25,000</li><li>3,10,000 = NI + 55,000</li><li>NI = 2,55,000</li></ul><p>Write the plain formula first, then put in the numbers, and isolate NI last. Reversing signs in your head leads to mistakes.</p><p class=\"wr\"><b>Why not the others?</b> ₹3,65,000 adds 55,000 instead of subtracting it. ₹3,05,000 has the wrong sign on payables. ₹3,95,000 adds depreciation instead of subtracting it.</p>"
+ },
+ "q32": {
+  "w": "<p>All the goods were sold on <b>credit</b>: profit shows, but no cash came in, and salaries went out in cash. Operating cash flow is negative.</p><p class=\"wr\"><b>Why not the others?</b> Profit is made on accrual basis, cash flow on actual money. The two need not match.</p>"
+ },
+ "2929-29": {
+  "w": "<p class=\"fm\"><span>Formula</span>Quick ratio = (Current assets − Inventory) ÷ Current liabilities</p><ul class=\"st\"><li>Current assets = 2.0 × 50,000 = 1,00,000</li><li>Quick assets = 1.2 × 50,000 = 60,000</li><li>Inventory = 1,00,000 − 60,000 = 40,000</li></ul><p>The gap between the two ratios is the inventory itself. Shortcut: (2.0 − 1.2) × 50,000 = 40,000.</p><p class=\"wr\"><b>Why not the others?</b> ₹1,00,000 is all the current assets and ₹60,000 the quick assets: both are middle steps.</p>"
+ },
+ "m1-16": {
+  "w": "<p class=\"fm\"><span>Formula</span>Working capital = Current assets − Current liabilities</p><ul class=\"st\"><li>Current assets = 20,000 + 15,000 + 5,000 = 40,000</li><li>Current liabilities = 12,000</li><li>Working capital = 28,000</li></ul><p>It shows how much money is left for day-to-day work. Machinery is a fixed asset, so it is not counted.</p><p class=\"wr\"><b>Why not the others?</b> ₹40,000 does not subtract the creditors. ₹1,28,000 adds the machinery too.</p>"
+ },
+ "m1-18": {
+  "w": "<p class=\"fm\"><span>Formula</span>Interest coverage = (PAT + Interest + Depreciation) ÷ Interest</p><ul class=\"st\"><li>(1,20,000 + 30,000 + 50,000) ÷ 30,000</li><li>= 2,00,000 ÷ 30,000 = 6.67 times</li></ul><p>How much earning was <b>available</b> to pay interest: add interest back to PAT (it had been taken out) and depreciation too (no cash ever left).</p><p class=\"wr\"><b>Why not the others?</b> 4.00 is only PAT ÷ Interest. 5.67 forgets to add interest back (1,70,000 ÷ 30,000).</p>",
+  "nt": "If the case study gives a different formula (such as EBITDA ÷ Interest), use that one."
+ },
+ "m1-25": {
+  "w": "<p class=\"fm\"><span>Formula</span>Working capital = Current assets − Current liabilities</p><p>Both are <b>current</b>, meaning within one year. It shows whether there is money to run the daily work.</p><p class=\"wr\"><b>Why not the others?</b> Total assets − Total liabilities gives <b>equity</b>, not working capital.</p>"
+ },
+ "m1-28": {
+  "w": "<p class=\"fm\"><span>Formula</span>Current ratio − Quick ratio = Inventory ÷ Current liabilities</p><ul class=\"st\"><li>2.5 − 1.5 = 1.0</li><li>1.0 = 60,000 ÷ CL</li><li>CL = 60,000</li></ul><p>The only difference between the two ratios is inventory. Check: CA = 1,50,000, quick assets = 90,000, difference = 60,000 ✓</p><p class=\"wr\"><b>Why not the others?</b> ₹1,50,000 is current assets and ₹90,000 quick assets. ₹24,000 = 60,000 ÷ 2.5, which ignores the quick ratio.</p>"
+ },
+ "m3-10": {
+  "w": "<p>Against every ₹1 owed there is only ₹1 of current assets. Even a small delay in selling stock makes the bills hard to pay. The industry is at 2:1, so this company is <b>behind</b>.</p><p class=\"wr\"><b>Why not the others?</b> \"Definitely profitable\" is wrong: the current ratio says nothing about <b>profit</b>. Always be careful with the word \"definitely\".</p>"
+ },
+ "m4-28": {
+  "w": "<p class=\"fm\"><span>Formula</span>Working capital = Current assets − Current liabilities</p><ul class=\"st\"><li>CA = 2.5 × CL, so 2.5 CL − CL = 90,000</li><li>CL = 90,000 ÷ 1.5 = 60,000</li><li>CA = 1,50,000</li><li>Quick assets = 1,50,000 − 54,000 = 96,000</li><li>Quick ratio = 96,000 ÷ 60,000 = 1.6</li></ul><p>Call CL x and everything becomes easy. Shortcut: 2.5 − 54,000 ÷ 60,000 = 2.5 − 0.9 = 1.6.</p><p class=\"wr\"><b>Why not the others?</b> 0.6 = (90,000 − 54,000) ÷ 60,000: this mistakes working capital for current assets.</p>"
+ },
+ "q30": {
+  "w": "<p class=\"fm\"><span>Formula</span>D/E = Debt ÷ Equity = 4 ÷ 1</p><p>More borrowing means interest that <b>must</b> be paid every month, whether or not there are earnings. That is what a new lender fears.</p><p class=\"wr\"><b>Why not the others?</b> \"Unused borrowing capacity\" is backwards: the capacity is already used up.</p>"
+ },
+ "q31": {
+  "w": "<p class=\"fm\"><span>Formula</span>Interest coverage = (PAT + Interest + Depreciation) ÷ Interest</p><p>Depreciation was an expense only on paper; no cash left. That money is <b>available</b> for paying interest.</p><p class=\"wr\"><b>Why not the others?</b> This is not to \"artificially inflate\" anything. The aim is to show the real strength, not to hide it.</p>"
+ },
+ "2929-20": {
+  "w": "<p class=\"fm\"><span>Formula</span>Net profit margin = PAT ÷ Sales × 100</p><ul class=\"st\"><li>= 3,75,000 ÷ 25,00,000 × 100</li><li>= 15%</li></ul><p>It means ₹15 is left from every ₹100 of sales, after all expenses and tax.</p><p class=\"wr\"><b>Why not the others?</b> 6.67 comes from dividing the wrong way round (Sales ÷ PAT). In a margin, <b>Sales always goes below</b>.</p>"
+ },
+ "2930-20": {
+  "w": "<p>An FD gives 7% without risk. A business carries risk, so its return should be <b>much higher</b> than that. At an ROE of 19% the risk is worth taking; at an ROE of 6% it is better to keep the money in an FD.</p><p class=\"wr\"><b>Why not the others?</b> ROE gives no guarantee, and it does not say how much dividend you will get. The company also keeps part of the profit.</p>"
+ },
+ "m2-10": {
+  "w": "<p class=\"fm\"><span>Formula</span>Inventory turnover = COGS ÷ Average inventory</p><p>A <b>low</b> ratio means stock is lying unsold (dead stock). A high one means it is selling fast.</p><p class=\"wr\"><b>Why not the others?</b> Total asset turnover looks at all assets, which hides a problem with stock alone. The current ratio would actually look <b>better</b> with more stock.</p>"
+ },
+ "m3-17": {
+  "w": "<p class=\"fm\"><span>Formula</span>Holding period = 12 ÷ Inventory turnover</p><ul class=\"st\"><li>Turnover = 4,00,000 ÷ 80,000 = 5 times</li><li>12 ÷ 5 = 2.4 months</li></ul><p>Stock was sold 5 times in the year, so each lot took 2.4 months to sell.</p><p class=\"wr\"><b>Why not the others?</b> \"5 months\" mistakes the turnover for months. 0.2 is divided the wrong way round.</p>",
+  "nt": "If COGS is given, find turnover from COGS. Here only sales is given."
+ },
+ "m4-10": {
+  "w": "<p>A 15% margin is good, so each sale earns well. But asset turnover is low, so <b>sales are too small</b> for that much machinery and building.</p><p class=\"wr\"><b>Why not the others?</b> If expenses were out of control, the margin itself would be low. \"High volume, low margin\" is the exact opposite story (like a supermarket).</p>"
+ },
+ "m4-16": {
+  "w": "<p class=\"fm\"><span>Formula</span>Inventory turnover = COGS ÷ Average inventory</p><ul class=\"st\"><li>Average = (90,000 + 1,10,000) ÷ 2 = 1,00,000</li><li>6,00,000 ÷ 1,00,000 = 6 times</li></ul><p>When both inventories are given, take the <b>average</b>. Use a single one only when just one is given.</p><p class=\"wr\"><b>Why not the others?</b> 5.45 uses only closing, 6.67 only opening, and 3.00 comes from adding both (without dividing by 2).</p>"
+ },
+ "m4-20": {
+  "w": "<p class=\"fm\"><span>Formula</span>Sales = PAT ÷ Net profit margin</p><ul class=\"st\"><li>3,60,000 ÷ 0.08 = ₹45,00,000</li></ul><p>Check: 8% of 45,00,000 = 3,60,000 ✓</p><p class=\"wr\"><b>Why not the others?</b> ₹4,50,000 is a mistake with a zero (dividing by 0.8). Options like this are always there, so count the zeros.</p>"
+ },
+ "2929-11": {
+  "w": "<p class=\"fm\"><span>Formula</span>P/E = Market price per share ÷ Earnings per share</p><ul class=\"st\"><li>P/E = 500 ÷ 50 = 10</li></ul><p>Investors are paying ₹10 for every <b>₹1 of earnings</b>. A higher P/E means the market expects growth ahead.</p><p class=\"wr\"><b>Why not the others?</b> P/E has nothing to do with a 10% return or with debt. And you cannot call a share \"undervalued\" from one P/E alone: it has to be compared with the industry's P/E.</p>"
+ },
+ "2929-21": {
+  "w": "<p class=\"fm\"><span>Formula</span>Dividend yield = Dividend per share ÷ Market price × 100</p><ul class=\"st\"><li>= 5 ÷ 200 × 100 = 2.5%</li></ul><p>A share bought at ₹200 gives a cash return of ₹5 a year, which is 2.5%. This is the number to compare with interest on an FD or bond.</p><p class=\"wr\"><b>Why not the others?</b> 40 (divided the wrong way round) and 5% (taking ₹5 itself as the percent) are common mistakes.</p>"
+ },
+ "2930-17": {
+  "w": "<p class=\"fm\"><span>Formula</span>Dividend yield = Dividend per share ÷ Market price × 100</p><p>A bond pays an interest % every year. The matching cash return % on a stock is its <b>dividend yield</b>, so the two can be compared directly.</p><p class=\"wr\"><b>Why not the others?</b> The gain from a rising share price (capital gain) is not included. The ability to repay debt is shown by debt-equity or interest coverage.</p>"
+ },
+ "m2-17": {
+  "w": "<p class=\"fm\"><span>Formula</span>P/E = Market price ÷ EPS</p><ul class=\"st\"><li>EPS = 5,00,000 ÷ 50,000 = ₹10</li><li>P/E = 120 ÷ 10 = 12</li></ul><p>Two steps: EPS first, then P/E.</p><p class=\"wr\"><b>Why not the others?</b> 10 is the EPS. 0.08 is divided the wrong way round (10 ÷ 120).</p>"
+ },
+ "m3-19": {
+  "w": "<p class=\"fm\"><span>Formula</span>Market price = Dividend ÷ Yield</p><ul class=\"st\"><li>Price = 6 ÷ 0.03 = ₹200</li><li>P/E = 200 ÷ 10 = 20</li></ul><p><b>Market price</b> is common to both ratios, below in one and above in the other. Find it first, then the second ratio.</p><p class=\"wr\"><b>Why not the others?</b> 2 comes from plain 6 ÷ 3: it forgets to write 3% as 0.03. 33.3 takes ₹100 as the price and divides by 3.</p>"
+ },
+ "2929-33": {
+  "w": "<p>A balance sheet is a <b>photo</b>: on one particular date, what the company has (assets) and what it owes (liabilities + equity). When you see \"At a specific point in time\", go straight to Balance Sheet.</p><p class=\"wr\"><b>Why not the others?</b> The P&amp;L and cash flow are like a <b>video</b>: they cover a whole period.</p>"
+ },
+ "2929-34": {
+  "w": "<p class=\"fm\"><span>Formula</span>EBITDA = Earnings Before Interest, Taxes, Depreciation and Amortization</p><p>It shows the earnings from the company's <b>main work</b>, before loans (interest), tax and non-cash expenses (D and A). In this case: 50,000 − 30,000 − 10,000 = 10,000.</p>"
+ },
+ "2929-35": {
+  "w": "<p class=\"fm\"><span>Formula</span>Assets = Liabilities + Shareholders' equity</p><ul class=\"st\"><li>40,000 = 15,000 + 25,000</li></ul><p>Everything the company has came from one of two places: borrowing (liabilities) or the owners' money (equity). So both sides are always equal.</p><p class=\"wr\"><b>Why not the others?</b> \"Liabilities − Equity\" has the wrong sign. \"Revenue − Expenses\" is profit.</p>"
+ },
+ "2929-36": {
+  "w": "<p>Revenue is the whole year's earnings, so it is the <b>very first line</b> of the P&amp;L (which is why it is called the \"top line\"). Net profit comes lower down (the \"bottom line\").</p><p class=\"wr\"><b>Why not the others?</b> The other three are parts of the balance sheet, which shows position, not income.</p>"
+ },
+ "2929-37": {
+  "w": "<p class=\"fm\"><span>Formula</span>Net profit margin = Net profit ÷ Revenue × 100</p><ul class=\"st\"><li>= 4,900 ÷ 50,000 × 100 = 9.8%</li></ul><p>₹9.80 is left from every ₹100 of sales.</p><p class=\"wr\"><b>Why not the others?</b> 14% uses profit before tax (7,000) and 20% uses EBITDA (10,000). When a margin says \"Net\", take the number <b>after</b> tax.</p>"
+ },
+ "2929-38": {
+  "w": "<p class=\"fm\"><span>Formula</span>ROE = Net profit ÷ Shareholders' equity × 100</p><ul class=\"st\"><li>= 4,900 ÷ 25,000 × 100 = 19.6%</li></ul><p>The company earned ₹19.60 on every ₹100 of the owners' money.</p><p class=\"wr\"><b>Why not the others?</b> 12.25% = 4,900 ÷ 40,000, which is <b>ROA</b> (on total assets). 28% uses PBT and 40% uses EBITDA.</p>"
+ },
+ "2929-39": {
+  "w": "<p class=\"fm\"><span>Formula</span>D/E = Long-term debt ÷ Shareholders' equity</p><ul class=\"st\"><li>= 10,000 ÷ 25,000 = 0.40</li></ul><p>There is only 40 paise of long-term debt for every ₹1 of equity, so the risk is low.</p><p class=\"wr\"><b>Why not the others?</b> 0.60 comes from taking total liabilities (15,000). The question clearly says <b>only Long-Term Debt</b>.</p>"
+ },
+ "2929-40": {
+  "w": "<p class=\"fm\"><span>Formula</span>Asset turnover = Revenue ÷ Total assets</p><ul class=\"st\"><li>= 50,000 ÷ 40,000 = 1.25 times</li></ul><p>Every ₹1 of assets produced ₹1.25 of sales in the year. This is an <b>efficiency</b> ratio, so the answer is in \"times\".</p><p class=\"wr\"><b>Why not the others?</b> 2.00 uses only fixed assets (25,000), and 0.80 comes from dividing the wrong way round.</p>"
+ },
+ "2929-41": {
+  "w": "<p class=\"fm\"><span>Formula</span>In this paper: Interest coverage = EBITDA ÷ Interest</p><ul class=\"st\"><li>= 10,000 ÷ 1,000 = 10 times</li></ul><p>The company's earnings are 10 times its interest, so it can pay the interest comfortably.</p><p class=\"wr\"><b>Why not the others?</b> 4.9 uses only net profit and 7.0 uses PBT. Both are numbers <b>after</b> interest or tax has been taken out.</p>",
+  "nt": "The lecture formula (PAT + Interest + Depreciation) ÷ Interest gives 7.9, and EBIT ÷ Interest gives 8. Neither is among the options, so use the EBITDA formula here. If the question states a formula, use that one."
+ },
+ "2929-42": {
+  "w": "<p class=\"fm\"><span>Formula</span>ROE = Net profit margin × Asset turnover × Equity multiplier</p><ul class=\"st\"><li>Equity multiplier = 40,000 ÷ 25,000 = 1.6</li><li>Asset turnover = 1.25</li><li>25% = Margin × 1.25 × 1.6 = Margin × 2</li><li>Margin = 12.5%</li></ul><p>The other two parts stay the same, so find their product (2) and then divide the target ROE by 2.</p><p class=\"wr\"><b>Why not the others?</b> 19.6% is today's ROE. Check: today's margin 9.8 × 2 = 19.6, so the formula fits.</p>"
+ },
+ "2929-43": {
+  "w": "<p class=\"fm\"><span>Formula</span>Current ratio = Current assets ÷ Current liabilities</p><ul class=\"st\"><li>New current assets = 15,000 − 2,500 = 12,500</li><li>New current liabilities = 5,000 − 2,500 = 2,500</li><li>Ratio = 12,500 ÷ 2,500 = 5.0</li></ul><p>The <b>same amount</b> was taken from both, yet the ratio went from 3 to 5. When the ratio is already above 1, doing this always raises it.</p><p class=\"wr\"><b>Why not the others?</b> 3.0 (no change) is the most common mistake. If the ratio were below 1, the same action would <b>lower</b> it.</p>"
+ },
+ "2929-44": {
+  "w": "<p class=\"fm\"><span>Formula</span>EBITDA = Revenue − COGS − Operating expenses</p><ul class=\"st\"><li>New revenue = 50,000 × 0.80 = 40,000</li><li>COGS is variable: 30,000 × 0.80 = 24,000</li><li>Operating expenses fixed: 10,000</li><li>EBITDA = 40,000 − 24,000 − 10,000 = 6,000</li></ul><p>Revenue fell 20%, but EBITDA went from 10,000 to 6,000, a fall of <b>40%</b>. The reason is fixed cost: it stays the same even when sales are low.</p><p class=\"wr\"><b>Why not the others?</b> ₹8,000 simply cuts EBITDA by 20%. That would be right only if every cost were variable.</p>"
+ },
+ "2930-33": {
+  "w": "<p>A machine is bought once, but its cost is spread over its <b>whole life</b>. This year's share is ₹2,400 lakh. No cash left this year; the expense shows only in the books.</p><p class=\"wr\"><b>Why not the others?</b> What is paid to lenders is interest, and to shareholders dividend. Depreciation is not paid to anyone.</p>"
+ },
+ "2930-34": {
+  "w": "<p class=\"fm\"><span>Formula</span>Assets = Liabilities + Equity</p><ul class=\"st\"><li>Assets (machinery): + 2,000</li><li>Liabilities (long-term loan): + 2,000</li></ul><p>A machine came in (asset), and the same amount of debt was taken on (liability). Nothing happened to equity.</p><p class=\"wr\"><b>Why not the others?</b> If it were bought with cash, total assets would stay <b>the same</b>: cash down, machinery up.</p>"
+ },
+ "2930-35": {
+  "w": "<p class=\"fm\"><span>Formula</span>EBIT = EBITDA − Depreciation</p><ul class=\"st\"><li>14,400 − 2,400 = 12,000</li></ul><p>The name gives it away: take <b>D</b>epreciation and <b>A</b>mortization out of EBIT<b>DA</b> and EBIT is left.</p><p class=\"wr\"><b>Why not the others?</b> Taking out interest gives PBT, and then taking out tax gives PAT. Dividend is paid out after PAT.</p>"
+ },
+ "2930-36": {
+  "w": "<p>Financing cost = <b>the cost of borrowing</b>, which is interest (₹1,200 lakh).</p><p class=\"wr\"><b>Why not the others?</b> COGS is the cost of making the goods, depreciation is the wear of the machine. Inventory is an asset, not an expense.</p>"
+ },
+ "2930-37": {
+  "w": "<p class=\"fm\"><span>Formula</span>Current ratio = Current assets ÷ Current liabilities</p><ul class=\"st\"><li>= 20,000 ÷ 8,000 = 2.50 times</li></ul><p>There is ₹2.50 of current assets for every ₹1 of short-term debt. Around 2 or above is considered fine.</p><p class=\"wr\"><b>Why not the others?</b> Do not take total assets (50,000) or total liabilities (18,000): the name says <b>current</b>.</p>"
+ },
+ "2930-38": {
+  "w": "<p class=\"fm\"><span>Formula</span>Net profit margin = PAT ÷ Revenue × 100</p><ul class=\"st\"><li>= 7,560 ÷ 72,000 × 100 = 10.5%</li></ul><p>\"Net\" means after everything has been taken out, so PAT.</p><p class=\"wr\"><b>Why not the others?</b> 15% uses PBT (10,800) and 20% uses EBITDA (14,400).</p>"
+ },
+ "2930-39": {
+  "w": "<p class=\"fm\"><span>Formula</span>ROE = PAT ÷ Shareholders' equity × 100</p><ul class=\"st\"><li>= 7,560 ÷ 32,000 × 100 = 23.63%</li></ul><p>₹23.63 was earned on every ₹100 of the owners' money.</p><p class=\"wr\"><b>Why not the others?</b> 15.1% = 7,560 ÷ 50,000, which is ROA. Equity must go below, not total assets.</p>"
+ },
+ "2930-40": {
+  "w": "<p class=\"fm\"><span>Formula</span>Interest coverage = EBITDA ÷ Interest (given in the case)</p><ul class=\"st\"><li>= 14,400 ÷ 1,200 = 12 times</li></ul><p>The case gives the formula itself in \"Additional Information\", so use that.</p><p class=\"wr\"><b>Why not the others?</b> 10 times comes from EBIT (12,000). Many books use that formula, so it is important to read the case note here.</p>"
+ },
+ "2930-41": {
+  "w": "<p class=\"fm\"><span>Formula</span>P/E = Market price ÷ EPS</p><ul class=\"st\"><li>= 120 ÷ 6 = 20 times</li></ul><p>The market is paying ₹20 for every ₹1 of earnings. The dividend (₹1.80) is not needed here, it is a distraction.</p>"
+ },
+ "2930-42": {
+  "w": "<p class=\"fm\"><span>Formula</span>Debtors turnover = Credit sales ÷ Trade receivables</p><ul class=\"st\"><li>= 56,000 ÷ 7,000 = 8 times</li></ul><p>Credit is collected 8 times a year, so the money comes in about every 12 ÷ 8 = 1.5 months.</p><p class=\"wr\"><b>Why not the others?</b> Taking total revenue (72,000) gives 10.3. Only <b>credit</b> sales create debtors, so use those.</p>"
+ },
+ "2930-43": {
+  "w": "<p class=\"fm\"><span>Formula</span>Current ratio = Current assets ÷ Current liabilities</p><ul class=\"st\"><li>Current assets = 20,000 − 4,000 = 16,000</li><li>Current liabilities = 8,000 − 4,000 = 4,000</li><li>Ratio = 16,000 ÷ 4,000 = 4.0</li></ul><p>The ratio went from 2.5 to 4.0. Rule: when the ratio is above 1, taking the same amount from both sides <b>raises</b> it.</p><p class=\"wr\"><b>Why not the others?</b> 2.5 is simply what it was before. 2.0 comes from forgetting to reduce the liabilities: 16,000 ÷ 8,000.</p>"
+ },
+ "2930-44": {
+  "w": "<p class=\"fm\"><span>Formula</span>EBITDA = Revenue − COGS − Operating expenses</p><ul class=\"st\"><li>Revenue = 72,000 × 1.10 = 79,200</li><li>COGS (variable) = 43,200 × 1.10 = 47,520</li><li>Operating expenses (fixed) = 14,400</li><li>EBITDA = 79,200 − 47,520 − 14,400 = 17,280</li></ul><p>Revenue rose 10%, but EBITDA went from 14,400 to 17,280, a rise of <b>20%</b>. Fixed cost did not rise, so the gain was bigger.</p><p class=\"wr\"><b>Why not the others?</b> Simply adding 10% to EBITDA gives ₹15,840, which is not among the options: a hint that fixed cost had to be kept separate.</p>"
+ },
+ "m1-32": {
+  "w": "<p class=\"fm\"><span>Formula</span>Operating expenses = Total expenses − Depreciation − Interest</p><ul class=\"st\"><li>35,500 − 800 − 200 = 34,500</li></ul><p>Adding directly gives the same: 28,000 + 2,500 + 4,000 = 34,500.</p><p class=\"wr\"><b>Why not the others?</b> ₹35,500 is total expenses. ₹28,000 is only material.</p>"
+ },
+ "m1-33": {
+  "w": "<p class=\"fm\"><span>Formula</span>Asset turnover = Revenue ÷ Total assets</p><ul class=\"st\"><li>40,000 ÷ 30,000 = 1.33 times</li></ul><p>₹1.33 of sales from every ₹1 of assets.</p><p class=\"wr\"><b>Why not the others?</b> Dividing the wrong way round gives 0.75. In a turnover ratio, <b>sales always goes on top</b>.</p>"
+ },
+ "m1-34": {
+  "w": "<p class=\"fm\"><span>Formula</span>D/E = Total debt ÷ Shareholders' equity</p><ul class=\"st\"><li>2,500 ÷ 12,500 = 0.20</li></ul><p>There is very little borrowing, so the company is strong on solvency.</p><p class=\"wr\"><b>Why not the others?</b> \"Other Liabilities\" (15,000) is not borrowing, so do not add it to debt.</p>"
+ },
+ "m1-35": {
+  "w": "<p class=\"fm\"><span>Formula</span>Dividend yield = Dividend per share ÷ Market price × 100</p><ul class=\"st\"><li>2 ÷ 150 × 100 = 1.33%</li></ul><p>A low yield is not bad: the company may keep its profit and invest it in growth.</p><p class=\"wr\"><b>Why not the others?</b> Do not divide by face value (₹1), because an investor pays the <b>market price</b>.</p>"
+ },
+ "m1-36": {
+  "w": "<p class=\"fm\"><span>Formula</span>Net profit margin = PAT ÷ Revenue × 100</p><ul class=\"st\"><li>3,375 ÷ 40,000 × 100 = 8.44%</li></ul><p>₹8.44 was left from every ₹100 of sales.</p><p class=\"wr\"><b>Why not the others?</b> 11.25% uses PBT (4,500) and 13.75% uses EBITDA (5,500).</p>"
+ },
+ "m1-37": {
+  "w": "<p class=\"fm\"><span>Formula</span>ROA = PAT ÷ Total assets × 100</p><ul class=\"st\"><li>3,375 ÷ 30,000 × 100 = 11.25%</li></ul><p>How much the company earned from all of its assets.</p><p class=\"wr\"><b>Why not the others?</b> 27% is ROE (divided by equity), 8.44% is the margin (divided by sales), and 15% uses PBT. What goes below is what gives the ratio its name.</p>"
+ },
+ "m1-38": {
+  "w": "<p class=\"fm\"><span>Formula</span>ROE = PAT ÷ Shareholders' equity × 100</p><ul class=\"st\"><li>3,375 ÷ 12,500 × 100 = 27%</li></ul><p>Equity = share capital + reserves = 500 + 12,000. Do not take only 500.</p><p class=\"wr\"><b>Why not the others?</b> 11.25% is ROA. ROE is about two and a half times that because equity is a smaller part of the assets.</p>"
+ },
+ "m1-39": {
+  "w": "<p class=\"fm\"><span>Formula</span>Debtors turnover = Sales ÷ Average debtors</p><ul class=\"st\"><li>40,000 ÷ 4,000 = 10 times</li></ul><p>Credit is collected 10 times a year, so the money comes in every 12 ÷ 10 = 1.2 months.</p><p class=\"wr\"><b>Why not the others?</b> If credit sales is given separately, use that. It is not given here, so take total revenue.</p>"
+ },
+ "m1-40": {
+  "w": "<p class=\"fm\"><span>Formula</span>Inventory turnover = Cost of goods ÷ Inventory</p><ul class=\"st\"><li>28,000 ÷ 3,500 = 8 times</li></ul><p>Stock is recorded at <b>cost</b>, so cost goes on top as well.</p><p class=\"wr\"><b>Why not the others?</b> 11.42 comes from taking revenue (40,000).</p>"
+ },
+ "m1-41": {
+  "w": "<p class=\"fm\"><span>Formula</span>EBITDA = PBT + Interest + Depreciation</p><ul class=\"st\"><li>4,500 + 200 + 800 = 5,500</li><li>Check: 40,000 − 34,500 = 5,500 ✓</li></ul><p>Go from the bottom up (add back to PBT) or from the top down (subtract from Revenue): both should give the same.</p><p class=\"wr\"><b>Why not the others?</b> ₹4,500 is PBT and ₹34,500 is expenses.</p>"
+ },
+ "m1-42": {
+  "w": "<p class=\"fm\"><span>Formula</span>EPS = PAT ÷ Number of shares</p><ul class=\"st\"><li>Shares = 500 crore ÷ ₹1 = 500 crore</li><li>EPS = 3,375 ÷ 500 = ₹6.75</li></ul><p>PAT and shares are both in crore, so the crore cancels out.</p><p class=\"wr\"><b>Why not the others?</b> ₹9.00 uses PBT (4,500). ₹11.25 is really the ROA number (11.25%). EPS is always after tax.</p>"
+ },
+ "m1-43": {
+  "w": "<p class=\"fm\"><span>Formula</span>P/E = Market price ÷ EPS</p><ul class=\"st\"><li>EPS = 3,375 ÷ 500 = 6.75</li><li>P/E = 150 ÷ 6.75 = 22.22</li></ul><p>Investors are paying ₹22.22 for ₹1 of earnings.</p><p class=\"wr\"><b>Why not the others?</b> If EPS is not given, find it yourself first. Using EPS from PBT (₹9) gives a P/E of 16.67, which is wrong.</p>"
+ },
+ "m2-32": {
+  "w": "<p class=\"fm\"><span>Formula</span>Gross profit = Revenue − COGS</p><ul class=\"st\"><li>60,000 − 39,000 = 21,000</li></ul><p>Gross profit is not written in this P&amp;L, so you have to work it out.</p><p class=\"wr\"><b>Why not the others?</b> 12,000 is EBITDA, 9,000 is EBIT and 5,625 is PAT.</p>"
+ },
+ "m2-33": {
+  "w": "<p class=\"fm\"><span>Formula</span>Working capital = Current assets − Current liabilities</p><ul class=\"st\"><li>Current assets = 6,500 + 5,000 + 500 = 12,000</li><li>12,000 − 7,500 = 4,500</li></ul><p>The table does not give total current assets, so add the three lines.</p><p class=\"wr\"><b>Why not the others?</b> ₹12,000 lakh is only current assets, with the liabilities still to be subtracted.</p>"
+ },
+ "m2-34": {
+  "w": "<ul class=\"st\"><li>EBIT 9,000 − Interest 1,500 = PBT 7,500</li></ul><p>Remember it as a ladder: EBITDA → (Depreciation) → EBIT → (<b>Interest</b>) → PBT → (Tax) → PAT.</p><p class=\"wr\"><b>Why not the others?</b> Depreciation lies between EBITDA and EBIT. Tax is taken out after PBT.</p>"
+ },
+ "m2-35": {
+  "w": "<p>A loan is what the company <b>still owes</b> on a particular date, so it is under liabilities in the balance sheet.</p><p class=\"wr\"><b>Why not the others?</b> Only the <b>interest</b> on that loan appears in the P&amp;L, not the loan amount.</p>"
+ },
+ "m2-36": {
+  "w": "<p class=\"fm\"><span>Formula</span>ROE = PAT ÷ Shareholders' equity × 100</p><ul class=\"st\"><li>5,625 ÷ 22,500 × 100 = 25%</li></ul><p>A bank FD gives 7%, and here the owners got 25%. The risk looks worth taking.</p><p class=\"wr\"><b>Why not the others?</b> 14.1% is ROA (÷ 40,000). 33.3% uses PBT and 40% uses EBIT.</p>"
+ },
+ "m2-37": {
+  "w": "<p class=\"fm\"><span>Formula</span>Net profit margin = PAT ÷ Revenue × 100</p><ul class=\"st\"><li>5,625 ÷ 60,000 × 100 = 9.375 → 9.4%</li></ul><p>The very last profit (PAT) is the \"net\" one.</p><p class=\"wr\"><b>Why not the others?</b> 12.5% comes from PBT, 15% from EBIT and 20% from EBITDA. That is why these three options are there.</p>"
+ },
+ "m2-38": {
+  "w": "<p class=\"fm\"><span>Formula</span>Asset turnover = Revenue ÷ Total assets</p><ul class=\"st\"><li>60,000 ÷ 40,000 = 1.50 times</li></ul><p>₹1.50 of sales from every ₹1 of assets.</p><p class=\"wr\"><b>Why not the others?</b> 2.14 uses only fixed assets (28,000), 2.67 uses equity (22,500), and 0.67 is divided the wrong way round.</p>"
+ },
+ "m2-39": {
+  "w": "<p class=\"fm\"><span>Formula</span>Inventory turnover = COGS ÷ Inventory</p><ul class=\"st\"><li>39,000 ÷ 6,500 = 6 times</li></ul><p>Stock was used up and replaced 6 times a year, which is every 2 months. That is slow for a dairy, because milk spoils quickly.</p><p class=\"wr\"><b>Why not the others?</b> 9.2 comes from taking revenue. COGS goes on top.</p>"
+ },
+ "m2-40": {
+  "w": "<p class=\"fm\"><span>Formula</span>Interest coverage = EBITDA ÷ Interest (given in the case)</p><ul class=\"st\"><li>12,000 ÷ 1,500 = 8 times</li></ul><p>When the additional information gives a formula, do not use the one you memorised.</p><p class=\"wr\"><b>Why not the others?</b> 6 comes from EBIT, 5 from PBT and 3.75 from PAT.</p>"
+ },
+ "m2-41": {
+  "w": "<p class=\"fm\"><span>Formula</span>ROE = Margin × Asset turnover × Equity multiplier</p><ul class=\"st\"><li>Equity multiplier = 40,000 ÷ 22,500 = 1.778</li><li>ROE = 9.375% × 1.8 × 1.778 = 30%</li><li>Shortcut: 25% × (1.8 ÷ 1.5) = 30%</li></ul><p>The other two parts are the same, so ROE rises in the same ratio as turnover. The shortcut saves 1 minute in the exam.</p><p class=\"wr\"><b>Why not the others?</b> 45% = 25% × 1.8, which does not take out the old turnover (1.5).</p>"
+ },
+ "m2-42": {
+  "w": "<p class=\"fm\"><span>Formula</span>Quick ratio = (Current assets − Inventory) ÷ Current liabilities</p><ul class=\"st\"><li>Current assets: 12,000 (stock down, cash up) → 12,000 ÷ 7,500 = 1.60</li><li>Quick assets = 12,000 − 5,000 = 7,000</li><li>7,000 ÷ 7,500 = 0.93</li></ul><p>Total current assets stayed the same, only their form changed. The quick ratio does not count inventory, so only that one rose.</p><p class=\"wr\"><b>Why not the others?</b> 0.73 and 1.60 are the ratios <b>before</b> the sale.</p>"
+ },
+ "m2-43": {
+  "w": "<p class=\"fm\"><span>Formula</span>EBITDA = Revenue − COGS − Operating expenses</p><ul class=\"st\"><li>Revenue = 60,000 × 0.9 = 54,000</li><li>COGS = 39,000 × 0.9 = 35,100</li><li>EBITDA = 54,000 − 35,100 − 9,000 = 9,900</li></ul><p>Revenue fell 10% but EBITDA fell 17.5%, because the fixed cost of ₹9,000 lakh stayed the same.</p><p class=\"wr\"><b>Why not the others?</b> ₹10,800 simply cuts EBITDA by 10%. This is the most common mistake.</p>"
+ },
+ "m3-32": {
+  "w": "<p>Receivables fell and cash rose by the same amount. Both are <b>assets</b>, so the total stayed at ₹50,000 lakh.</p><p class=\"wr\"><b>Why not the others?</b> The revenue was already recorded at the time of sale. It is not counted again when the money comes.</p>"
+ },
+ "m3-33": {
+  "w": "<p>The towels will be sold and turn into cash within a year, so inventory = <b>current asset</b>.</p><p class=\"wr\"><b>Why not the others?</b> A loom (machine) is a fixed asset because it is used for years and is not for sale.</p>"
+ },
+ "m3-34": {
+  "w": "<ul class=\"st\"><li>2,250 ÷ 9,000 = 25% tax rate</li></ul><p>Tax is charged on what is left after interest and depreciation are taken out. So interest saves a little tax too.</p><p class=\"wr\"><b>Why not the others?</b> In EBIT and EBITDA, interest has not been taken out yet.</p>"
+ },
+ "m3-35": {
+  "w": "<p class=\"fm\"><span>Formula</span>EBIT margin = EBIT ÷ Revenue × 100</p><ul class=\"st\"><li>10,800 ÷ 90,000 × 100 = 12%</li></ul><p>Leaving loans and tax aside, ₹12 was earned on every ₹100 of sales.</p><p class=\"wr\"><b>Why not the others?</b> 15% is the EBITDA margin, 10% the PBT margin and 7.5% the net profit margin.</p>"
+ },
+ "m3-36": {
+  "w": "<p class=\"fm\"><span>Formula</span>ROA = PAT ÷ Total assets × 100</p><ul class=\"st\"><li>6,750 ÷ 50,000 × 100 = 13.5%</li></ul><p>How much was earned from everything the company has.</p><p class=\"wr\"><b>Why not the others?</b> 27% is ROE (÷ 25,000), 18% uses PBT, and 7.5% is the margin.</p>"
+ },
+ "m3-37": {
+  "w": "<p class=\"fm\"><span>Formula</span>D/E = Long-term debt ÷ Equity</p><ul class=\"st\"><li>15,000 ÷ 25,000 = 0.60</li></ul><p>What is written in the brackets decides which number to take. Always read the brackets in the exam.</p><p class=\"wr\"><b>Why not the others?</b> 1.00 comes from taking total liabilities (25,000). 0.40 comes from current liabilities only, and 0.30 from dividing by total assets.</p>"
+ },
+ "m3-38": {
+  "w": "<p class=\"fm\"><span>Formula</span>P/E = Market price ÷ EPS</p><ul class=\"st\"><li>EPS = 6,750 ÷ 750 = ₹9</li><li>P/E = 162 ÷ 9 = 18 times</li></ul><p>Profit and shares are both in lakh, so divide directly.</p><p class=\"wr\"><b>Why not the others?</b> 9 is only the EPS. 13.5 works out EPS from PBT (9,000 ÷ 750 = 12 → 162 ÷ 12).</p>"
+ },
+ "m3-39": {
+  "w": "<p class=\"fm\"><span>Formula</span>Debtors turnover = Credit sales ÷ Trade receivables</p><ul class=\"st\"><li>72,000 ÷ 7,500 = 9.6 times</li></ul><p>The additional information gives credit sales separately, so that is the one to use.</p><p class=\"wr\"><b>Why not the others?</b> 12 comes from total revenue (90,000). Goods sold for cash create no debtors.</p>"
+ },
+ "m3-40": {
+  "w": "<p class=\"fm\"><span>Formula</span>Current ratio = Current assets ÷ Current liabilities</p><ul class=\"st\"><li>Current assets = 9,000 + 7,500 + 7,500 = 24,000</li><li>24,000 ÷ 10,000 = 2.40</li></ul><p>It is above 2, so the company can pay its short-term debts comfortably.</p><p class=\"wr\"><b>Why not the others?</b> 1.50 is the <b>quick</b> ratio (without inventory). 5.00 takes all assets, and 0.96 takes total liabilities.</p>"
+ },
+ "m3-41": {
+  "w": "<p class=\"fm\"><span>Formula</span>Inventory days = 365 ÷ (COGS ÷ Inventory)</p><ul class=\"st\"><li>Turnover = 58,500 ÷ 9,000 = 6.5 times</li><li>365 ÷ 6.5 = 56.2 → 56 days</li></ul><p>After being made, a towel stays in the warehouse for about two months. The fewer the days, the less money is stuck.</p><p class=\"wr\"><b>Why not the others?</b> 37 days comes from taking revenue (90,000). 30 days uses the receivables numbers (7,500 and 90,000).</p>"
+ },
+ "m3-42": {
+  "w": "<ul class=\"st\"><li>Debt = 15,000 + 5,000 = 20,000</li><li>Equity is the same = 25,000 → D/E = 0.80</li><li>Assets = 50,000 + 5,000 = 55,000</li></ul><p>A machine came in (assets rose) and a loan came in (liabilities rose). Equity was not touched.</p><p class=\"wr\"><b>Why not the others?</b> 0.67 raises equity by 5,000 too (20,000 ÷ 30,000). A loan is not the owner's money.</p>"
+ },
+ "m3-43": {
+  "w": "<p class=\"fm\"><span>Formula</span>EBITDA needed = Target margin × Revenue</p><ul class=\"st\"><li>20% × 90,000 = 18,000</li><li>Opex allowed = 90,000 − 58,500 − 18,000 = 13,500</li><li>Cut = 18,000 − 13,500 = 4,500</li></ul><p>Or directly: EBITDA has to go from 13,500 to 18,000, so the 4,500 must come from opex. That is a 25% cut in opex.</p><p class=\"wr\"><b>Why not the others?</b> ₹13,500 is the new opex, not the cut. The question asks \"by how much\".</p>"
+ },
+ "m4-32": {
+  "w": "<p>Taking loans and paying dividends are <b>Financing</b> activities, the third part of the Cash Flow Statement.</p><p class=\"wr\"><b>Why not the others?</b> In the P&amp;L a dividend is not an expense (it is a sharing out of profit). The balance sheet shows only the <b>remaining</b> loan, not the year's movements.</p>"
+ },
+ "m4-33": {
+  "w": "<p class=\"fm\"><span>Formula</span>EPS = PAT ÷ Number of shares</p><ul class=\"st\"><li>270 ÷ 45 = ₹6</li></ul><p>Each share's part of the earnings is ₹6, of which ₹1.80 was paid as dividend and the company kept the rest.</p><p class=\"wr\"><b>Why not the others?</b> ₹8 comes from PBT (360 ÷ 45). ₹20 is equity ÷ shares.</p>"
+ },
+ "m4-34": {
+  "w": "<p class=\"fm\"><span>Formula</span>Working capital = Current assets − Current liabilities</p><ul class=\"st\"><li>240 + 300 + 160 = 700</li><li>700 − 350 = 350</li></ul><p>The current ratio is 2, which is why working capital equals current liabilities.</p><p class=\"wr\"><b>Why not the others?</b> ₹700 crore is only current assets. ₹100 crore subtracts total liabilities (600).</p>"
+ },
+ "m4-35": {
+  "w": "<p class=\"fm\"><span>Formula</span>EBITDA = Revenue − COGS − Operating expenses</p><ul class=\"st\"><li>2,400 − 1,440 − 480 = 480</li></ul><p>The name itself says it: <b>Before</b> Interest, <b>Taxes</b>, Depreciation, Amortization. Do not touch any of these four.</p><p class=\"wr\"><b>Why not the others?</b> COGS and operating expenses are needed to work out EBITDA.</p>"
+ },
+ "m4-36": {
+  "w": "<p class=\"fm\"><span>Formula</span>Net profit margin = PAT ÷ Revenue × 100</p><ul class=\"st\"><li>270 ÷ 2,400 × 100 = 11.25%</li></ul><p>₹11.25 was left from every ₹100 of sales.</p><p class=\"wr\"><b>Why not the others?</b> 15% comes from PBT, 16.67% from EBIT, 20% from EBITDA. All four numbers are different levels of the same P&amp;L.</p>"
+ },
+ "m4-37": {
+  "w": "<p class=\"fm\"><span>Formula</span>ROE = PAT ÷ Equity × 100</p><ul class=\"st\"><li>270 ÷ 900 × 100 = 30%</li></ul><p>Check with DuPont: 11.25% × 1.6 × 1.667 = 30% ✓</p><p class=\"wr\"><b>Why not the others?</b> 18% is ROA (÷ 1,500), 40% comes from PBT and 44.4% from EBIT.</p>"
+ },
+ "m4-38": {
+  "w": "<p class=\"fm\"><span>Formula</span>Interest coverage = (PAT + Interest + Depreciation) ÷ Interest</p><ul class=\"st\"><li>(270 + 40 + 80) ÷ 40 = 390 ÷ 40</li><li>= 9.75 times</li></ul><p>The Nova case (May 2026) gave EBITDA ÷ Interest; here the formula is different. <b>Use whatever the case says.</b></p><p class=\"wr\"><b>Why not the others?</b> 12 comes from EBITDA, 10 from EBIT and 6.75 from PAT alone. All three formulas are found somewhere or other, so they are in the options.</p>"
+ },
+ "m4-39": {
+  "w": "<p class=\"fm\"><span>Formula</span>Dividend yield = Dividend per share ÷ Market price × 100</p><ul class=\"st\"><li>1.80 ÷ 180 × 100 = 1%</li></ul><p>The cash return is low, but the company kept 70% of its profit and invested it in growing.</p><p class=\"wr\"><b>Why not the others?</b> 30% = 1.80 ÷ 6, which is the <b>payout</b> ratio (how much of the earnings was paid out). 3.3% = 6 ÷ 180.</p>"
+ },
+ "m4-40": {
+  "w": "<p class=\"fm\"><span>Formula</span>Quick ratio = (Current assets − Inventory) ÷ Current liabilities</p><ul class=\"st\"><li>(700 − 240) ÷ 350 = 460 ÷ 350</li><li>= 1.31</li></ul><p>Coolers do not sell in winter, so for a company like this it is even more important to look without inventory.</p><p class=\"wr\"><b>Why not the others?</b> 2.00 is the current ratio. 0.46 is only cash ÷ current liabilities (160 ÷ 350).</p>"
+ },
+ "m4-41": {
+  "w": "<p class=\"fm\"><span>Formula</span>Current ratio = Current assets ÷ Current liabilities</p><ul class=\"st\"><li>Current assets = 700 − 100 = 600</li><li>Current liabilities = 350 − 100 = 250</li><li>600 ÷ 250 = 2.4</li></ul><p>The ratio was above 1 (2.0), so taking the same amount from both <b>raised</b> it.</p><p class=\"wr\"><b>Why not the others?</b> 2.8 = 700 ÷ 250: forgets to reduce cash. 1.7 = 600 ÷ 350: forgets to reduce the liability.</p>"
+ },
+ "m4-42": {
+  "w": "<p class=\"fm\"><span>Formula</span>CFO = PAT + Depreciation − ↑ Inventory + ↑ Payables</p><ul class=\"st\"><li>270 + 80 = 350</li><li>350 − 30 + 20 = 340</li></ul><p>Two items come from the P&amp;L (PAT, depreciation) and two from the question. Picking the right lines out of the case is half the work.</p><p class=\"wr\"><b>Why not the others?</b> ₹360 crore has both signs the wrong way round. ₹260 crore does not add depreciation. ₹420 crore adds depreciation twice.</p>"
+ },
+ "m4-43": {
+  "w": "<p class=\"fm\"><span>Formula</span>EBITDA = Revenue − COGS − Operating expenses</p><ul class=\"st\"><li>Revenue = 2,400 × 1.25 = 3,000</li><li>COGS = 1,440 × 1.25 = 1,800</li><li>EBITDA = 3,000 − 1,800 − 480 = 720</li><li>Growth = (720 − 480) ÷ 480 = 50%</li></ul><p>Operating expenses stayed the same, so the extra earnings went straight into EBITDA. In a fall it works the other way: EBITDA drops fast.</p><p class=\"wr\"><b>Why not the others?</b> It would be 25% only if every cost were variable. The question asks for a <b>percentage</b>, not an amount: ₹720 crore is not the answer.</p>"
+ },
+ "2929-28": {
+  "w": "<p class=\"fm\"><span>Formula</span>COGS = Cost of production + Opening FG − Closing FG</p><ul class=\"st\"><li>Raw material used = 60,000 + 5,20,000 − 40,000 = 5,40,000</li><li>Direct expenses = 20% × 1,80,000 = 36,000</li><li>Prime cost = 5,40,000 + 1,80,000 + 36,000 = 7,56,000</li><li>Factory overhead = 30% × 7,56,000 = 2,26,800</li><li>Works cost = 9,82,800</li><li>9,00,000 = 9,82,800 + 1,20,000 − Closing FG</li><li>Closing FG = 2,02,800</li></ul><p>Remember the order: Material used → Prime cost → Works cost → COGS. Work everything out from top to bottom, and solve the closing stock equation last.</p><p class=\"wr\"><b>Why not the others?</b> ₹82,800 forgets to add the opening finished goods (1,20,000). ₹1,66,800 leaves the direct expenses (36,000) out of works cost.</p>",
+  "nt": "Overhead is 30% of <b>Prime cost</b>, not of labour. This is the most common mistake."
+ },
+ "2930-18": {
+  "w": "<p>The ₹20,000 rent brings back a little of that same overhead (the cost of the warehouse). So in the cost sheet it is <b>subtracted from overheads</b>, and the cost per unit falls.</p><p class=\"wr\"><b>Why not the others?</b> Prime cost has only direct material, direct labour and direct expenses. Rent is not part of it.</p>"
+ },
+ "2930-19": {
+  "w": "<p><b>Direct</b> overhead belongs to just one project or product, like a machine rented for one site. <b>Indirect</b> overhead benefits many products, like office rent or security, so it has to be shared out.</p><p class=\"wr\"><b>Why not the others?</b> Being fixed or variable is a separate matter: a direct cost can also be fixed. It has nothing to do with GAAP either.</p>"
+ },
+ "2930-25": {
+  "w": "<p class=\"fm\"><span>Formula</span>Works cost = Material used + Direct labour + Factory overheads</p><ul class=\"st\"><li>Material used = 50,000 + 4,50,000 − 1,00,000 = 4,00,000</li><li>Prime cost = 4,00,000 + 1,50,000 = 5,50,000</li><li>Works cost = 5,50,000 + 1,00,000 = 6,50,000</li></ul><p>Indirect wages and factory rent are <b>factory overheads</b>, so they are added after prime cost.</p><p class=\"wr\"><b>Why not the others?</b> ₹5,50,000 stops at prime cost, and ₹4,00,000 is only material. ₹7,50,000 does not subtract the closing stock.</p>"
+ },
+ "m1-27": {
+  "w": "<p class=\"fm\"><span>Formula</span>Gross profit = Sales − COGS</p><ul class=\"st\"><li>Material used = 40,000 + 3,60,000 − 50,000 = 3,50,000</li><li>Prime cost = 3,50,000 + 1,50,000 = 5,00,000</li><li>Factory overhead = 40% × 1,50,000 = 60,000 → works cost 5,60,000</li><li>Cost of production = 5,60,000 + 40,000 = 6,00,000</li><li>COGS = 6,00,000 + 80,000 − 1,30,000 = 5,50,000</li><li>Gross profit = 7,00,000 − 5,50,000 = 1,50,000</li></ul><p>It is a simple staircase: Material → Prime → Works → Production → COGS → Profit. Stop and write at every line.</p><p class=\"wr\"><b>Why not the others?</b> ₹1,00,000 does not adjust for the stock of finished goods (7,00,000 − 6,00,000). ₹1,90,000 leaves out the admin overhead.</p>",
+  "nt": "This time overhead is 40% of <b>labour</b>. In May 2026 it was 30% of Prime cost. Underline the word that says what the percent is of."
+ },
+ "m2-18": {
+  "w": "<p class=\"fm\"><span>Formula</span>COGS = Cost of production + Opening FG − Closing FG</p><ul class=\"st\"><li>15,00,000 + 2,00,000 − 2,50,000 = 14,50,000</li><li>Gross profit = 22,00,000 − 14,50,000 = 7,50,000</li></ul><p>The closing stock has not been sold yet, so subtract its cost.</p><p class=\"wr\"><b>Why not the others?</b> ₹7,00,000 does not adjust for stock at all. ₹6,50,000 has opening and closing the wrong way round.</p>"
+ },
+ "m3-27": {
+  "w": "<p class=\"fm\"><span>Formula</span>Selling price = (Total cost ÷ Units) × (1 + profit %)</p><ul class=\"st\"><li>Prime cost = 3,20,000 + 1,80,000 = 5,00,000</li><li>Factory overhead = 25% × 5,00,000 = 1,25,000</li><li>Total cost = 5,00,000 + 1,25,000 + 75,000 = 7,00,000</li><li>Per unit = 7,00,000 ÷ 10,000 = ₹70</li><li>Selling price = 70 × 1.20 = ₹84</li></ul><p>The percentage overhead is on Prime cost, so complete the prime cost first.</p><p class=\"wr\"><b>Why not the others?</b> ₹70 is only the cost. ₹87.50 = 70 ÷ 0.80, which takes 20% on the selling price. ₹75 forgets the admin overhead (62.50 × 1.2).</p>"
+ },
+ "m4-27": {
+  "w": "<p class=\"fm\"><span>Formula</span>Works cost = Prime cost × (1 + overhead %)</p><ul class=\"st\"><li>Prime cost = 8,40,000 ÷ 1.40 = 6,00,000</li><li>Material used = 6,00,000 − 2,20,000 = 3,80,000</li><li>3,80,000 = 30,000 + 4,00,000 − Closing</li><li>Closing = 50,000</li></ul><p>Works cost already <b>includes</b> the overhead, so divide by 1.40.</p><p class=\"wr\"><b>Why not the others?</b> ₹1,46,000 comes from taking 40% off 8,40,000 (prime 5,04,000). ₹20,000 forgets the opening stock. ₹3,80,000 is the material used.</p>"
+ },
+ "q36": {
+  "w": "<p class=\"fm\"><span>Formula</span>Material consumed = Opening + Purchases − Closing</p><ul class=\"st\"><li>50,000 + 4,50,000 − 1,00,000 = 4,00,000</li></ul><p>What was there + what came in − what is left = what was <b>used</b>. Every cost sheet question starts with this line.</p><p class=\"wr\"><b>Why not the others?</b> ₹5,00,000 does not subtract closing. ₹3,50,000 forgets opening.</p>"
+ },
+ "2930-21": {
+  "w": "<p class=\"fm\"><span>Formula</span>Labour cost per unit = Wage ÷ Units per hour</p><ul class=\"st\"><li>Example: ₹100 for 10 units → ₹10 per unit</li><li>Skilled: ₹150 for 20 units → ₹7.50 per unit</li></ul><p>A skilled worker costs more but <b>works faster</b> and makes fewer defects. So the labour cost per unit falls.</p><p class=\"wr\"><b>Why not the others?</b> Moving it to fixed overhead or indirect labour does not lower the <b>labour</b> cost per unit. JIT is a method for inventory, not for labour.</p>"
+ },
+ "2930-23": {
+  "w": "<p class=\"fm\"><span>Formula</span>Selling price = Cost × (1 + profit % on cost)</p><ul class=\"st\"><li>= 200 × 1.25 = ₹250</li></ul><p>The 25% profit is <b>on cost</b>: 25% × 200 = 50.</p><p class=\"wr\"><b>Why not the others?</b> If the 25% were on the selling price, it would be 200 ÷ 0.75 = 266.67. Always read whether it says \"on cost\" or \"on sales\".</p>"
+ },
+ "2930-29": {
+  "w": "<p class=\"fm\"><span>Formula</span>Variance = Actual − Budget</p><ul class=\"st\"><li>12,000 − 10,000 = 2,000 kg extra (adverse)</li></ul><p>Putting planned and actual side by side = <b>variance analysis</b>. The aim is not to blame, but to find the cause of the waste and fix it.</p><p class=\"wr\"><b>Why not the others?</b> A cash budget, income statement or balance sheet does not record material in kg.</p>"
+ },
+ "2930-32": {
+  "w": "<p class=\"fm\"><span>Formula</span>Advantage = Project profit − FD interest</p><ul class=\"st\"><li>Machine cost = 3,000 + 8 × 1,200 = 12,600</li><li>Project profit = 50,000 − 12,600 = 37,400</li><li>FD interest (1 month) = 10,00,000 × 6% ÷ 12 = 5,000</li><li>Advantage = 37,400 − 5,000 = 32,400</li></ul><p>The opportunity cost of choosing the project is the FD interest, so subtract that too. The rate is yearly and the project lasts <b>one month</b>, so divide by 12.</p><p class=\"wr\"><b>Why not the others?</b> ₹35,400 forgets the fixed maintenance of ₹3,000. ₹(10,000) takes a full year's interest of ₹60,000: 50,000 − 60,000.</p>"
+ },
+ "m1-11": {
+  "w": "<p>Divide the company into cost centres, profit centres and investment centres, and you can see at once <b>which department's</b> spending got out of hand and who is responsible.</p><p class=\"wr\"><b>Why not the others?</b> The balance sheet, GAAP and shareholder reports are the work of <b>financial accounting</b>. Management accounting is for managers inside the company.</p>"
+ },
+ "m1-19": {
+  "w": "<p class=\"fm\"><span>Formula</span>Annual saving = Saving per unit × Units per month × 12</p><ul class=\"st\"><li>120 − 105 = ₹15 per unit</li><li>15 × 15,000 = ₹2,25,000 per month</li><li>2,25,000 × 12 = ₹27,00,000</li></ul><p>Removing the wholesaler in between is the most direct way to cut direct material cost.</p><p class=\"wr\"><b>Why not the others?</b> ₹2,25,000 is the saving for only <b>one month</b>. The question says \"annual\".</p>"
+ },
+ "m2-11": {
+  "w": "<p>In a competitive market the <b>market</b> sets the price. Make the AC ₹4,000 dearer and the customer will take another brand, leaving you with unsold stock. So fix the costs inside first.</p><p class=\"wr\"><b>Why not the others?</b> Sunk cost and GAAP have nothing to do with the selling price. They are only heavy words.</p>"
+ },
+ "m2-28": {
+  "w": "<p class=\"fm\"><span>Formula</span>Advantage = Project profit − FD interest</p><ul class=\"st\"><li>Machine cost = 5,000 × 2 + 12 × 1,500 = 28,000</li><li>Project profit = 80,000 − 28,000 = 52,000</li><li>FD interest = 15,00,000 × 8% × 2/12 = 20,000</li><li>Advantage = 52,000 − 20,000 = 32,000</li></ul><p><b>2 months</b> is used in two places: the fixed maintenance and the FD interest. Remember both.</p><p class=\"wr\"><b>Why not the others?</b> ₹37,000 takes maintenance for only one month. ₹42,000 takes FD interest for one month (10,000). ₹52,000 does not subtract the opportunity cost at all.</p>"
+ },
+ "m3-11": {
+  "w": "<p>Flour is a <b>direct material</b> for biscuits. Without the wholesaler the same flour costs less, so direct material cost falls.</p><p class=\"wr\"><b>Why not the others?</b> In JIT, goods are ordered when needed to save on storage. Here the supplier changed, not the timing.</p>"
+ },
+ "m3-20": {
+  "w": "<p class=\"fm\"><span>Formula</span>Selling price = Cost ÷ (1 − profit % on sales)</p><ul class=\"st\"><li>Cost = 80% of the selling price</li><li>2,400 ÷ 0.80 = ₹3,000</li></ul><p>Check: 20% of 3,000 = 600, and 3,000 − 600 = 2,400 ✓</p><p class=\"wr\"><b>Why not the others?</b> ₹2,880 puts the 20% on <b>cost</b>. The May 2026 paper said \"on the total cost\", here it is \"of the selling price\". One phrase changes the answer.</p>"
+ },
+ "m4-11": {
+  "w": "<p class=\"fm\"><span>Formula</span>Selling price = Total cost + Profit</p><p>You must first know <b>how much it cost</b> to make (material + labour + overhead). Only then is profit added to set the price: no pricing without costing.</p><p class=\"wr\"><b>Why not the others?</b> The government sets the price of only a few things (such as medicines). The share price has nothing to do with the product's price.</p>"
+ },
+ "m4-17": {
+  "w": "<p class=\"fm\"><span>Formula</span>Opportunity cost = Amount × Rate × Months ÷ 12</p><ul class=\"st\"><li>8,00,000 × 9% = 72,000 (full year)</li><li>72,000 × 4/12 = ₹24,000</li></ul><p>The rate is always <b>per annum</b>, so take the share for the number of months.</p><p class=\"wr\"><b>Why not the others?</b> ₹72,000 is for the full year, ₹18,000 for three months, ₹36,000 for six months.</p>"
+ },
+ "m4-18": {
+  "w": "<p class=\"fm\"><span>Formula</span>Selling price = Cost + Profit + Dealer's share</p><ul class=\"st\"><li>Profit = 30% × 1,450 = 435</li><li>1,450 + 435 + 115 = ₹2,000</li></ul><p>After paying the dealer, the company must still have 1,885. So add the ₹115 <b>on top</b>.</p><p class=\"wr\"><b>Why not the others?</b> ₹1,885 forgets the dealer, and ₹1,770 subtracts the ₹115. ₹2,034.50 puts the 30% profit on the dealer's ₹115 as well.</p>"
+ },
+ "m4-25": {
+  "w": "<p>People outside (regulator, tax department, investors) = <b>financial accounting</b>. Managers inside = management accounting. What a product cost to make = cost accounting.</p><p class=\"wr\"><b>Why not the others?</b> Strategic planning is not a branch of accounting at all.</p>"
+ },
+ "q33": {
+  "w": "<p>It records only <b>the past</b> and only <b>things measured in money</b>. It does not tell you whether employees are happy or how the brand is doing.</p><p class=\"wr\"><b>Why not the others?</b> \"Forward-looking\" and \"only for internal management\" describe management accounting. Financial accounting has the most fixed structure of all.</p>"
+ },
+ "q34": {
+  "w": "<p class=\"fm\"><span>Formula</span>Variance = Actual − Planned</p><p>The budget was ₹10 lakh and ₹12 lakh was spent: a ₹2 lakh <b>adverse</b> variance. Now the manager will look for the reason.</p><p class=\"wr\"><b>Why not the others?</b> Dividends, the market value of shares and tax do not appear in this report.</p>"
+ },
+ "2929-26": {
+  "w": "<p class=\"fm\"><span>Formula</span>BANT = Budget, Authority, Need, Timeframe</p><p>Customers found in prospecting are filtered with BANT: do they have the money? Can the person you are talking to <b>decide</b> (Authority)? Do they need it? By when will they buy?</p><p class=\"wr\"><b>Why not the others?</b> The other three words only start with A, they have no meaning in sales.</p>"
+ },
+ "2929-30": {
+  "w": "<p><b>Outbound</b>: the company goes to the customer (cold calls, emails, ads, trade fairs). <b>Inbound</b>: the customer finds the company (website, content, search). EGI is new and nobody knows it, so people will not come by themselves. It needs mainly <b>outbound</b>.</p><p class=\"wr\"><b>Why not the others?</b> \"Both\" would be fine if the brand were already well known. The question says \"majorly\". Targeting is work that comes <b>after</b> prospecting.</p>"
+ },
+ "2929-31": {
+  "w": "<p class=\"fm\"><span>Formula</span>Prospecting → <b>Targeting (BANT)</b> → Pre-approach → Approach</p><p>150 customers have been found, but you do not call all of them at once. First you filter them by <b>targeting</b>. Targeting is not among the options, so \"None of these\".</p><p class=\"wr\"><b>Why not the others?</b> Pre-approach and approach both come after targeting. The other May 2026 paper asks this same order directly: \"Targeting, pre-approach\".</p>"
+ },
+ "2929-32": {
+  "w": "<p class=\"fm\"><span>Formula</span>Left = previous number left × (1 − % removed)</p><ul class=\"st\"><li>Budget: 150 × 0.80 = 120</li><li>Authority: 120 × 0.80 = 96</li><li>Need: 96 × 0.95 = 91.2 → 91</li><li>Timeframe: 91 × 0.97 = 88.27 → 88</li></ul><p>At each stage the percentage applies to the customers <b>left from the previous stage</b>, not to 150. Round off at every stage.</p><p class=\"wr\"><b>Why not the others?</b> Adding all the % and removing 48% at once gives 78, which is not among the options: a hint that the method is wrong.</p>"
+ },
+ "2930-6": {
+  "w": "<p class=\"fm\"><span>Formula</span>Step 1 Prospecting (+ Targeting + Pre-approach) → Step 2 Approach</p><p>First use <b>targeting</b> (BANT) to filter which customers deserve your time. Then in <b>pre-approach</b> find out about their company, buyer and situation. Only after that comes step 2, the approach.</p><p class=\"wr\"><b>Why not the others?</b> The option with the order reversed is there on purpose. Choose first (target), then learn (pre-approach): researching all 200 people is a waste of time.</p>"
+ },
+ "2930-8": {
+  "w": "<p class=\"fm\"><span>Formula</span>Left = 200 × 0.9 × 0.9 × 0.9 × 0.9</p><ul class=\"st\"><li>Budget: 200 → 180</li><li>Authority: 180 → 162</li><li>Need: 162 → 145.8</li><li>Timeframe: 145.8 → 131.2</li></ul><p>BANT is part of <b>targeting</b>, but about 131 are left, which is in none of the options. So \"None of these\".</p><p class=\"wr\"><b>Why not the others?</b> 120 comes from taking 4 × 10% = 40% straight off 200. At each stage, 10% of the people left from the previous stage go.</p>"
+ },
+ "m1-29": {
+  "w": "<p>The factory owner came to the website <b>on their own</b> and left a number, so it is inbound. The company had only put something useful (a calculator) online.</p><p class=\"wr\"><b>Why not the others?</b> In cold calling and door-to-door the company goes to the customer, which is outbound.</p>"
+ },
+ "m1-30": {
+  "w": "<p>There is money (Budget) and there is a need (Need), but the person you are talking to <b>cannot make the decision</b>. That is Authority.</p><p class=\"wr\"><b>Why not the others?</b> There is no point spending time on a prospect like this until you talk to the owner.</p>"
+ },
+ "m1-31": {
+  "w": "<p class=\"fm\"><span>Formula</span>Left = previous number left × (1 − % removed)</p><ul class=\"st\"><li>Budget: 400 × 0.75 = 300</li><li>Authority: 300 × 0.80 = 240</li><li>Need: 240 × 0.90 = 216</li><li>Timeframe: 216 × 0.95 = 205.2 → 205</li></ul><p>Each percentage applies to the people <b>who are left</b>. A question like this was worth 6 marks in both May 2026 papers.</p><p class=\"wr\"><b>Why not the others?</b> 160 comes from removing 25 + 20 + 10 + 5 = 60% of 400 at once. 216 forgets the last stage.</p>"
+ },
+ "m2-31": {
+  "w": "<p class=\"fm\"><span>Formula</span>Left = 250 × 0.8 × 0.8 × 0.8 × 0.8</p><ul class=\"st\"><li>250 → 200 → 160 → 128 → 102.4</li><li>Round off: 102</li></ul><p>BANT has <b>4 stages</b>, so apply 0.8 four times. And BANT is part of targeting; the approach comes after it.</p><p class=\"wr\"><b>Why not the others?</b> 50 comes from removing 4 × 20% = 80% at once. \"Approach, 102\" has the right number but the wrong first part.</p>"
+ },
+ "m3-31": {
+  "w": "<p class=\"fm\"><span>Formula</span>Prospects at the start = Number left ÷ (0.60 × 0.75 × 0.80 × 0.75)</p><ul class=\"st\"><li>0.60 × 0.75 = 0.45</li><li>0.45 × 0.80 = 0.36</li><li>0.36 × 0.75 = 0.27</li><li>54 ÷ 0.27 = 200</li></ul><p>When the question runs backwards, <b>divide instead of multiplying</b>. Check: 200 → 120 → 90 → 72 → 54 ✓</p><p class=\"wr\"><b>Why not the others?</b> 119 comes from adding all the % and raising 54 by that: 54 × 2.2. The starting number is always much bigger than that.</p>"
+ },
+ "q37": {
+  "w": "<p>The <b>first step</b> of selling: making a list of who could become our customer, by inbound or outbound methods.</p><p class=\"wr\"><b>Why not the others?</b> In pre-approach you find out about the customers you have chosen. The approach is the first meeting.</p>"
+ },
+ "q38": {
+  "w": "<p>Before meeting, find out all three: who the <b>buyer</b> is, what their <b>company</b> does, and what the <b>situation</b> is (which supplier they buy from).</p><p class=\"wr\"><b>Why not the others?</b> This work is done <b>before</b> the meeting. Asking about needs in the meeting is a separate step (needs analysis).</p>"
+ },
+ "2929-15": {
+  "w": "<p class=\"fm\"><span>Formula</span>7 steps: Prospecting → Approach → Needs analysis → Offer (pitch) → Objections → Conclusion → After sales</p><p><b>Openers</b> are the first sentences a salesperson uses to start talking. They belong to the <b>Approach</b> step. Approach is not among the options, so \"None of these\".</p><p class=\"wr\"><b>Why not the others?</b> \"Targeting and pre-approach\" is a trap: in pre-approach you collect information about the customer, and the conversation has not started yet.</p>"
+ },
+ "2930-7": {
+  "w": "<p class=\"fm\"><span>Formula</span>SPIN = Situation, Problem, Implication, Need-payoff</p><p>In needs analysis the <b>customer talks 80%</b> and the salesperson asks the right questions and listens. Start with open-ended questions (\"what problem are you facing?\") and end with <b>closed-ended</b> ones (\"so you need the one with 16 GB RAM, right?\") so that the need is confirmed.</p><p class=\"wr\"><b>Why not the others?</b> The salesperson talks 80% in the <b>offer (pitch)</b> step, not in needs analysis.</p>"
+ },
+ "2930-14": {
+  "w": "<p class=\"fm\"><span>Formula</span>Step 4 Offer (pitch): seller 80%, customer 20%</p><p>In the pitch the seller talks more, so the one who talks <b>less</b> is the customer. Before starting the pitch, <b>repeat the customer's needs</b> (\"you said the battery should last 9 hours\"), then explain with FAB (Features, Advantages, Benefits).</p><p class=\"wr\"><b>Why not the others?</b> FAB is the <b>method</b> of the pitch, not the first thing. Repeating the needs makes the customer feel heard.</p>"
+ },
+ "m1-14": {
+  "w": "<p>The aim of this step is <b>to understand the need</b>, so the customer talks 80% and the salesperson asks the right questions and listens.</p><p class=\"wr\"><b>Why not the others?</b> The seller talks 80% in the <b>offer (pitch)</b>. Remember: listen first (needs), then talk (pitch).</p>"
+ },
+ "m1-24": {
+  "w": "<p>At the first meeting a salesperson should be <b>Polite, Sympathetic, Professional</b>. This is the technique of the <b>approach</b> step.</p><p class=\"wr\"><b>Why not the others?</b> \"Professional, sympathetic, polite\" has the same three words in reverse order. Remember the order too, that is the trick here.</p>"
+ },
+ "m2-24": {
+  "w": "<p><b>Feature</b>: what the product has. <b>Advantage</b>: what that does. <b>Benefit</b>: what the customer gains. Always end the pitch on the benefit.</p><p class=\"wr\"><b>Why not the others?</b> \"Advancements\" and \"Frustrations\" are similar-sounding words, not the real ones.</p>"
+ },
+ "m2-29": {
+  "w": "<p class=\"fm\"><span>Formula</span>SPIN = Situation → Problem → Implication → Need-payoff</p><p><b>Situation</b>: how many beds do you have? <b>Problem</b>: do beds get stuck? <b>Implication</b>: how much loss does that cause? <b>Need-payoff</b>: how much would you gain if beds did not get stuck? Here the loss is asked about, so Implication.</p><p class=\"wr\"><b>Why not the others?</b> Need-payoff talks about the <b>gain</b>, not the loss. These two are confused the most.</p>"
+ },
+ "m3-29": {
+  "w": "<p><b>Feature</b>: a 3-hour battery. <b>Advantage</b>: printing continues even in a power cut. <b>Benefit</b>: you do not lose your customers. A benefit is always the <b>customer's</b> gain.</p><p class=\"wr\"><b>Why not the others?</b> An advantage is about <b>what the product does</b>, a benefit is about <b>the customer's life</b>. Here B is not Budget, that is the B in BANT.</p>"
+ },
+ "m4-24": {
+  "w": "<p>Approach = the first meeting. There you should be <b>Polite, Sympathetic, Professional</b>. Openers also belong to this step.</p><p class=\"wr\"><b>Why not the others?</b> Remember the pairs: Targeting → BANT, Approach → PSP, Needs analysis → SPIN, Offer → FAB, Objections → LAARC.</p>"
+ },
+ "q39": {
+  "w": "<p class=\"fm\"><span>Formula</span>Approach → PSP, Needs analysis → SPIN, Offer → FAB, Objections → LAARC</p><p>SPIN = Situation, Problem, Implication, Need-payoff: four kinds of <b>questions</b>, so it belongs to the step of understanding needs.</p><p class=\"wr\"><b>Why not the others?</b> LAARC is for objections, PSP is for the approach.</p>"
+ },
+ "q40": {
+  "w": "<p>You need both together: <b>let the customer talk</b> and ask the <b>right questions</b>.</p><p class=\"wr\"><b>Why not the others?</b> If the seller talks more, the customer's real need never comes out. The time to talk comes in the pitch.</p>"
+ },
+ "q41": {
+  "w": "<p><b>FAB</b> = Features, Advantages, Benefits. In <b>SAB</b> the first word is Solution. Both end with the customer's gain.</p><p class=\"wr\"><b>Why not the others?</b> LAARC is for objections. ADAPT and CLOSE are not part of the pitch step in this course.</p>"
+ },
+ "q42": {
+  "w": "<p>Now the customer's need is known, so the seller <b>explains the solution</b>.</p><p class=\"wr\"><b>Why not the others?</b> Needs analysis is the reverse: the customer talks 80%. This pair comes up again and again in exams.</p>"
+ },
+ "2930-12": {
+  "w": "<p><b>Forestall</b>: the seller raises the objection before the customer does (\"you may think we are new...\"). <b>Stall</b>: the customer puts it off (\"we will discuss internally and tell you\"). All this happens in the <b>objection handling</b> step.</p><p class=\"wr\"><b>Why not the others?</b> Watch the order: first the seller's forestall, then the customer's stall. The reversed option is given too.</p>",
+  "nt": "Remember: <b>fore</b>stall = be<b>fore</b>, ahead of time."
+ },
+ "m2-14": {
+  "w": "<p><b>Forestall</b> = be<b>fore</b>. The seller says it first: \"you will find the price high, but listen...\". This removes the customer's doubt in advance.</p><p class=\"wr\"><b>Why not the others?</b> <b>Stall</b> is done by the customer: putting it off. <b>Boomerang</b>: turning the objection itself into a reason to buy. <b>Compensation</b>: admitting a weakness and showing a gain in return.</p>"
+ },
+ "m2-30": {
+  "w": "<p>The customer did not refuse, only <b>put it off</b>. That is a stall. The seller should ask what the real obstacle is.</p><p class=\"wr\"><b>Why not the others?</b> Forestall, boomerang and third-party reinforcement are the <b>seller's</b> methods. Here the one speaking is the customer.</p>"
+ },
+ "m3-14": {
+  "w": "<p>This is a <b>stall</b>: the customer is delaying and has not mentioned money at all. In the other three, price or money comes up directly.</p><p class=\"wr\"><b>Why not the others?</b> \"Cannot afford to spend that much now\" has the word \"now\", but the reason is <b>money</b>, so it is a price objection.</p>"
+ },
+ "m3-24": {
+  "w": "<p>First <b>listen</b>, then <b>acknowledge</b> that you understood, <b>assess</b> the real reason, <b>respond</b> with an answer, and <b>confirm</b> that the doubt is gone.</p><p class=\"wr\"><b>Why not the others?</b> \"Compensate\" and \"Adapt\" are only similar-sounding words. The last C is always <b>Confirm</b>.</p>"
+ },
+ "m3-30": {
+  "w": "<p>Tenzin admitted that the price is high, then showed 3 years of free service in return. <b>Balancing</b> a weakness with a gain = compensation.</p><p class=\"wr\"><b>Why not the others?</b> In a <b>direct denial</b> you say outright \"that is not true\". It would be a <b>forestall</b> if Tenzin had raised this <b>before</b> the owner did.</p>"
+ },
+ "q43": {
+  "w": "<p><b>Third party reinforcement</b>: \"XYZ Hospital has been using this for two years, please talk to them.\" People trust someone else's word more than the seller's.</p><p class=\"wr\"><b>Why not the others?</b> A direct denial may upset the customer. In \"Coming to that\" you leave the objection for later.</p>"
+ },
+ "q44": {
+  "w": "<p>Offer / Pitch is the <b>4th step</b> of selling and is done by the seller. An objection comes from the customer: no need, need more time, too expensive.</p><p class=\"wr\"><b>Why not the others?</b> The other three (no need, delay, price) are real objections. Watch out for the \"not\" in the question.</p>"
+ },
+ "m4-14": {
+  "w": "<p>Good after sales service <b>keeps</b> the customer (less churn), builds <b>trust</b>, and makes them tell others (word of mouth). All three are right, so \"All the above\".</p><p class=\"wr\"><b>Why not the others?</b> The mistake here is to read one correct point and stop. When \"All the above\" is there, always read every option.</p>"
+ },
+ "q45": {
+  "w": "<p>In B2B the products are often alike. Who <b>comes quickly</b> when something breaks is what sets a supplier apart: commitment + competitive advantage.</p><p class=\"wr\"><b>Why not the others?</b> \"Just following a procedure\" is no gain for the customer. And nobody would want to signal that \"everything breaks down\".</p>"
+ },
+ "q46": {
+  "w": "<p>Staying with the customer after the sale gives them a <b>good</b> experience, and they come back.</p><p class=\"wr\"><b>Why not the others?</b> The other three are bad things that happen when service is <b>not</b> given.</p>"
+ },
+ "q47": {
+  "w": "<p>Apologise, explain the <b>real reason</b>, make up for the loss. Together the three bring trust back.</p><p class=\"wr\"><b>Why not the others?</b> Rule out any option that has I (the lie) straight away: three options go at once.</p>"
+ },
+ "q48": {
+  "w": "<p>Fitting the AC (installation), fixing it when it breaks (repair), a 1-year guarantee (warranty): all of these happen <b>after the sale</b>.</p><p class=\"wr\"><b>Why not the others?</b> Do not stop at the first correct option, \"All of these\" is on the list too.</p>"
+ },
+ "2929-16": {
+  "w": "<p><b>Outcome failure</b>: the service that was wanted was not received (flight cancelled). <b>Process failure</b>: the way the service was given was poor (no information). Here both happened.</p><p class=\"wr\"><b>Why not the others?</b> If the flight had only been cancelled and the airline had given updates, a refund and a hotel at once, it would be just an outcome failure.</p>",
+  "nt": "Trick: <b>what</b> you got = outcome, <b>how</b> you got it = process."
+ },
+ "2930-11": {
+  "w": "<p>In B2B one supplier's mistake does not stop at that customer, it reaches <b>their clients further on</b> as well. The lecture calls this <b>negative inheritance of domino effect (spillover)</b>. Customers are few and purchase value is large, so losing even one customer hurts a lot.</p><p class=\"wr\"><b>Why not the others?</b> In B2C the damage usually stays with one person or family.</p>"
+ },
+ "m1-15": {
+  "w": "<p><b>Social loss</b> means a hurt to respect or dignity: the staff were rude, someone was insulted in front of everyone. This is a fault in the <b>way</b> the service was given, so it is a process failure.</p><p class=\"wr\"><b>Why not the others?</b> Outcome failure brings an <b>economic</b> loss: what was bought was never received, like a booked room that was not given.</p>"
+ },
+ "m2-15": {
+  "w": "<p><b>Service recovery paradox</b>: after a mistake the recovery was so good that the customer became happier than before. This works <b>once</b>. If the same mistake keeps happening, trust breaks even when the money is returned.</p><p class=\"wr\"><b>Why not the others?</b> In the other three there is only one mistake and it was handled very well, so the paradox is possible there.</p>"
+ },
+ "m3-15": {
+  "w": "<p>If the hotel's front desk staff may give refunds up to ₹1,000, the customer does not have to wait for a manager. <b>A quick solution</b> = less anger.</p><p class=\"wr\"><b>Why not the others?</b> \"Prevent all failures\" is impossible. In the service chapter, words like \"all\" usually mark a wrong option.</p>"
+ },
+ "m4-15": {
+  "w": "<p>First <b>listen to the customer fully</b>. Without understanding the problem, the apology will not feel sincere and the compensation will not be right.</p><p class=\"wr\"><b>Why not the others?</b> Compensation may be needed, but later. Explaining the policy only makes the customer angrier.</p>"
+ },
+ "q49": {
+  "w": "<p>The mistake <b>has already happened</b>. Making the customer happy again is service recovery.</p><p class=\"wr\"><b>Why not the others?</b> \"Preventing failures\" is work done <b>before</b> the mistake (quality control). Giving loyal customers a discount is marketing.</p>"
+ },
+ "q50": {
+  "w": "<p>Bringing in a new customer costs more than keeping an old one. Good recovery <b>keeps</b> the customer and makes them loyal.</p><p class=\"wr\"><b>Why not the others?</b> In \"Guarantees no future failures\" the word \"guarantee\" itself is wrong. Cost goes up a little, it does not go down.</p>"
+ },
+ "q51": {
+  "w": "<p>The cheapest and most effective tool: <b>a sincere apology</b>. The customer first wants the mistake to be admitted.</p><p class=\"wr\"><b>Why not the others?</b> Cutting training and ignoring feedback would only increase mistakes.</p>"
+ },
+ "q52": {
+  "w": "<p>A quick reply = \"your <b>time</b> matters to us\". It stops the anger before it grows.</p><p class=\"wr\"><b>Why not the others?</b> A quick reply does not make the problem disappear, and it does not <b>guarantee</b> positive word of mouth either.</p>"
+ },
+ "q53": {
+  "w": "<p>A record of complaints shows <b>where the mistake keeps happening</b>. Fix that and there will be fewer failures ahead.</p><p class=\"wr\"><b>Why not the others?</b> \"Short term fixes\" clashes with the \"long-term\" in the question. The need for quality control does not end.</p>"
+ },
+ "q54": {
+  "w": "<p>Three jobs: <b>identify</b> the problem, <b>check</b> whether the solution worked, and <b>improve</b> future service.</p><p class=\"wr\"><b>Why not the others?</b> \"Only from satisfied customers\" is the biggest trap: you learn the most from an <b>unhappy</b> customer.</p>"
+ },
+ "q55": {
+  "w": "<p>Win the argument and you still lose the customer. Look into whose fault it was later, inside the company.</p><p class=\"wr\"><b>Why not the others?</b> The other three (compensation, a solution, taking responsibility) are correct steps of recovery. The question says \"avoided\".</p>"
+ },
+ "2929-22": {
+  "w": "<p>As soon as you type <code>=</code> in a cell, Excel knows a calculation follows, such as <code>=A1+B1</code> or <code>=SUM(A1:A10)</code>. Without <code>=</code> the same thing becomes plain text.</p><p class=\"wr\"><b>Why not the others?</b> <code>*</code> multiplies, <code>:</code> shows a range (A1:A10). Both come <b>inside</b> a formula, not at the start.</p>"
+ },
+ "2929-23": {
+  "w": "<p>Flash Fill looks at the pattern and fills the column by itself, for example taking the first name out of a full name. The shortcut is <b>Ctrl + E</b>.</p><p class=\"wr\"><b>Why not the others?</b> Ctrl + R copies to the right, Ctrl + D copies down, Ctrl + F finds.</p>"
+ },
+ "2929-24": {
+  "w": "<p>The Descriptive Statistics tool in the Data Analysis ToolPak takes only numbers. If it finds text inside the range, the tool does not run and gives an error message: <b>\"Input range contains non-numeric data.\"</b></p><p class=\"wr\"><b>Why not the others?</b> Functions such as <code>=AVERAGE()</code> skip text and keep working, so the last option looks right. But this is about the <b>tool</b>, not a function.</p>"
+ },
+ "2930-26": {
+  "w": "<p><code>A1:A10</code> means <b>all</b> the cells from A1 to A10. Example: <code>=SUM(A1:A10)</code>.</p><p class=\"wr\"><b>Why not the others?</b> A comma is for separate cells: <code>=SUM(A1,A10)</code> adds only two cells. <code>=</code> starts a formula, <code>*</code> multiplies.</p>"
+ },
+ "2930-27": {
+  "w": "<p>Ctrl + H opens the <b>Replace</b> tab directly: change one word across the whole sheet.</p><p class=\"wr\"><b>Why not the others?</b> Ctrl + F opens the same window, but on the <b>Find</b> tab. Ctrl + G is Go To, Ctrl + E is Flash Fill.</p>"
+ },
+ "2930-28": {
+  "w": "<p>The tool gives: Mean, Standard Error, Median, Mode, Standard Deviation, Variance, Kurtosis, Skewness, Range, Minimum, Maximum, Sum, Count. <b>Not IQR.</b></p><p class=\"wr\"><b>Why not the others?</b> If you need IQR, work it out yourself: <code>=QUARTILE.INC(range,3)-QUARTILE.INC(range,1)</code>.</p>"
+ },
+ "m1-21": {
+  "w": "<p>Put the cursor on a reference in the formula and press <b>F4</b>: <code>A1</code> → <code>$A$1</code> → <code>A$1</code> → <code>$A1</code>, changing each time. With the dollar signs, the reference does not move when copied.</p><p class=\"wr\"><b>Why not the others?</b> F2 edits the cell, F5 opens Go To, F9 calculates.</p>"
+ },
+ "m1-22": {
+  "w": "<p><code>COUNT</code> counts only <b>numbers</b>, so 6.</p><p class=\"wr\"><b>Why not the others?</b> If you want 9 (every filled cell), use <code>COUNTA</code>. For empty cells use <code>COUNTBLANK</code>, which gives 1.</p>"
+ },
+ "m1-23": {
+  "w": "<p><b>T</b> for Table. Once it is a table, filters are added automatically and formulas extend when a new row is added.</p><p class=\"wr\"><b>Why not the others?</b> Ctrl + H is Replace, Ctrl + E is Flash Fill, Ctrl + D copies down. All three also come in the exam.</p>"
+ },
+ "m2-21": {
+  "w": "<p>Press <b>Alt + =</b> in the empty cell below the numbers and Excel writes <code>=SUM(...)</code> for you.</p><p class=\"wr\"><b>Why not the others?</b> Ctrl + S saves, Ctrl + E is Flash Fill, Shift + F3 opens Insert Function.</p>"
+ },
+ "m2-22": {
+  "w": "<p>Data tab → <b>Text to Columns</b> → Delimited → hyphen. One column becomes two. Flash Fill (Ctrl + E) can do it too.</p><p class=\"wr\"><b>Why not the others?</b> Data Validation stops wrong entries, Goal Seek works backwards from the answer, Remove Duplicates removes repeated rows.</p>"
+ },
+ "m2-23": {
+  "w": "<p>File → Options → Add-ins → <b>Analysis ToolPak</b>. After that a \"Data Analysis\" button appears on the Data tab, and Descriptive Statistics is inside it.</p><p class=\"wr\"><b>Why not the others?</b> Solver looks for the best answer (optimization), it does not make a statistics table.</p>"
+ },
+ "m3-21": {
+  "w": "<p>The cell you divide by is 0 or empty. You can handle it with <code>=IFERROR(A1/B1,0)</code>.</p><p class=\"wr\"><b>Why not the others?</b> <code>#NAME?</code> = wrong name, <code>#####</code> = column too narrow, <code>#REF!</code> = the cell was deleted.</p>"
+ },
+ "m3-22": {
+  "w": "<p><code>&amp;</code> joins text, and <code>\" \"</code> in the middle adds a space.</p><p class=\"wr\"><b>Why not the others?</b> <code>+</code> and <code>SUM</code> are for numbers: <code>+</code> on text gives <b>#VALUE!</b>.</p>"
+ },
+ "m3-23": {
+  "w": "<p>Mode = what came <b>most often</b>. Median = the middle one when put in order. Mean = average. Range = max − min.</p><p class=\"wr\"><b>Why not the others?</b> If no value repeats in the data, Excel shows <b>#N/A</b> in place of the mode.</p>"
+ },
+ "m4-21": {
+  "w": "<p><b>D</b> for Down, <b>R</b> for Right (copies to the right). The formula is copied too, and its references change automatically.</p><p class=\"wr\"><b>Why not the others?</b> Ctrl + E is Flash Fill: it fills by recognising a pattern, it does not simply copy.</p>"
+ },
+ "m4-22": {
+  "w": "<p>A few very <b>large</b> values pull the average up, as with people's incomes. The tail is long on the right.</p><p class=\"wr\"><b>Why not the others?</b> If skewness is 0, it is symmetric. If it is negative, the tail is on the left.</p>"
+ },
+ "m4-23": {
+  "w": "<ul class=\"st\"><li>C1 → D2: one column right, one row down</li><li>$A1: A is locked, the row moves → $A2</li><li>B$1: the column moves, the row is locked → C$1</li></ul><p>Only the part <b>right after</b> the dollar is fixed: <code>$A</code> the column, <code>$1</code> the row.</p><p class=\"wr\"><b>Why not the others?</b> <code>=$A2*B$1</code> forgets to change the column.</p>"
+ },
+ "2978-2": {
+  "w": "<p>In the circular flow the government does not only make rules. Here it <b>collects tax</b> and <b>gives subsidies</b>, so money moves through its hands: that makes it a participant. It also sets the rates: that makes it a regulator too.</p><p class=\"wr\"><b>Why not the others?</b> Options with \"solely\" or \"only\" accept just one role. Tax is not outside the circular flow, it is part of it.</p>"
+ },
+ "2978-6": {
+  "w": "<p><b>Census</b>: counts everyone, but is 10 years old. <b>CMIE Consumer Pyramids</b>: a sample, but new every few months. Combine the two: the structure of the population from the Census, the latest trend from CMIE.</p><p class=\"wr\"><b>Why not the others?</b> With only one source the data will be either old or incomplete. A new census just for fuel is far too expensive. The Annual Survey of Industries is about factories, not households.</p>"
+ },
+ "2978-7": {
+  "w": "<p>In the South, EMI, spending on education and savings are <b>all three</b> higher. The most careful statement: there <b>may be a link</b> between education and the use of financial products. The option says \"may correlate\", not \"causes\".</p><p class=\"wr\"><b>Why not the others?</b> Firm words such as \"fully explaining\", \"irresponsible\" and \"entirely\" claim more than the data shows. Income data is not given at all.</p>"
+ },
+ "2978-8": {
+  "w": "<p class=\"fm\"><span>Formula</span>Loan market = Population × adult % × licence % × buying % × loan % × price</p><ul class=\"st\"><li>Adults = 5,00,000 × 60% = 3,00,000</li><li>Licence = 3,00,000 × 40% = 1,20,000</li><li>Will buy = 1,20,000 × 30% = 36,000</li><li>Will take a loan = 36,000 × 70% = 25,200</li><li>25,200 × ₹80,000 = ₹201.6 crore</li></ul><p>This is a <b>funnel</b>: at each step take a percentage of the previous number.</p><p class=\"wr\"><b>Why not the others?</b> ₹100.8 crore is exactly half: somewhere 2 years was taken as 1 year and divided by 2. The question asks for the market over the full 2 years.</p>"
+ },
+ "2978-9": {
+  "w": "<p>The gap between 45% and 30% shows that FDs and two-wheelers appear <b>together</b> (positive correlation). The cause may be something else, such as income or age, so you cannot call it causation.</p><p class=\"wr\"><b>Why not the others?</b> Rule out options with \"causes\" and \"proves\" straight away. 30% of people without an FD also buy, so leaving them out would be wrong.</p>"
+ },
+ "2978-12": {
+  "w": "<p class=\"fm\"><span>Formula</span>Loan value = Market share × Total market</p><ul class=\"st\"><li>X = 15% × 10,000 = ₹1,500 crore</li><li>Y = 25% × 10,000 = ₹2,500 crore</li></ul><p>Y is already <b>ahead</b> of X. The ticket sizes (₹45,000 and ₹38,000) are given only to distract you.</p><p class=\"wr\"><b>Why not the others?</b> 18% = 45 ÷ 38 − 1, which is the difference in ticket sizes. The question is about value, not ticket size.</p>"
+ },
+ "2978-13": {
+  "w": "<p>143.3% growth sounds huge, but the base is only a 2% share. And 72.3% of sales still come from traditional shops. So: <b>there is an opportunity, but offline competition is large too</b>.</p><p class=\"wr\"><b>Why not the others?</b> A growth rate alone says nothing: going from 10 to 24 is also 140%. \"Dying\", \"soon overtake\" and \"exit\" are not proved by the data.</p>"
+ },
+ "2978-14": {
+  "w": "<p class=\"fm\"><span>Formula</span>Stock runs out when running total sales &gt; opening stock (77)</p><ul class=\"st\"><li>Days 1 to 5: 10, 31, 46, 63, 76</li><li>Day 6: 76 + 19 = 95, which is more than 77 → <b>stockout</b></li><li>Average = 110 ÷ 7 = 15.7 units/day</li></ul><p>After the fifth day only 1 unit was left. Demand on the sixth day was 19, so the stock ran out before day 7.</p><p class=\"wr\"><b>Why not the others?</b> First add all the sales, then compare with the opening stock: 110 &gt; 77, so options that say stock is left are ruled out at once.</p>"
+ },
+ "2978-15": {
+  "w": "<p class=\"fm\"><span>Formula</span>Raw material cost = Units × (blank 1 + blank 2)</p><ul class=\"st\"><li>Per assembly = 105 + 35 = ₹140</li><li>4,000 × 140 = ₹5,60,000</li><li>Hobbing 800/day, Broaching 780/day</li></ul><p>The machine that makes <b>the fewest</b> sets the speed of the whole line: broaching (780).</p><p class=\"wr\"><b>Why not the others?</b> ₹4,20,000 is only the cost of the 105 blank. One assembly uses <b>both</b> gears.</p>"
+ },
+ "2978-16": {
+  "w": "<p class=\"fm\"><span>Formula</span>OEE = Availability × Performance × Quality</p><ul class=\"st\"><li>Planned time = 480 − 60 = 420 min; Run time = 420 − 47 = 373 min</li><li>Availability = 373 ÷ 420 = 88.8%</li><li>Performance = 19,271 × 1 sec ÷ (373 × 60) = 86.1%</li><li>Quality = (19,271 − 423) ÷ 19,271 = 97.8%</li><li>OEE = 0.888 × 0.861 × 0.978 = 74.8%</li></ul><p>Shortcut: OEE = Good units × ideal cycle time ÷ planned time = 18,848 ÷ 25,200 = 74.8%. There is no need to work out all three separately.</p><p class=\"wr\"><b>Why not the others?</b> A break is planned, so take it out of the shift first. Downtime is not: it lowers availability.</p>"
+ },
+ "2978-17": {
+  "w": "<p class=\"fm\"><span>Formula</span>Revenue = Quantity × Price</p><p>GA6 sells a lot but brings little revenue, so its price is <b>low</b>. GA7 sells less but brings more revenue, so its price is <b>high</b> (premium). These are two different pricing strategies.</p><p class=\"wr\"><b>Why not the others?</b> An outlier does not automatically mean \"wrong data\". Think of the business reason first, and decide about removing it later.</p>"
+ },
+ "2978-18": {
+  "w": "<p><b>A</b> (expensive, few items): JIT, strict records, planned orders. <b>B</b> (in between): safety stock. <b>C</b> (cheap, very many): EOQ, simple records. The higher the value, the more attention it gets.</p><p class=\"wr\"><b>Why not the others?</b> Keeping a large stock of expensive A items ties up crores. Using one method for everything defeats the purpose of ABC.</p>"
+ },
+ "2978-19": {
+  "w": "<p class=\"fm\"><span>Formula</span>External hires = Number needed ÷ (1 − attrition)</p><ul class=\"st\"><li>Needed from outside = 50 − 12 = 38</li><li>38 ÷ 0.85 = 44.7 → 45</li></ul><p>15% will leave during the year, so to end up with 38 you have to hire 45.</p><p class=\"wr\"><b>Why not the others?</b> If you hire 44, then 44 × 0.85 = 37.4, which falls short. So always round <b>up</b>. 38 does not count attrition at all.</p>"
+ },
+ "2978-20": {
+  "w": "<p>Running two versions side by side and comparing them = <b>A/B testing</b>. Showing \"3 people bought this\" = a <b>nudge</b>, where we buy because we see others buying (social proof). Conversion went from 3.1% to 4.5%.</p><p class=\"wr\"><b>Why not the others?</b> The words in the other options are from the course, but they appear nowhere in this story.</p>"
+ },
+ "2978-21": {
+  "w": "<p>A spelling difference between the name on the PAN and the bank account is a <b>KYC</b> matter, so it is directly a <b>compliance risk</b>. Get the document corrected first.</p><p class=\"wr\"><b>Why not the others?</b> It is treated as fraud only when there is more evidence. Income, EMI and default history are fine, so eligibility is not the issue. \"Always irrelevant\" is wrong too.</p>"
+ },
+ "2978-4": {
+  "w": "<p><code>B2</code> is relative: going 5 rows down from E2 to E7 turns B2 into <b>B7</b>. <code>$D$1</code> is absolute: the dollars lock both column and row, so it stayed D1. Answer: <code>=B7*$D$1</code>.</p><p class=\"wr\"><b>Why not the others?</b> It would be <code>$D$7</code> only if there were no dollar on the row (<code>$D1</code>). Copying never turns it into <code>D1</code> without dollars.</p>"
+ },
+ "2978-5": {
+  "w": "<p>VLOOKUP searches from top to bottom and stops at the <b>first match</b>. If one Product ID exists in two regions, the price of the wrong region may come up. Fix: make a unique key (such as Product ID + Region) or apply a filter.</p><p class=\"wr\"><b>Why not the others?</b> It does not take an average, return all the results, or return the last one. For all the results you need <code>FILTER()</code>.</p>"
+ },
+ "2978-10": {
+  "w": "<p>The filter is on Computer Science, so only CS is left in Department. After the swap the hostels will be in rows (5 rows) and Department will have only <b>one</b> column: CS.</p><p class=\"wr\"><b>Why not the others?</b> Swapping does not remove the filter. \"Same totals in different arrangement\" also sounds right, but it does not say how the table will <b>look</b>.</p>"
+ },
+ "2978-11": {
+  "w": "<p>Two things have to be shown together: whose share changed <b>and</b> how much the whole market grew. In a stacked area each colour is one lender and the full height is the total market. With <b>absolute values</b> the tripling is visible.</p><p class=\"wr\"><b>Why not the others?</b> In a 100% stacked chart or a pie chart the total always looks like 100%, so it hides that the market became three times as big.</p>"
+ }
+}

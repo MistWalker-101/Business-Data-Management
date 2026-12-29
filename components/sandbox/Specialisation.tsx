@@ -79,7 +79,7 @@ export default function Specialisation() {
             setA(HOURS / 2);
             setR(HOURS / 2);
           }}
-          className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
+          className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-hover hover:bg-hover hover:text-foreground"
         >
           Everyone does a bit of both
         </button>
@@ -89,7 +89,7 @@ export default function Specialisation() {
             setA(HOURS);
             setR(0);
           }}
-          className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
+          className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-hover hover:bg-hover hover:text-foreground"
         >
           Asha: all coffee · Ravi: all muffins
         </button>

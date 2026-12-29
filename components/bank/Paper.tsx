@@ -5,19 +5,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Cover from "@/components/Cover";
 import Icon from "@/components/Icon";
 import { setTurn } from "@/components/Swipe";
-import { btn, btnPrimary, page, panel } from "@/components/ui";
-import { LETTERS, bankIndex, earned, grade, tidy, useBank, weekName, type Bank, type BankPaper } from "@/lib/bank";
+import { btn, btnPrimary, btnSubmit, page, panel } from "@/components/ui";
+import { LETTERS, bankIndex, earned, grade, tidy, useBank, type Bank, type BankPaper } from "@/lib/bank";
 import { setRun, updateBank, useBankProgress, type PaperResult, type PaperRun } from "@/lib/bank-progress";
 import { bankHref } from "@/lib/routes";
 import Area from "./Area";
-import { Bar, Html, Loading, NumberStrip, Options, QuestionHead, VERDICT, useQuestionKeys } from "./Parts";
+import { Bar, Html, Loading, NumberStrip, Options, QuestionHead, useQuestionKeys } from "./Parts";
+import Scorecard, { AskSubmit, clock } from "./Scorecard";
 
-const clock = (s: number) => {
-  const t = Math.max(0, Math.floor(s));
-  const two = (n: number) => String(n).padStart(2, "0");
-  const h = Math.floor(t / 3600);
-  return `${h ? `${h}:${two(Math.floor(t / 60) % 60)}` : Math.floor(t / 60)}:${two(t % 60)}`;
-};
 const MINUTES = [45, 60, 90, 120, 180, 0];
 const patchRun = (fn: (r: PaperRun) => PaperRun) => updateBank((p) => (p.run ? { ...p, run: fn(p.run) } : p));
 
@@ -29,8 +24,10 @@ function submitRun(bank: Bank, seconds: number, timeUp: boolean) {
     const units = run.units.map((k) => bank.byId.get(k)!);
     const done = { ...p.done };
     const missed = { ...p.missed };
+    const draft = { ...p.draft };
     let score = 0;
     for (const u of units) {
+      delete draft[u.k];
       const picked = run.answers[u.k] ?? [];
       score += earned(u, picked);
       if (!picked.length) {
@@ -38,7 +35,7 @@ function submitRun(bank: Bank, seconds: number, timeUp: boolean) {
         continue;
       }
       const v = grade(u, picked);
-      done[u.k] = { v, p: picked };
+      done[u.k] = { v, p: picked, sealed: true };
       if (v === "right") delete missed[u.k];
       else missed[u.k] = true;
     }
@@ -52,7 +49,7 @@ function submitRun(bank: Bank, seconds: number, timeUp: boolean) {
       seconds: Math.round(seconds),
       timeUp,
     };
-    return { ...p, done, missed, results: { ...p.results, [run.paper]: result }, run: null };
+    return { ...p, done, missed, draft, results: { ...p.results, [run.paper]: result }, run: null };
   });
 }
 
@@ -68,7 +65,7 @@ function Setup({ paper, bank, other }: { paper: BankPaper; bank: Bank; other?: s
     setRun({ paper: paper.id, part, units: units.map((u) => u.k), minutes, used: 0, at: 0, answers: {}, flagged: [] });
     window.scrollTo({ top: 0, behavior: "instant" });
   };
-  const chip = (on: boolean) => `rounded-lg border px-4 py-2 text-left ${on ? "border-accent bg-accent/10 font-semibold ring-1 ring-accent" : "border-border transition-colors hover:border-accent hover:bg-accent/8"}`;
+  const chip = (on: boolean) => `rounded-lg border px-4 py-2 text-left ${on ? "border-accent bg-accent/10 font-semibold ring-1 ring-accent" : "border-border transition-colors hover:bg-hover/50"}`;
   return (
     <section aria-label="Start this paper" className={`${panel} max-w-3xl space-y-6 p-6`}>
       {choices.length > 1 && (
@@ -105,7 +102,7 @@ function Setup({ paper, bank, other }: { paper: BankPaper; bank: Bank; other?: s
           Practise without the clock
         </Link>
       </div>
-      <p className="text-muted">Answers stay hidden until you submit. If you leave midway the clock stops, and you can continue later.</p>
+      <p className="text-muted">When you submit you see your score, not the answers. If you leave midway the clock stops, and you can continue later.</p>
     </section>
   );
 }
@@ -152,7 +149,6 @@ function Running({ run, bank, name }: { run: PaperRun; bank: Bank; name: string 
   const picked = run.answers[u.k] ?? [];
   const flagged = run.flagged.includes(u.k);
   const answered = run.units.filter((k) => run.answers[k]?.length).length;
-  const left = run.units.length - answered;
   const go = (i: number) => {
     if (i < 0 || i >= run.units.length || i === at) return;
     setTurn(i > at ? 1 : -1);
@@ -188,23 +184,19 @@ function Running({ run, bank, name }: { run: PaperRun; bank: Bank; name: string 
           <span role="timer" title={limit ? "Time left" : "Time used"} className={`flex items-center gap-2 text-lg font-semibold tabular-nums ${limit && remaining <= 300 ? "text-love" : ""}`}>
             <Icon name="clock" /> {clock(remaining)}
           </span>
-          <button type="button" onClick={() => setAsking(true)} className={btnPrimary}>
+          <button type="button" onClick={() => setAsking(true)} className={btnSubmit}>
             Submit paper
           </button>
         </div>
         {asking && (
-          <div role="alertdialog" aria-label="Submit this paper?" className="mx-4 mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-thread/25 px-4 py-3 sm:mx-6">
-            <p className="mr-auto">
-              <b>Submit this paper?</b> {answered} of {run.units.length} answered{left > 0 && `, ${left} left blank`}
-              {run.flagged.length > 0 && `, ${run.flagged.length} marked for review`}.
-            </p>
-            <button type="button" onClick={() => setAsking(false)} className={btn}>
-              Keep going
-            </button>
-            <button type="button" onClick={() => submit(false)} className={btnPrimary}>
-              Submit paper
-            </button>
-          </div>
+          <AskSubmit
+            what="this paper"
+            answered={answered}
+            of={run.units.length}
+            note={run.flagged.length > 0 ? `, ${run.flagged.length} marked for review` : ""}
+            onCancel={() => setAsking(false)}
+            onSubmit={() => submit(false)}
+          />
         )}
         <NumberStrip pills={run.units.map((k) => ({ id: k, state: run.answers[k]?.length ? "answered" : "blank", flag: run.flagged.includes(k) }))} at={at} onGo={go} />
         </>
@@ -227,120 +219,36 @@ function Running({ run, bank, name }: { run: PaperRun; bank: Bank; name: string 
             Clear
           </button>
         </div>
-        <button type="button" disabled={at === run.units.length - 1} onClick={() => go(at + 1)} className={btnPrimary}>
-          <span className="max-sm:sr-only">Next</span> <Icon name="right" className="size-4" />
-        </button>
+        {at === run.units.length - 1 ? (
+          <button type="button" onClick={() => setAsking(true)} className={btnSubmit}>
+            Submit
+          </button>
+        ) : (
+          <button type="button" onClick={() => go(at + 1)} className={btnPrimary}>
+            <span className="max-sm:sr-only">Next</span> <Icon name="right" className="size-4" />
+          </button>
+        )}
       </Bar>
       }
     />
   );
 }
 
-function Result({ r, bank, paper }: { r: PaperResult; bank: Bank; paper: BankPaper }) {
+function Result({ r, bank }: { r: PaperResult; bank: Bank }) {
   const units = r.units.map((k) => bank.byId.get(k)!);
-  const state = units.map((u) => (r.answers[u.k]?.length ? grade(u, r.answers[u.k]) : ("blank" as const)));
-  const count = (s: string) => state.filter((x) => x === s).length;
-  const byWeek = bankIndex.weeks
-    .map((w) => {
-      const own = units.filter((u) => u.week.no === w.no);
-      return { w, total: own.reduce((n, u) => n + u.m, 0), got: own.reduce((n, u) => n + earned(u, r.answers[u.k]), 0) };
-    })
-    .filter((x) => x.total);
-  const worst = byWeek.filter((x) => x.got < x.total).sort((a, b) => b.total - b.got - (a.total - a.got))[0];
-  const pct = Math.round((r.score / r.total) * 100);
-  const stat = [
-    { label: "Correct", n: count("right"), v: VERDICT.right },
-    { label: "Partly correct", n: count("part"), v: VERDICT.part },
-    { label: "Incorrect", n: count("wrong"), v: VERDICT.wrong },
-    { label: "Not answered", n: count("blank"), v: VERDICT.blank },
-  ];
   return (
-    <section aria-label="Your last result" className="space-y-8">
-      <div className={`${panel} p-6`}>
-        <div className="flex flex-wrap items-end gap-x-10 gap-y-5">
-          <div className="mr-auto">
-            <p className="text-muted">{r.timeUp ? "Submitted when time ran out" : "Your last score"}</p>
-            <p className="text-5xl font-semibold">
-              {tidy(r.score)}
-              <span className="text-2xl text-muted"> / {tidy(r.total)}</span>
-            </p>
-          </div>
-          <dl className="flex flex-wrap gap-x-8 gap-y-3">
-            {stat.map((s) => (
-              <div key={s.label}>
-                <dt className="flex items-center gap-1.5 text-muted">
-                  {s.v.icon && <Icon name={s.v.icon} className="size-4" />}
-                  {s.label}
-                </dt>
-                <dd className="text-2xl font-semibold">{s.n}</dd>
-              </div>
-            ))}
-            <div>
-              <dt className="text-muted">Time</dt>
-              <dd className="text-2xl font-semibold">{clock(r.seconds)}</dd>
-            </div>
-          </dl>
-        </div>
-        <div role="img" aria-label={`${pct}%`} className="mt-5 h-2 overflow-hidden rounded-full bg-border">
-          <div className="h-full rounded-full bg-good" style={{ width: `${pct}%` }} />
-        </div>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <Link href={bankHref({ paper: paper.id })} className={btnPrimary}>
-            Review with answers
-          </Link>
-          {count("wrong") + count("part") > 0 && (
-            <Link href={bankHref({ view: "mistakes" })} className={btn}>
-              Open mistakes
-            </Link>
-          )}
-        </div>
-      </div>
-
-      <div className="grid gap-8 lg:grid-cols-2">
-        <div>
-          <h2 className="font-display text-2xl">Marks by week</h2>
-          {worst && (
-            <p className="mt-1">
-              Most marks lost in {weekName(worst.w)}: {tidy(worst.total - worst.got)}.{" "}
-              <Link href={bankHref({ week: worst.w.no })} className="font-medium text-accent underline">
-                Practise that part
-              </Link>
-            </p>
-          )}
-          <ul className="mt-4 space-y-3">
-            {byWeek.map(({ w, total, got }) => (
-              <li key={w.no}>
-                <div className="flex justify-between gap-3">
-                  <Link href={bankHref({ week: w.no })} className="hover:text-accent">
-                    {weekName(w)}
-                  </Link>
-                  <span className="tabular-nums">
-                    {tidy(got)} / {tidy(total)}
-                  </span>
-                </div>
-                <div aria-hidden="true" className="mt-1 h-2 overflow-hidden rounded-full bg-border">
-                  <div className="h-full rounded-full bg-s1" style={{ width: `${(got / total) * 100}%` }} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="font-display text-2xl">Every question</h2>
-          <div className="mt-4 flex flex-wrap gap-1.5">
-            {units.map((u, i) => {
-              const v = VERDICT[state[i]];
-              return (
-                <Link key={u.k} href={bankHref({ paper: paper.id, q: u.k })} aria-label={`Question ${i + 1}, ${v.word.toLowerCase()}`} className={`flex h-9 min-w-10 items-center justify-center gap-0.5 rounded-lg border px-1.5 text-sm font-semibold ${v.tone}`}>
-                  {i + 1}
-                  {v.icon && <Icon name={v.icon} className="size-3" />}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
+    <Scorecard
+      label={r.timeUp ? "Submitted when time ran out" : "Your last score"}
+      units={units}
+      answers={r.answers}
+      score={r.score}
+      total={r.total}
+      seconds={r.seconds}
+    >
+      <a href="#again" className={btn}>
+        Start again
+      </a>
+    </Scorecard>
   );
 }
 
@@ -362,9 +270,9 @@ export default function Paper({ id }: { id: string }) {
         </p>
       </Cover>
       <div className={`${page} space-y-10 py-10`}>
-      {result && <Result r={result} bank={bank} paper={paper} />}
+      {result && <Result r={result} bank={bank} />}
       <div className="space-y-4">
-        {result && <h2 className="font-display text-2xl">Take it again</h2>}
+        {result && <h2 id="again" className="scroll-mt-20 font-display text-2xl">Take it again</h2>}
         <Setup paper={paper} bank={bank} other={run ? bankIndex.papers.find((p) => p.id === run.paper)?.name : undefined} />
       </div>
       </div>

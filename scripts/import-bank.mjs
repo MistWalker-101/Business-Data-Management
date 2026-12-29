@@ -8,6 +8,9 @@
  *   public/questions/<name>.avif   one file per picture, loaded only when its question is on screen
  *   lib/bank-index.json            week, topic and paper names with counts (small, used by the side bar and home page)
  *
+ * The file explains its answers in Hinglish. scripts/explanations-en.json holds the English for each question id and is
+ * used in its place, so running this again keeps the site in English. A new question needs an entry there too.
+ *
  * To add a picture by hand: put the file in public/questions/ and write
  *   <figure class="im"><img src="/questions/my-file.png" alt="What it shows" width="640" height="360" loading="lazy" decoding="async"></figure>
  * inside the question's "b" text in bank.json.
@@ -29,6 +32,8 @@ const html = readFileSync(source, "utf8");
 const found = html.match(/<script type="application\/json" id="data">([\s\S]*?)<\/script>/);
 if (!found) throw new Error("No question data found in that file.");
 const data = JSON.parse(found[1]);
+
+const english = JSON.parse(readFileSync(path.join(root, "scripts", "explanations-en.json"), "utf8"));
 
 // The question text is HTML and is put on the page as is, so only plain formatting may pass.
 const TAGS = new Set("p b i ul ol li span sub sup br code h4 figure img table thead tbody tr th td svg path circle text".split(" "));
@@ -65,8 +70,10 @@ const units = data.units.map((u) => {
   const q = { k: u.k, s: u.s, p: u.p, pd: u.pd, no: u.no, m: Number(u.m), t: u.t, c: u.c, ti: u.ti, r: u.r, sim: u.sim };
   q.b = clean(u.k, u.b);
   q.o = u.o.map((o) => clean(u.k, o));
-  q.w = clean(u.k, u.w);
-  q.nt = clean(u.k, u.nt);
+  const en = english[u.k];
+  if (!en) console.warn(`${u.k}: no English explanation yet`);
+  q.w = clean(u.k, en?.w ?? u.w);
+  q.nt = clean(u.k, en ? en.nt : u.nt);
   if (u.sh) q.sh = u.sh;
   if (u.x) q.x = 1;
   return q;

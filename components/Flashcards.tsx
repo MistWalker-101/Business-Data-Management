@@ -50,7 +50,7 @@ export default function Flashcards() {
 
   // ---- start screen -------------------------------------------------------
   if (!session) {
-    const chip = (on: boolean) => `h-9 rounded-lg border px-3.5 ${on ? "border-accent bg-accent/10 font-semibold ring-1 ring-accent" : "border-border bg-panel transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"}`;
+    const chip = (on: boolean) => `h-9 rounded-lg border px-3.5 ${on ? "border-accent bg-accent/10 font-semibold ring-1 ring-accent" : "border-border bg-panel transition-colors hover:border-hover hover:bg-hover hover:text-foreground"}`;
     return (
       <div className="space-y-6">
         <div role="group" aria-label="Week" className="flex flex-wrap gap-2">

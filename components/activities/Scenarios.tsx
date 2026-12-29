@@ -58,7 +58,7 @@ export default function Scenarios({ items }: { items: Scenario[] }) {
                 aria-current={k === i ? "true" : undefined}
                 onClick={() => setI(k)}
                 className={`h-8 min-w-8 rounded border px-2 text-sm tabular-nums ${
-                  k === i ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border text-muted transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
+                  k === i ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border text-muted transition-colors hover:border-hover hover:bg-hover hover:text-foreground"
                 }`}
               >
                 {k + 1}

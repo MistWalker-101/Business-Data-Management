@@ -119,7 +119,7 @@ export default function MockTest() {
                   type="button"
                   aria-pressed={count === c}
                   onClick={() => setCount(c)}
-                  className={`rounded-lg border px-4 py-1.5 ${count === c ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"}`}
+                  className={`rounded-lg border px-4 py-1.5 ${count === c ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border transition-colors hover:border-hover hover:bg-hover hover:text-foreground"}`}
                 >
                   {c}
                 </button>
@@ -135,7 +135,7 @@ export default function MockTest() {
                   type="button"
                   aria-pressed={pace === p.seconds}
                   onClick={() => setPace(p.seconds)}
-                  className={`rounded-lg border px-4 py-1.5 ${pace === p.seconds ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"}`}
+                  className={`rounded-lg border px-4 py-1.5 ${pace === p.seconds ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border transition-colors hover:border-hover hover:bg-hover hover:text-foreground"}`}
                 >
                   {p.label} <span className="text-sm font-normal text-muted"> {p.seconds}s each</span>
                 </button>
@@ -149,7 +149,7 @@ export default function MockTest() {
                 type="button"
                 aria-pressed={scope === "all"}
                 onClick={() => setScope("all")}
-                className={`rounded-lg border px-4 py-1.5 ${scope === "all" ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"}`}
+                className={`rounded-lg border px-4 py-1.5 ${scope === "all" ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border transition-colors hover:border-hover hover:bg-hover hover:text-foreground"}`}
               >
                 Every lesson <span className="text-sm font-normal text-muted"> {mockPool.length} questions</span>
               </button>
@@ -158,7 +158,7 @@ export default function MockTest() {
                 disabled={donePool.length === 0}
                 aria-pressed={scope === "done"}
                 onClick={() => setScope("done")}
-                className={`rounded-lg border px-4 py-1.5 disabled:pointer-events-none disabled:opacity-40 ${scope === "done" ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"}`}
+                className={`rounded-lg border px-4 py-1.5 disabled:pointer-events-none disabled:opacity-40 ${scope === "done" ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border transition-colors hover:border-hover hover:bg-hover hover:text-foreground"}`}
               >
                 Lessons I have finished <span className="text-sm font-normal text-muted"> {donePool.length} questions</span>
               </button>
@@ -224,7 +224,7 @@ export default function MockTest() {
                   aria-pressed={ans === i}
                   onClick={() => setAnswer(idx, i)}
                   className={`rounded-lg border px-3 py-2.5 text-left transition-colors ${
-                    ans === i ? "border-accent bg-accent/15 font-semibold ring-1 ring-accent" : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
+                    ans === i ? "border-accent bg-accent/15 font-semibold ring-1 ring-accent" : "border-border transition-colors hover:border-hover hover:bg-hover hover:text-foreground"
                   }`}
                 >
                   {o}
@@ -266,14 +266,14 @@ export default function MockTest() {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex gap-2">
-            <button type="button" disabled={idx === 0} onClick={() => setIdx(idx - 1)} className="rounded-lg border border-border bg-panel px-4 py-1.5 transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent disabled:pointer-events-none disabled:opacity-40">
+            <button type="button" disabled={idx === 0} onClick={() => setIdx(idx - 1)} className="rounded-lg border border-border bg-panel px-4 py-1.5 transition-colors hover:border-hover hover:bg-hover hover:text-foreground disabled:pointer-events-none disabled:opacity-40">
               Previous
             </button>
             <button
               type="button"
               disabled={idx === run.qs.length - 1}
               onClick={() => setIdx(idx + 1)}
-              className="rounded-lg border border-border bg-panel px-4 py-1.5 transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent disabled:pointer-events-none disabled:opacity-40"
+              className="rounded-lg border border-border bg-panel px-4 py-1.5 transition-colors hover:border-hover hover:bg-hover hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
             >
               Next
             </button>
@@ -288,7 +288,7 @@ export default function MockTest() {
               <button type="button" onClick={() => finish(false)} className="rounded-lg bg-accent px-3 py-1.5 font-semibold text-panel">
                 Yes, submit
               </button>
-              <button type="button" onClick={() => setConfirming(false)} className="rounded-lg border border-border px-3 py-1.5 transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent">
+              <button type="button" onClick={() => setConfirming(false)} className="rounded-lg border border-border px-3 py-1.5 transition-colors hover:border-hover hover:bg-hover hover:text-foreground">
                 Keep going
               </button>
             </div>
@@ -406,7 +406,7 @@ export default function MockTest() {
             setPhase("setup");
             setOutcome(null);
           }}
-          className="rounded-lg border border-border bg-panel px-4 py-1.5 transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
+          className="rounded-lg border border-border bg-panel px-4 py-1.5 transition-colors hover:border-hover hover:bg-hover hover:text-foreground"
         >
           Change settings
         </button>

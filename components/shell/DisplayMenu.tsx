@@ -55,7 +55,7 @@ export default function DisplayMenu() {
     };
   }, [open]);
 
-  const step = "h-full px-4 font-semibold hover:bg-accent/10 disabled:opacity-35 disabled:hover:bg-transparent";
+  const step = "h-full px-4 font-semibold hover:bg-hover disabled:opacity-35 disabled:hover:bg-transparent";
   return (
     <div ref={box} className="relative">
       <button

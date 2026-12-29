@@ -67,7 +67,7 @@ export default function Search({ items, onReveal, onNavigate }: { items: LessonL
   const heading = "px-3 pb-1 pt-3 text-sm text-muted";
   return (
     <>
-    <button type="button" onClick={() => reveal.current()} aria-label="Search" title="Search" className="hidden h-9 w-10 place-items-center rounded-lg text-muted hover:bg-border/50 hover:text-foreground mini:grid">
+    <button type="button" onClick={() => reveal.current()} aria-label="Search" data-tip="Search" className="hidden h-9 w-10 place-items-center rounded-lg text-muted hover:bg-border/50 hover:text-foreground mini:grid">
       <Icon name="search" />
     </button>
     <form

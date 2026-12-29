@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Swipe, { type Side } from "@/components/Swipe";
 import { Html, SharedNote, Zoomable } from "./Parts";
 
@@ -60,7 +60,7 @@ function Divider() {
 /**
  * The question area, for practice and for timed papers. On wide screens it fills the window: the case text (or the
  * question) on the left, the answer side on the right, each with its own scroll, and the buttons always in reach.
- * On phones it is one column that you swipe through; a question with a case has two tabs, the case and the question.
+ * Feedback comes on the left, in view: under the question, or above the case text. On phones it is one column that you swipe through; a question with a case has two tabs, the case and the question.
  */
 export default function Area({
   id,
@@ -68,6 +68,7 @@ export default function Area({
   shared,
   question,
   options,
+  feedback,
   bar,
   prev,
   next,
@@ -77,6 +78,7 @@ export default function Area({
   shared?: { id: string; html: string; used: number[] };
   question: React.ReactNode;
   options: React.ReactNode;
+  feedback?: React.ReactNode;
   bar: React.ReactNode;
   prev?: Side;
   next?: Side;
@@ -88,11 +90,35 @@ export default function Area({
     setTab({ sh: shared?.id, on: to });
     window.scrollTo({ top: 0, behavior: "instant" });
   };
+
+  // When an answer has just been marked, bring its feedback into view, on whichever side it is shown.
+  const left = useRef<HTMLElement>(null);
+  const wideCard = useRef<HTMLDivElement>(null);
+  const phoneCard = useRef<HTMLDivElement>(null);
+  const marked = !!feedback;
+  const cased = !!shared;
+  const was = useRef({ id, marked });
+  useEffect(() => {
+    const fresh = was.current.id === id && !was.current.marked;
+    was.current = { id, marked };
+    if (!marked) return;
+    const behavior = fresh && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant";
+    if (wideCard.current?.offsetParent && left.current) {
+      const card = wideCard.current.getBoundingClientRect();
+      const box = left.current.getBoundingClientRect();
+      if (cased) left.current.scrollTo({ top: 0, behavior });
+      else if (fresh && card.bottom > box.bottom) left.current.scrollBy({ top: Math.min(card.bottom - box.bottom + 20, card.top - box.top - 12), behavior });
+    } else if (fresh && phoneCard.current?.offsetParent) {
+      const below = phoneCard.current.getBoundingClientRect().top - window.innerHeight * 0.4;
+      if (below > 0) window.scrollBy({ top: below, behavior });
+    }
+  }, [id, marked, cased]);
+
   const pane = "min-w-0 px-4 py-5 sm:px-6 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-color:var(--border)_transparent] lg:[scrollbar-width:thin]";
   const tabs = shared && (
     <div role="group" aria-label="Show" className="grid grid-cols-2 gap-1 border-t border-border p-1.5 lg:hidden">
       {(["case", "question"] as const).map((t) => (
-        <button key={t} type="button" aria-pressed={on === t} onClick={() => open(t)} className={`rounded-lg py-1.5 font-medium transition-colors ${on === t ? "bg-cover text-cover-ink" : "text-muted hover:bg-accent/12 hover:text-accent"}`}>
+        <button key={t} type="button" aria-pressed={on === t} onClick={() => open(t)} className={`rounded-lg py-1.5 font-medium transition-colors ${on === t ? "bg-cover text-cover-ink" : "text-muted hover:bg-hover hover:text-foreground"}`}>
           {t === "case" ? "Read the case" : "Question"}
         </button>
       ))}
@@ -111,19 +137,34 @@ export default function Area({
       >
         <div className="flex min-h-0 flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,var(--split,50%))_auto_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)_auto]">
           {shared ? (
-            <section key={shared.id} aria-label="Shared information" className={`${pane} row-span-2 ${on === "case" ? "" : "max-lg:hidden"}`}>
+            <section key={shared.id} ref={left} aria-label="Shared information" className={`${pane} row-span-2 ${on === "case" ? "" : "max-lg:hidden"}`}>
+              {feedback && (
+                <div ref={wideCard} className="mb-6 max-lg:hidden">
+                  {feedback}
+                </div>
+              )}
               <SharedNote used={shared.used} />
               <Html html={shared.html} />
             </section>
           ) : (
-            <section key={id} aria-label="Question" className={`${pane} turn row-span-2 max-lg:pb-0`}>
+            <section key={id} ref={left} aria-label="Question" className={`${pane} turn row-span-2 max-lg:pb-0`}>
               {question}
+              {feedback && (
+                <div ref={wideCard} className="mt-6 max-lg:hidden">
+                  {feedback}
+                </div>
+              )}
             </section>
           )}
           <Divider />
           <div key={`answer-${id}`} className={`${pane} turn max-lg:flex-1 ${on === "question" ? "" : "max-lg:hidden"}`}>
             {shared && <div className="mb-6">{question}</div>}
             {options}
+            {feedback && (
+              <div ref={phoneCard} className="mt-5 lg:hidden">
+                {feedback}
+              </div>
+            )}
           </div>
         </div>
       </Swipe>

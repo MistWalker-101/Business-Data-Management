@@ -59,7 +59,7 @@ export default function Predict<T>({
           const state = !revealed
             ? pick === k
               ? "border-accent bg-accent/15 font-semibold"
-              : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
+              : "border-border transition-colors hover:border-hover hover:bg-hover hover:text-foreground"
             : k === p.answer
               ? "border-accent bg-accent/20 font-semibold"
               : pick === k
@@ -96,7 +96,7 @@ export default function Predict<T>({
             {pick === p.answer ? "Spot on. " : "Not quite. "}
             <span className="text-muted">{p.why} The graph above now shows it.</span>
           </p>
-          <button type="button" onClick={next} className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent">
+          <button type="button" onClick={next} className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-hover hover:bg-hover hover:text-foreground">
             Next prediction
           </button>
         </div>

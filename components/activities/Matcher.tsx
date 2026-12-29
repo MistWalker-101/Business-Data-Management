@@ -68,7 +68,7 @@ export default function Matcher({
     const base = "rounded-full border px-3 py-1.5 text-left text-sm leading-snug transition-colors";
     if (checked && placed) return `${base} ${place[c.id] === c.target ? "border-good bg-good/12" : "border-love bg-love/15"}`;
     if (sel === c.id) return `${base} border-accent bg-accent/20 ring-2 ring-accent`;
-    return `${base} border-border bg-background transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent`;
+    return `${base} border-border bg-background transition-colors hover:border-hover hover:bg-hover hover:text-foreground`;
   };
 
   const chipButton = (c: Chip, placed: boolean) => (
@@ -159,7 +159,7 @@ export default function Matcher({
               {right === chips.length ? `All ${chips.length} right. Nicely done.` : `${right} of ${chips.length} right. The ✗ ones are in the wrong place.`}
             </span>
             {right !== chips.length && (
-              <button type="button" onClick={tryAgain} className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent">
+              <button type="button" onClick={tryAgain} className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-hover hover:bg-hover hover:text-foreground">
                 Fix the wrong ones
               </button>
             )}

@@ -91,7 +91,7 @@ export function QuestionHead({ u, n, of, exam = false }: { u: Unit; n: number; o
           aria-pressed={saved}
           aria-label="Bookmark this question"
           title={saved ? "Remove bookmark" : "Bookmark"}
-          className={`-mr-2 grid size-9 place-items-center rounded-lg transition-colors hover:bg-accent/12 hover:text-accent ${saved ? "text-cover dark:text-thread [&_path]:fill-thread" : "text-muted"}`}
+          className={`-mr-2 grid size-9 place-items-center rounded-lg transition-colors hover:bg-hover hover:text-foreground ${saved ? "text-cover dark:text-thread [&_path]:fill-thread" : "text-muted"}`}
         >
           <Icon name="bookmark" />
         </button>
@@ -149,7 +149,7 @@ export function Options({ u, picked, answer, onPick }: { u: Unit; picked: string
                       ? "border-accent bg-accent/10 ring-1 ring-accent"
                       : answer
                         ? "border-border"
-                        : "border-border bg-panel hover:border-accent hover:bg-accent/8"
+                        : "border-border bg-panel hover:bg-hover/50"
               }`}
             >
               <span
@@ -172,11 +172,11 @@ export function Options({ u, picked, answer, onPick }: { u: Unit; picked: string
 }
 
 /** The verdict, the worked answer, and where to go for more of the same. */
-export function Feedback({ u, answer, bank }: { u: Unit; answer: Answer; bank: Bank }) {
+export function Feedback({ u, answer, bank, className = "" }: { u: Unit; answer: Answer; bank: Bank; className?: string }) {
   const v = VERDICT[answer.v];
   const more = u.c.filter((c) => (bank.concepts.get(c) ?? 0) > 1);
   return (
-    <section aria-label="Explanation" className="mt-5 overflow-hidden rounded-xl border border-border bg-panel">
+    <section aria-label="Explanation" className={`overflow-hidden rounded-xl border border-border bg-panel ${className}`}>
       <p role="status" className={`flex items-center gap-2 border-b px-4 py-2.5 font-semibold ${v.tone}`}>
         {v.icon && <Icon name={v.icon} />}
         {v.word}
@@ -195,7 +195,7 @@ export function Feedback({ u, answer, bank }: { u: Unit; answer: Answer; bank: B
         <Html html={u.w} />
         {u.nt && (
           <p className="rounded-lg bg-thread/20 px-3.5 py-2.5 leading-relaxed">
-            <b>Dhyan do.</b> <span dangerouslySetInnerHTML={{ __html: u.nt }} />
+            <b>Tip.</b> <span dangerouslySetInnerHTML={{ __html: u.nt }} />
           </p>
         )}
         {(more.length > 0 || u.sim.length > 0) && (
@@ -203,7 +203,7 @@ export function Feedback({ u, answer, bank }: { u: Unit; answer: Answer; bank: B
             {more.length > 0 && (
               <div className="flex flex-wrap gap-2">
                 {more.map((c) => (
-                  <Link key={c} href={bankHref({ concept: c })} className="rounded-full border border-border px-3 py-1 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent">
+                  <Link key={c} href={bankHref({ concept: c })} className="rounded-full border border-border px-3 py-1 text-sm transition-colors hover:border-hover hover:bg-hover hover:text-foreground">
                     {c}, {bank.concepts.get(c)} questions
                   </Link>
                 ))}
@@ -227,9 +227,35 @@ export function Feedback({ u, answer, bank }: { u: Unit; answer: Answer; bank: B
   );
 }
 
+/** Ring and pale fill of a question's circle, and the solid fill when it is the one on screen. */
+const CIRCLE = {
+  right: { rest: "bg-good/12 text-good", now: "bg-good text-panel ring-good", badge: "border-good text-good" },
+  wrong: { rest: "bg-love/12 text-love", now: "bg-love text-panel ring-love", badge: "border-love text-love" },
+  part: { rest: "bg-cafe/12 text-cafe", now: "bg-cafe text-panel ring-cafe", badge: "border-cafe text-cafe" },
+  answered: { rest: "bg-accent/12 text-accent", now: "bg-accent text-panel ring-accent", badge: "border-accent text-accent" },
+  shown: { rest: "bg-foreground/8 text-muted", now: "bg-cover text-cover-ink ring-cover", badge: "border-muted text-muted" },
+  blank: { rest: "border border-border text-muted", now: "bg-cover text-cover-ink ring-cover", badge: "" },
+};
+/** A question's number as a circle, with a tick, a cross or another mark on its corner once it is answered. */
+export function circle(state: Pill["state"], now = false, saved = false) {
+  const look = CIRCLE[state];
+  const icon = state === "answered" ? "check" : VERDICT[state].icon;
+  return {
+    word: state === "answered" ? "answered" : VERDICT[state].word.toLowerCase(),
+    className: `relative flex size-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold tabular-nums transition-colors ${now ? `ring-1 ring-offset-2 ring-offset-panel ${look.now}` : `${saved ? "border border-thread bg-thread/35 text-foreground" : look.rest} hover:bg-hover hover:text-foreground`}`,
+    badge: icon && (
+      <span aria-hidden="true" className={`absolute -right-1 -top-1 grid size-4 place-items-center rounded-full border-[1.5px] bg-panel ${look.badge}`}>
+        <Icon name={icon} className="size-2.5 stroke-[3.4]" />
+      </span>
+    ),
+    /** A small yellow bookmark on the lower corner. */
+    mark: saved && <Icon name="bookmark" className="absolute -bottom-1 -right-1 size-4 stroke-[1.6] text-thread-ink [&_path]:fill-thread" />,
+  };
+}
+
 /** `gap` starts a new group: the next topic, or the next case. */
-export type Pill = { id: string; state: Verdict | "shown" | "answered" | "blank"; flag?: boolean; gap?: boolean };
-/** The row of question numbers. Scrolls sideways and keeps the current one in view. */
+export type Pill = { id: string; state: Verdict | "shown" | "answered" | "blank"; flag?: boolean; saved?: boolean; gap?: boolean };
+/** The row of question numbers. Scrolls sideways, with a slim bar under it, and keeps the current one in view. */
 export function NumberStrip({ pills, at, onGo }: { pills: Pill[]; at: number; onGo: (i: number) => void }) {
   const row = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -244,7 +270,7 @@ export function NumberStrip({ pills, at, onGo }: { pills: Pill[]; at: number; on
     watch.observe(box);
     return () => watch.disconnect();
   }, [at]);
-  // The row has no scrollbar, so an ordinary mouse wheel moves it sideways until it reaches an end.
+  // An ordinary mouse wheel moves the row sideways too, until it reaches an end.
   useEffect(() => {
     const el = row.current;
     if (!el) return;
@@ -257,23 +283,22 @@ export function NumberStrip({ pills, at, onGo }: { pills: Pill[]; at: number; on
     return () => el.removeEventListener("wheel", wheel);
   }, []);
   return (
-    <div ref={row} role="group" aria-label="Questions" className="relative flex min-w-0 flex-1 gap-1.5 overflow-x-auto px-4 py-2 [mask-image:linear-gradient(to_right,transparent,#000_1rem,#000_calc(100%-1rem),transparent)] [scrollbar-width:none] sm:px-6">
+    <div ref={row} role="group" aria-label="Questions" className="numbers relative flex min-w-0 flex-1 gap-2.5 overflow-x-auto px-4 pb-1.5 pt-2 [mask-image:linear-gradient(to_right,transparent,#000_1rem,#000_calc(100%-1rem),transparent)] sm:px-6">
       {pills.map((p, i) => {
-        const v = p.state === "answered" ? null : VERDICT[p.state];
+        const c = circle(p.state, i === at, p.saved);
         return (
           <button
             key={p.id}
             type="button"
             onClick={() => onGo(i)}
             aria-current={i === at ? "step" : undefined}
-            aria-label={`Question ${i + 1}, ${v ? v.word.toLowerCase() : "answered"}${p.flag ? ", marked for review" : ""}`}
-            className={`relative flex h-9 min-w-9 shrink-0 items-center justify-center gap-0.5 rounded-full border px-1.5 text-sm font-semibold tabular-nums transition-colors ${p.gap ? "ml-4 before:absolute before:-left-3 before:h-5 before:w-px before:bg-border" : ""} ${
-              i === at ? "border-cover bg-cover text-cover-ink" : `hover:border-accent hover:bg-accent/20 hover:text-accent ${v ? v.tone : "border-accent bg-accent/12 text-accent"}`
-            }`}
+            aria-label={`Question ${i + 1}, ${c.word}${p.flag ? ", marked for review" : ""}${p.saved ? ", bookmarked" : ""}`}
+            className={`${c.className} ${p.gap ? "ml-4 before:absolute before:-left-[0.85rem] before:h-5 before:w-px before:bg-border" : ""}`}
           >
             {i + 1}
-            {v?.icon && <Icon name={v.icon} className="size-3" />}
-            {p.flag && <span aria-hidden="true" className="absolute -right-1 -top-1 size-3 rounded-full border-2 border-background bg-thread" />}
+            {c.badge}
+            {c.mark}
+            {p.flag && <span aria-hidden="true" className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full border-2 border-panel bg-thread" />}
           </button>
         );
       })}

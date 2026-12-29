@@ -14,6 +14,7 @@ import DotList from "./DotList";
 import Search from "./Search";
 import { usePlace, useStops, type WeekStop } from "./WeekRoute";
 import { places } from "./places";
+import { useTip } from "./useTip";
 
 /** An open week is one white sheet: its name, and what is inside it. Nothing in it is drawn past the sheet's edge. */
 const sheet = (on: boolean) => `rounded-xl transition-[background-color,box-shadow] duration-300 ${on ? "tile mini:bg-transparent mini:shadow-none" : ""}`;
@@ -135,7 +136,8 @@ function BankWeeks({ onNavigate }: { onNavigate: () => void }) {
               <Link
                 href={bankHref({ week: w.no })}
                 onClick={onNavigate}
-                title={w.name}
+                data-tip={week ? `${w.label}: ${w.name}` : w.name}
+                data-tip-mini
                 aria-current={on ? "page" : undefined}
                 data-here={(on && !topic) || undefined}
                 className={`${weekRow} mini:w-10 mini:pr-0 ${on ? "font-semibold" : "hover:bg-border/50"}`}
@@ -187,6 +189,7 @@ export default function Rail({
 }) {
   const path = usePathname();
   const box = useRef<HTMLDivElement>(null);
+  const { on: tipOn, tip } = useTip();
 
   // Keep the current lesson in view inside the column's own scroll.
   useEffect(() => {
@@ -201,6 +204,7 @@ export default function Rail({
     <aside
       id="rail"
       aria-label="Contents"
+      {...tipOn}
       className={`fixed inset-y-0 left-0 z-50 flex w-[19rem] max-w-[86vw] flex-col pt-3 transition-[transform,visibility,width] duration-200 max-[899px]:bg-background print:hidden min-[900px]:visible min-[900px]:sticky min-[900px]:top-[var(--header-h)] min-[900px]:z-20 min-[900px]:bg-rail min-[900px]:h-[calc(100dvh-var(--header-h))] min-[900px]:w-[var(--rail-w)] min-[900px]:max-w-none min-[900px]:translate-x-0 ${
         open ? "visible translate-x-0" : "invisible -translate-x-full"
       }`}
@@ -221,7 +225,7 @@ export default function Rail({
                 <li key={p.href}>
                   <Link
                     href={p.href}
-                    title={p.label}
+                    data-tip={p.label}
                     onClick={onNavigate}
                     aria-current={on ? "page" : undefined}
                     className={`flex h-9 items-center gap-1.5 rounded-lg pr-2.5 transition-colors mini:w-10 mini:pr-0 ${
@@ -249,6 +253,7 @@ export default function Rail({
           </div>
         )}
       </div>
+      {tip}
     </aside>
   );
 }
