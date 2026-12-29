@@ -109,9 +109,9 @@ export default function MockTest() {
     const last = progress.mocks[0];
     return (
       <div className="space-y-6">
-        <div className="space-y-5 rounded-lg border border-border bg-panel p-5">
+        <div className="space-y-5 rounded-xl border border-border bg-panel p-5">
           <fieldset>
-            <legend className="mb-2 text-sm font-semibold">How many questions?</legend>
+            <legend className="mb-2 font-semibold">How many questions?</legend>
             <div className="flex flex-wrap gap-2">
               {COUNTS.map((c) => (
                 <button
@@ -119,7 +119,7 @@ export default function MockTest() {
                   type="button"
                   aria-pressed={count === c}
                   onClick={() => setCount(c)}
-                  className={`rounded border px-4 py-1.5 text-sm ${count === c ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border hover:border-accent"}`}
+                  className={`rounded-lg border px-4 py-1.5 ${count === c ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"}`}
                 >
                   {c}
                 </button>
@@ -127,7 +127,7 @@ export default function MockTest() {
             </div>
           </fieldset>
           <fieldset>
-            <legend className="mb-2 text-sm font-semibold">Pace</legend>
+            <legend className="mb-2 font-semibold">Pace</legend>
             <div className="flex flex-wrap gap-2">
               {PACES.map((p) => (
                 <button
@@ -135,32 +135,32 @@ export default function MockTest() {
                   type="button"
                   aria-pressed={pace === p.seconds}
                   onClick={() => setPace(p.seconds)}
-                  className={`rounded border px-4 py-1.5 text-sm ${pace === p.seconds ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border hover:border-accent"}`}
+                  className={`rounded-lg border px-4 py-1.5 ${pace === p.seconds ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"}`}
                 >
-                  {p.label} <span className="text-xs text-muted">· {p.seconds}s each</span>
+                  {p.label} <span className="text-sm font-normal text-muted"> {p.seconds}s each</span>
                 </button>
               ))}
             </div>
           </fieldset>
           <fieldset>
-            <legend className="mb-2 text-sm font-semibold">Questions from</legend>
+            <legend className="mb-2 font-semibold">Questions from</legend>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 aria-pressed={scope === "all"}
                 onClick={() => setScope("all")}
-                className={`rounded border px-4 py-1.5 text-sm ${scope === "all" ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border hover:border-accent"}`}
+                className={`rounded-lg border px-4 py-1.5 ${scope === "all" ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"}`}
               >
-                Every lesson <span className="text-xs text-muted">· {mockPool.length} questions</span>
+                Every lesson <span className="text-sm font-normal text-muted"> {mockPool.length} questions</span>
               </button>
               <button
                 type="button"
                 disabled={donePool.length === 0}
                 aria-pressed={scope === "done"}
                 onClick={() => setScope("done")}
-                className={`rounded border px-4 py-1.5 text-sm disabled:opacity-40 ${scope === "done" ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border hover:border-accent"}`}
+                className={`rounded-lg border px-4 py-1.5 disabled:pointer-events-none disabled:opacity-40 ${scope === "done" ? "border-accent bg-accent/15 font-semibold text-accent" : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"}`}
               >
-                Lessons I have finished <span className="text-xs text-muted">· {donePool.length} questions</span>
+                Lessons I have finished <span className="text-sm font-normal text-muted"> {donePool.length} questions</span>
               </button>
             </div>
           </fieldset>
@@ -169,7 +169,7 @@ export default function MockTest() {
               type="button"
               disabled={size === 0}
               onClick={start}
-              className="rounded bg-accent px-5 py-2 text-sm font-medium text-background disabled:opacity-40"
+              className="rounded-lg bg-accent px-5 py-1.5 font-semibold text-panel disabled:opacity-40"
             >
               Start the test
             </button>
@@ -204,16 +204,16 @@ export default function MockTest() {
 
     return (
       <div className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-panel px-4 py-3">
-          <span className="font-mono text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-panel px-4 py-3">
+          <span className="font-semibold tabular-nums">
             Question {idx + 1} / {run.qs.length}
           </span>
-          <span role="timer" className={`font-mono text-lg font-semibold ${left <= total * 0.2 ? "text-love" : ""}`}>
+          <span role="timer" className={`text-lg tabular-nums font-semibold ${left <= total * 0.2 ? "text-love" : ""}`}>
             {clock(left)}
           </span>
         </div>
 
-        <div className="space-y-4 rounded-lg border border-border bg-panel p-5">
+        <div className="space-y-4 rounded-xl border border-border bg-panel p-5">
           <p className="text-lg font-medium">{q.q}</p>
           {q.kind === "mcq" ? (
             <div className="grid gap-2 md:grid-cols-2">
@@ -223,8 +223,8 @@ export default function MockTest() {
                   type="button"
                   aria-pressed={ans === i}
                   onClick={() => setAnswer(idx, i)}
-                  className={`rounded border px-3 py-2.5 text-left text-sm transition-colors ${
-                    ans === i ? "border-accent bg-accent/15 font-semibold ring-1 ring-accent" : "border-border hover:border-accent"
+                  className={`rounded-lg border px-3 py-2.5 text-left transition-colors ${
+                    ans === i ? "border-accent bg-accent/15 font-semibold ring-1 ring-accent" : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
                   }`}
                 >
                   {o}
@@ -254,7 +254,7 @@ export default function MockTest() {
                 onClick={() => setIdx(i)}
                 aria-label={`Question ${i + 1}${has ? ", answered" : ", not answered"}`}
                 aria-current={i === idx ? "step" : undefined}
-                className={`h-8 min-w-8 rounded border px-1 font-mono text-xs ${
+                className={`h-9 min-w-9 rounded-lg border px-1 text-sm tabular-nums ${
                   i === idx ? "border-accent ring-2 ring-accent" : "border-border"
                 } ${has ? "bg-accent/20 text-foreground" : "text-muted"}`}
               >
@@ -266,29 +266,29 @@ export default function MockTest() {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex gap-2">
-            <button type="button" disabled={idx === 0} onClick={() => setIdx(idx - 1)} className="rounded border border-border px-4 py-1.5 text-sm hover:border-accent disabled:opacity-40">
+            <button type="button" disabled={idx === 0} onClick={() => setIdx(idx - 1)} className="rounded-lg border border-border bg-panel px-4 py-1.5 transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent disabled:pointer-events-none disabled:opacity-40">
               Previous
             </button>
             <button
               type="button"
               disabled={idx === run.qs.length - 1}
               onClick={() => setIdx(idx + 1)}
-              className="rounded border border-border px-4 py-1.5 text-sm hover:border-accent disabled:opacity-40"
+              className="rounded-lg border border-border bg-panel px-4 py-1.5 transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent disabled:pointer-events-none disabled:opacity-40"
             >
               Next
             </button>
           </div>
           {!confirming ? (
-            <button type="button" onClick={() => (unanswered === 0 ? finish(false) : setConfirming(true))} className="rounded bg-accent px-4 py-1.5 text-sm font-medium text-background">
+            <button type="button" onClick={() => (unanswered === 0 ? finish(false) : setConfirming(true))} className="rounded-lg bg-accent px-4 py-1.5 font-semibold text-panel">
               Submit test
             </button>
           ) : (
             <div className="flex flex-wrap items-center gap-2 text-sm" aria-live="polite">
               <span>{unanswered} unanswered. Submit anyway?</span>
-              <button type="button" onClick={() => finish(false)} className="rounded bg-accent px-3 py-1.5 font-medium text-background">
+              <button type="button" onClick={() => finish(false)} className="rounded-lg bg-accent px-3 py-1.5 font-semibold text-panel">
                 Yes, submit
               </button>
-              <button type="button" onClick={() => setConfirming(false)} className="rounded border border-border px-3 py-1.5 hover:border-accent">
+              <button type="button" onClick={() => setConfirming(false)} className="rounded-lg border border-border px-3 py-1.5 transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent">
                 Keep going
               </button>
             </div>
@@ -310,41 +310,41 @@ export default function MockTest() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-lg border border-accent bg-panel p-6 text-center" aria-live="polite">
-        <div className="font-mono text-xs text-accent">{outcome.timedOut ? "TIME UP" : "TEST SUBMITTED"}</div>
+      <div className="rounded-xl border border-border bg-panel p-6 text-center" aria-live="polite">
+        <div className="font-semibold text-muted">{outcome.timedOut ? "Time up" : "Test submitted"}</div>
         <p className="my-2 text-5xl font-semibold">
           {outcome.correct} / {outcome.rows.length}
         </p>
         <p className="text-sm text-muted">
           {pct}% · {clock(outcome.seconds)} used
         </p>
-        <div className="mt-3 h-2 overflow-hidden rounded bg-border">
-          <div className="h-full bg-accent" style={{ width: `${pct}%` }} />
+        <div className="mt-3 h-2 overflow-hidden rounded-full bg-border">
+          <div className="h-full bg-good" style={{ width: `${pct}%` }} />
         </div>
       </div>
 
-      <div className="rounded-lg border border-border bg-panel p-4">
-        <h2 className="mb-3 font-semibold">By module</h2>
+      <div className="rounded-xl border border-border bg-panel p-4">
+        <h2 className="mb-3 font-semibold">By week</h2>
         <ul className="space-y-3">
           {mods.map(({ m, correct, total, pct: p }) => (
             <li key={m.id}>
               <div className="flex justify-between gap-3 text-sm">
                 <span>
-                  Module {m.id}: {m.title}
+                  Week {m.id}: {m.title}
                 </span>
-                <span className="font-mono text-xs text-muted">
+                <span className="text-sm tabular-nums text-muted">
                   {correct}/{total} · {p}%
                 </span>
               </div>
-              <div className="mt-1 h-2 overflow-hidden rounded bg-border">
-                <div className={`h-full ${p < 50 ? "bg-love" : "bg-accent"}`} style={{ width: `${p}%` }} />
+              <div className="mt-1 h-2 overflow-hidden rounded-full bg-border">
+                <div className={`h-full ${p < 50 ? "bg-love" : "bg-good"}`} style={{ width: `${p}%` }} />
               </div>
             </li>
           ))}
         </ul>
         {weakest && weakest.pct < 100 && (
           <p className="mt-4 text-sm">
-            Weakest area: <b>Module {weakest.m.id}, {weakest.m.title}</b> ({weakest.pct}%).
+            Weakest area: <b>Week {weakest.m.id}, {weakest.m.title}</b> ({weakest.pct}%).
           </p>
         )}
         {revisit.length > 0 && (
@@ -369,15 +369,15 @@ export default function MockTest() {
             {onlyWrong ? "Show every question" : "Show only the ones I missed"}
           </button>
         </div>
-        {shown.length === 0 && <p className="rounded-lg border border-border bg-panel p-4 text-sm text-accent">Every question right. Nothing to review.</p>}
+        {shown.length === 0 && <p className="rounded-xl border border-border bg-panel p-4 text-good">Every question right. Nothing to review.</p>}
         <div className="grid items-start gap-3 xl:grid-cols-2">
           {shown.map((r) => (
-            <div key={r.n} className="space-y-2 rounded-lg border border-border bg-panel p-4 text-sm">
+            <div key={r.n} className="space-y-2 rounded-xl border border-border bg-panel p-4">
               <div className="flex items-baseline justify-between gap-3">
-                <span className="font-mono text-xs text-muted">
+                <span className="text-sm tabular-nums text-muted">
                   {r.n}. {r.item.topicTitle}
                 </span>
-                <span className={r.ok ? "text-accent" : "text-love"}>{r.ok ? "✓ Right" : "✗ Missed"}</span>
+                <span className={r.ok ? "text-good" : "text-love"}>{r.ok ? "✓ Right" : "✗ Missed"}</span>
               </div>
               <p className="font-medium">{r.item.q.q}</p>
               {!r.ok && (
@@ -397,7 +397,7 @@ export default function MockTest() {
       </div>
 
       <div className="flex flex-wrap gap-3">
-        <button type="button" onClick={start} className="rounded bg-accent px-4 py-2 text-sm font-medium text-background">
+        <button type="button" onClick={start} className="rounded-lg bg-accent px-4 py-1.5 font-semibold text-panel">
           Take another test
         </button>
         <button
@@ -406,7 +406,7 @@ export default function MockTest() {
             setPhase("setup");
             setOutcome(null);
           }}
-          className="rounded border border-border px-4 py-2 text-sm hover:border-accent"
+          className="rounded-lg border border-border bg-panel px-4 py-1.5 transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
         >
           Change settings
         </button>

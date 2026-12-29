@@ -28,7 +28,7 @@ function Hours({ name, value, set, who }: { name: string; value: number; set: (n
     <label className="block rounded border border-border p-3 text-sm">
       <div className="flex justify-between">
         <span className="font-semibold">{name}</span>
-        <span className="font-mono text-xs text-muted">
+        <span className="text-sm tabular-nums text-muted">
           {value} h coffee · {HOURS - value} h muffin
         </span>
       </div>
@@ -63,8 +63,8 @@ export default function Specialisation() {
   const worse = coffee <= BASE.coffee && muffin <= BASE.muffin && (coffee < BASE.coffee || muffin < BASE.muffin);
 
   return (
-    <div className="space-y-4 rounded-lg border border-border bg-panel p-4">
-      <div className="font-mono text-xs text-accent">SANDBOX: WHO SHOULD MAKE WHAT?</div>
+    <div className="space-y-4 rounded-xl border border-border bg-panel p-4">
+      <div className="text-lg font-semibold">Sandbox: who should make what?</div>
       <p className="text-sm text-muted">
         Asha and Ravi each work {HOURS} hours. Split their hours between coffee and muffins, and watch the total the cafe makes.
       </p>
@@ -79,7 +79,7 @@ export default function Specialisation() {
             setA(HOURS / 2);
             setR(HOURS / 2);
           }}
-          className="rounded border border-border px-3 py-1.5 text-sm hover:border-accent"
+          className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
         >
           Everyone does a bit of both
         </button>
@@ -89,7 +89,7 @@ export default function Specialisation() {
             setA(HOURS);
             setR(0);
           }}
-          className="rounded border border-border px-3 py-1.5 text-sm hover:border-accent"
+          className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
         >
           Asha: all coffee · Ravi: all muffins
         </button>
@@ -98,7 +98,7 @@ export default function Specialisation() {
         <div className="rounded border border-border p-3 text-center">
           <div className="text-xs text-muted">Coffees (even split: {BASE.coffee})</div>
           <div className="text-3xl font-semibold">{coffee}</div>
-          <div className={`text-sm ${coffee >= BASE.coffee ? "text-accent" : "text-love"}`}>
+          <div className={`text-sm ${coffee >= BASE.coffee ? "text-good" : "text-love"}`}>
             {coffee - BASE.coffee >= 0 ? "+" : ""}
             {coffee - BASE.coffee}
           </div>
@@ -106,7 +106,7 @@ export default function Specialisation() {
         <div className="rounded border border-border p-3 text-center">
           <div className="text-xs text-muted">Muffins (even split: {BASE.muffin})</div>
           <div className="text-3xl font-semibold">{muffin}</div>
-          <div className={`text-sm ${muffin >= BASE.muffin ? "text-accent" : "text-love"}`}>
+          <div className={`text-sm ${muffin >= BASE.muffin ? "text-good" : "text-love"}`}>
             {muffin - BASE.muffin >= 0 ? "+" : ""}
             {muffin - BASE.muffin}
           </div>

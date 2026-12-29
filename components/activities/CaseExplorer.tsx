@@ -14,9 +14,9 @@ export default function CaseExplorer({ c }: { c: CaseStudy }) {
   const canGo = !step.ask || cleared[i];
 
   return (
-    <div className="space-y-4 rounded-lg border border-border bg-panel p-4">
+    <div className="space-y-4 rounded-xl border border-border bg-panel p-4">
       <div>
-        <div className="font-mono text-xs uppercase text-accent">Case walkthrough</div>
+        <div className="text-lg font-semibold">Case walkthrough</div>
         <h4 className="mt-1 font-semibold">{c.title}</h4>
         <p className="mt-1 text-sm text-muted">{c.intro}</p>
       </div>
@@ -40,7 +40,7 @@ export default function CaseExplorer({ c }: { c: CaseStudy }) {
       <div key={i} className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)]">
         <div className="space-y-3">
           <div>
-            <div className="font-mono text-xs text-muted">
+            <div className="text-sm tabular-nums text-muted">
               STEP {i + 1} OF {c.steps.length}
             </div>
             <h5 className="font-semibold">{step.title}</h5>
@@ -56,12 +56,12 @@ export default function CaseExplorer({ c }: { c: CaseStudy }) {
           type="button"
           disabled={i === 0}
           onClick={() => setI(i - 1)}
-          className="rounded border border-border px-3 py-1.5 text-sm hover:border-accent disabled:opacity-40"
+          className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent disabled:pointer-events-none disabled:opacity-40"
         >
           Back
         </button>
         {last ? (
-          <button type="button" onClick={() => setI(0)} className="rounded border border-border px-3 py-1.5 text-sm hover:border-accent">
+          <button type="button" onClick={() => setI(0)} className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent">
             Read it again
           </button>
         ) : (

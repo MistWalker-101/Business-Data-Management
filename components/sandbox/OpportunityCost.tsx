@@ -34,15 +34,15 @@ export default function OpportunityCost() {
   }
 
   return (
-    <div className="space-y-4 rounded-lg border border-border bg-panel p-4">
-      <div className="font-mono text-xs text-accent">SANDBOX: ONE BARISTA, ONE SHIFT</div>
+    <div className="space-y-4 rounded-xl border border-border bg-panel p-4">
+      <div className="text-lg font-semibold">Sandbox: one barista, one shift</div>
       <p className="text-sm text-muted">
         In an {HOURS}-hour shift the barista makes {COFFEE_PER_HOUR} coffees an hour or {MUFFIN_PER_HOUR} muffins an hour. Every hour on one is an hour off the other.
       </p>
       <label className="block text-sm">
         <div className="flex justify-between">
           <span>Hours spent making coffee</span>
-          <span className="font-mono text-xs text-muted">
+          <span className="text-sm tabular-nums text-muted">
             {h} coffee · {HOURS - h} muffin
           </span>
         </div>
@@ -81,7 +81,7 @@ export default function OpportunityCost() {
         )}
       </p>
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => setMark(h)} className="rounded border border-border px-3 py-1.5 text-sm hover:border-accent">
+        <button type="button" onClick={() => setMark(h)} className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent">
           Mark this point
         </button>
         {mark !== null && (

@@ -48,8 +48,8 @@ export default function Predict<T>({
   return (
     <div className="space-y-3 rounded-md border border-dashed border-accent/60 p-3">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="font-mono text-xs text-accent">PREDICT FIRST</span>
-        <span className="font-mono text-xs text-muted">
+        <span className="font-semibold">Predict first</span>
+        <span className="text-sm tabular-nums text-muted">
           {i + 1} of {items.length}
         </span>
       </div>
@@ -59,7 +59,7 @@ export default function Predict<T>({
           const state = !revealed
             ? pick === k
               ? "border-accent bg-accent/15 font-semibold"
-              : "border-border hover:border-accent"
+              : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
             : k === p.answer
               ? "border-accent bg-accent/20 font-semibold"
               : pick === k
@@ -75,7 +75,7 @@ export default function Predict<T>({
               className={`rounded border px-3 py-2 text-left text-sm transition-colors ${state}`}
             >
               {o}
-              {revealed && k === p.answer && <span className="text-accent"> ✓</span>}
+              {revealed && k === p.answer && <span className="text-good"> ✓</span>}
               {revealed && pick === k && k !== p.answer && <span className="text-love"> ✗</span>}
             </button>
           );
@@ -92,17 +92,17 @@ export default function Predict<T>({
         </button>
       ) : (
         <div className="space-y-2" aria-live="polite">
-          <p className={`text-sm ${pick === p.answer ? "text-accent" : "text-love"}`}>
+          <p className={`text-sm ${pick === p.answer ? "text-good" : "text-love"}`}>
             {pick === p.answer ? "Spot on. " : "Not quite. "}
             <span className="text-muted">{p.why} The graph above now shows it.</span>
           </p>
-          <button type="button" onClick={next} className="rounded border border-border px-3 py-1.5 text-sm hover:border-accent">
+          <button type="button" onClick={next} className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent">
             Next prediction
           </button>
         </div>
       )}
       {tried > 0 && (
-        <p className="font-mono text-xs text-muted">
+        <p className="text-sm tabular-nums text-muted">
           Predictions right: {right} / {tried}
         </p>
       )}

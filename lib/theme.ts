@@ -2,41 +2,66 @@
 
 import { useSyncExternalStore } from "react";
 
+/*
+ * How the page looks for this visitor: page colour, reading size and whether the side rail is folded.
+ * All three live as attributes on <html>, set before first paint by the inline script in app/layout.tsx,
+ * so there is no flash and no hydration mismatch. The attributes are the source of truth.
+ */
+
 export const THEMES = ["light", "dark", "reading"] as const;
 export type Theme = (typeof THEMES)[number];
 
-const KEY = "theme";
+/** Reading sizes in percent. */
+export const SIZES = [80, 90, 100, 110, 125, 140] as const;
 
-function isTheme(v: unknown): v is Theme {
-  return typeof v === "string" && (THEMES as readonly string[]).includes(v);
-}
+const KEYS = { theme: "theme", size: "bdm-size", nav: "bdm-nav", week: "bdm-nav-week" } as const;
 
-/** The visitor's saved choice, or null while they have not picked one (then the system setting rules). */
-function stored(): Theme | null {
+function save(key: string, value: string) {
   try {
-    const v = localStorage.getItem(KEY);
-    return isTheme(v) ? v : null;
-  } catch {
-    return null;
-  }
-}
-
-/** Switch theme and remember it. */
-export function applyTheme(t: Theme) {
-  document.documentElement.dataset.theme = t;
-  try {
-    localStorage.setItem(KEY, t);
+    localStorage.setItem(key, value);
   } catch {}
 }
 
+function storedTheme(): boolean {
+  try {
+    return (THEMES as readonly string[]).includes(localStorage.getItem(KEYS.theme) ?? "");
+  } catch {
+    return false;
+  }
+}
+
+export function applyTheme(t: Theme) {
+  document.documentElement.dataset.theme = t;
+  save(KEYS.theme, t);
+}
+
+export function applySize(size: number) {
+  document.documentElement.dataset.size = String(size);
+  document.documentElement.style.setProperty("--read", String(size / 100));
+  save(KEYS.size, String(size));
+}
+
+export function applyNav(mini: boolean) {
+  document.documentElement.dataset.nav = mini ? "mini" : "full";
+  save(KEYS.nav, mini ? "mini" : "full");
+}
+
+/** Unfold the side column when a week is opened that is not the last one read. */
+export function openForWeek(week: string) {
+  try {
+    if (localStorage.getItem(KEYS.week) === week) return;
+  } catch {}
+  save(KEYS.week, week);
+  applyNav(false);
+}
+
 function subscribe(cb: () => void) {
-  // The <html data-theme> attribute is the source of truth; the inline script in layout.tsx sets it before paint.
   const observer = new MutationObserver(cb);
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  // Until the visitor picks a theme, keep following the system light/dark setting live.
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-size", "data-nav"] });
+  // Until the visitor picks a page colour, keep following the system light/dark setting live.
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   const follow = () => {
-    if (!stored()) document.documentElement.dataset.theme = media.matches ? "dark" : "light";
+    if (!storedTheme()) document.documentElement.dataset.theme = media.matches ? "dark" : "light";
   };
   media.addEventListener("change", follow);
   return () => {
@@ -45,10 +70,26 @@ function subscribe(cb: () => void) {
   };
 }
 
-const getSnapshot = () => document.documentElement.dataset.theme ?? "";
-const getServerSnapshot = () => "";
+/** The active page colour ("" during server render, before the page knows). */
+export const useTheme = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => document.documentElement.dataset.theme ?? "",
+    () => "",
+  );
 
-/** The active theme ("" during server render, before the page knows). */
-export function useTheme(): string {
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-}
+/** The reading size in percent. */
+export const useSize = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => Number(document.documentElement.dataset.size ?? 100),
+    () => 100,
+  );
+
+/** True while the side rail is folded down to its beads. */
+export const useMiniNav = () =>
+  useSyncExternalStore(
+    subscribe,
+    () => document.documentElement.dataset.nav === "mini",
+    () => false,
+  );
