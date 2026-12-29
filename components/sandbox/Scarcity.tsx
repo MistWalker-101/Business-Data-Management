@@ -30,12 +30,12 @@ export default function Scarcity() {
   }
 
   return (
-    <div className="space-y-4 rounded-lg border border-border bg-panel p-4">
-      <div className="font-mono text-xs text-accent">SANDBOX: A MONTH OF SPENDING</div>
+    <div className="space-y-4 rounded-xl border border-border bg-panel p-4">
+      <div className="text-lg font-semibold">Sandbox: a month of spending</div>
       <label className="block text-sm">
         <div className="flex justify-between">
           <span>Money to spend this month</span>
-          <span className="font-mono text-xs text-muted">{rs(income)}</span>
+          <span className="text-sm tabular-nums text-muted">{rs(income)}</span>
         </div>
         <input
           type="range"
@@ -70,14 +70,14 @@ export default function Scarcity() {
               disabled={short}
               onClick={() => setBought((b) => ({ ...b, [w.name]: !b[w.name] }))}
               className={`flex items-center justify-between gap-3 rounded border px-3 py-2 text-left text-sm transition-colors ${
-                have ? "border-accent bg-accent/15 font-semibold" : short ? "border-border opacity-50" : "border-border hover:border-accent"
+                have ? "border-accent bg-accent/15 font-semibold" : short ? "border-border opacity-50" : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
               }`}
             >
               <span>
                 {have && "✓ "}
                 {w.name}
               </span>
-              <span className="font-mono text-xs text-muted">{short ? `short by ${rs(w.price - left)}` : rs(w.price)}</span>
+              <span className="text-sm tabular-nums text-muted">{short ? `short by ${rs(w.price - left)}` : rs(w.price)}</span>
             </button>
           );
         })}

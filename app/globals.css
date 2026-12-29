@@ -1,108 +1,492 @@
 @import "tailwindcss";
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* mini: the side rail is folded down to its icons and numbered beads (wide screens only; phones use a drawer). */
+@custom-variant mini {
+  @media (min-width: 900px) {
+    &:where([data-nav="mini"], [data-nav="mini"] *) {
+      @slot;
+    }
+  }
+}
 
 /*
- * Three themes, chosen with data-theme on <html> (set before paint by the script in layout.tsx):
- *   light    the default colours below
- *   dark     the dark palette
- *   reading  warm paper, serif text, a narrower and slightly larger column
- * With no saved choice the system light/dark setting decides. Components use the tokens
- * (bg-panel, text-muted, text-accent, border-border ...), so every theme works everywhere.
+ * The look comes from the bahi-khata, the red cloth-bound Indian account book:
+ *   cover   madder red cloth: the top bar and the page headers, which hang from it as one shape
+ *   thread  marigold binding thread: the current place, and highlights
+ *   accent  blue ink: links, buttons and anything you can press
+ *   good / love   right and wrong. Always shown with an icon or a word, never by colour alone.
+ *   s1 s2 s3      chart series, checked for colour-blind separation. Label them directly.
+ *
+ * Three page colours, chosen with data-theme on <html> (set before paint by the script in layout.tsx):
+ * light, dark and reading (ledger paper, serif text). Components use the tokens, so each works everywhere.
  */
 :root {
   color-scheme: light;
-  --header-h: 3.5rem;
-  /* Type scale: 16px up to a 1512px-wide window, then growing gently on larger or higher-resolution screens
-     (about 18px at 1920 wide, 22px at 2560, capped at 24px). Everything is rem-based, so the whole UI follows. */
+  --header-h: 3rem;
+  --rail-w: 17rem;
+  /* 16px up to a 1512px-wide window, then growing gently on larger screens. --read is the reader's own size choice. */
   --fluid-rem: clamp(100%, calc(100% + (100vw - 94.5rem) * 0.006), 150%);
-  font-size: var(--fluid-rem);
+  font-size: calc(var(--fluid-rem) * var(--read, 1));
   --font-reading: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --background: #fafaf9;
-  --foreground: #1c1917;
+  --background: #f8f6f9;
+  --foreground: #221820;
   --panel: #ffffff;
-  --border: #e7e5e4;
-  --muted: #78716c;
-  --accent: #0d9488;
-  --love: #e11d48;
-  --cafe: #b45309;
+  --rail: #ece6ee;
+  --border: #dfdae2;
+  --muted: #665b66;
+  --accent: #2f45be;
+  --love: #bf2a1c;
+  --cafe: #935600;
+  --good: #136b4b;
+  --cover: #7a1532;
+  --cover-deep: #5e0e26;
+  --cover-line: #a34861;
+  --cover-ink: #fff3e4;
+  --cover-soft: #f0c8cd;
+  --thread: #ffbe3d;
+  --thread-ink: #42101f;
+  --s1: #3249c4;
+  --s2: #b87300;
+  --s3: #1b8a63;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: #0b0f14;
-  --foreground: #e6edf3;
-  --panel: #121820;
-  --border: #243040;
-  --muted: #8b98a8;
-  --accent: #2dd4bf;
-  --love: #fb7185;
-  --cafe: #fbbf24;
+  --background: #191419;
+  --foreground: #f1ebf0;
+  --panel: #211a24;
+  --rail: #110c12;
+  --border: #3d3241;
+  --muted: #b7aab8;
+  --accent: #a9b6ff;
+  --love: #ff9384;
+  --cafe: #f0b45a;
+  --good: #63d3a6;
+  --cover: #52122a;
+  --cover-deep: #3a0b1d;
+  --cover-line: #86405a;
+  --s1: #7c90f5;
+  --s2: #c98500;
+  --s3: #199e70;
 }
 /* Same dark palette when scripts are off and the system prefers dark. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --background: #0b0f14;
-    --foreground: #e6edf3;
-    --panel: #121820;
-    --border: #243040;
-    --muted: #8b98a8;
-    --accent: #2dd4bf;
-    --love: #fb7185;
-    --cafe: #fbbf24;
+    --background: #191419;
+    --foreground: #f1ebf0;
+    --panel: #211a24;
+  --rail: #110c12;
+    --border: #3d3241;
+    --muted: #b7aab8;
+    --accent: #a9b6ff;
+    --love: #ff9384;
+    --cafe: #f0b45a;
+    --good: #63d3a6;
+    --cover: #52122a;
+    --cover-deep: #3a0b1d;
+    --cover-line: #86405a;
+    --s1: #7c90f5;
+    --s2: #c98500;
+    --s3: #199e70;
   }
 }
-/* Paper palette from the System Commands book, with its rust accent swapped for BDM's teal. */
 :root[data-theme="reading"] {
-  color-scheme: light;
-  --background: #f4ecd8;
-  --foreground: #3b3226;
-  --panel: #fbf5e4;
-  --border: #decfae;
-  --muted: #6d6050;
-  --accent: #0d655d;
-  --love: #b4233f;
-  --cafe: #9a4507;
+  --background: #f8f0da;
+  --foreground: #38291f;
+  --panel: #fdf7e6;
+  --rail: #eee1c0;
+  --border: #dccba3;
+  --muted: #66533f;
+  --accent: #2b3e9e;
+  --love: #a92316;
+  --cafe: #844c00;
+  --good: #125c41;
+}
+:root[data-nav="mini"] {
+  --rail-w: 4rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-panel: var(--panel);
+  --color-rail: var(--rail);
   --color-border: var(--border);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-love: var(--love);
   --color-cafe: var(--cafe);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-good: var(--good);
+  --color-cover: var(--cover);
+  --color-cover-deep: var(--cover-deep);
+  --color-cover-line: var(--cover-line);
+  --color-cover-ink: var(--cover-ink);
+  --color-cover-soft: var(--cover-soft);
+  --color-thread: var(--thread);
+  --color-thread-ink: var(--thread-ink);
+  --color-s1: var(--s1);
+  --color-s2: var(--s2);
+  --color-s3: var(--s3);
+  --font-sans: var(--font-anek);
+  --font-display: var(--font-rozha);
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-anek), system-ui, sans-serif;
 }
-
-/* Reading mode: 12.5% larger than the other themes (the fluid scale still applies), serif text, roomier lines. */
-:root[data-theme="reading"] {
-  font-size: calc(var(--fluid-rem) * 1.125);
+button:not(:disabled),
+summary,
+select {
+  cursor: pointer;
 }
-:root[data-theme="reading"] body {
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+/* A slider with the same marigold as the thread, on red or on the page. */
+.slider {
+  appearance: none;
+  height: 1.75rem;
+  background: linear-gradient(var(--thread), var(--thread)) no-repeat left center / var(--at, 50%) 0.375rem, linear-gradient(var(--cover-line), var(--cover-line)) no-repeat center / 100% 0.375rem;
+  cursor: pointer;
+}
+/* On the page the empty part of the track is grey, not the red of the header. */
+.slider-page {
+  background: linear-gradient(var(--accent), var(--accent)) no-repeat left center / var(--at, 50%) 0.375rem, linear-gradient(var(--border), var(--border)) no-repeat center / 100% 0.375rem;
+}
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 0.25rem solid var(--cover);
+  border-radius: 50%;
+  background: var(--thread);
+  box-shadow: 0 0 0 2px var(--thread);
+}
+.slider::-moz-range-thumb {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 0.25rem solid var(--cover);
+  border-radius: 50%;
+  background: var(--thread);
+  box-shadow: 0 0 0 2px var(--thread);
+}
+.on-cover :focus-visible {
+  outline-color: var(--thread);
+}
+.on-cover .sheet :focus-visible {
+  outline-color: var(--accent);
+}
+/* The sun, moon and book in the top bar: one shows, and they turn into each other when the page colour changes. */
+.sky {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+  transition:
+    opacity 0.3s,
+    transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+:root:is([data-theme="light"], :not([data-theme])) .sky-light,
+[data-theme="dark"] .sky-dark,
+[data-theme="reading"] .sky-reading {
+  opacity: 1;
+  transform: none;
+}
+/* The new page colour spreads over the old one (see DisplayMenu), so neither may fade by itself. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.font-display {
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+:root[data-theme="reading"] main :is(p, li, dd, td):not(.ui, .ui *) {
   font-family: var(--font-reading);
 }
-:root[data-theme="reading"] main :is(p, li, dd, td) {
-  line-height: 1.8;
+:root[data-theme="reading"] main :is(p, li, dd):not(.ui, .ui *) {
+  line-height: 1.75;
+}
+
+/* Folding sections: height animates by growing one grid row, so nothing needs measuring. */
+@layer components {
+  .fold {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.22s ease,
+      visibility 0.22s;
+  }
+  .fold[data-open="true"] {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .fold > * {
+    overflow: hidden;
+    min-height: 0;
+  }
+}
+
+/*
+ * The red page header hangs from the red top bar as one shape. --corner rounds both of its corners: the outer one at
+ * the bottom left, and the inner one where it leaves the bar, which is a small square with a quarter circle cut out.
+ */
+.cover {
+  margin-top: -1px;
+  padding-top: 1px;
+}
+@media (min-width: 900px) {
+  .cover {
+    --corner: 0.75rem;
+    border-bottom-left-radius: var(--corner);
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    z-index: 21; /* over the side column, which has its own colour */
+    top: 0;
+    right: calc(100% - 0.5px);
+    width: var(--corner);
+    height: calc(var(--corner) + 1px);
+    background: radial-gradient(circle at 0 100%, transparent calc(var(--corner) - 0.5px), var(--cover) calc(var(--corner) + 0.5px));
+  }
+}
+/* The question area is a white sheet lying on the side column's colour, rounded where the two meet. */
+@media (min-width: 900px) {
+  .sheet-top {
+    border-top-left-radius: 0.75rem;
+  }
+}
+/* The question area fills the window, so nothing else sits at the bottom of it. */
+body:has([data-full]) :is(footer, .tabbar) {
+  display: none;
+}
+/* New content comes in from the side it was called from: --turn is 1 for the right, -1 for the left (components/Swipe). */
+@keyframes turn {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--turn, 1) * 1.75rem));
+  }
+}
+.turn {
+  animation: turn 0.26s ease-out;
+}
+/* Swiping on a touch screen. The label at the edge appears as the page is pulled, and turns marigold when letting go will act. */
+.swipe {
+  touch-action: pan-y pinch-zoom;
+}
+@media (max-width: 1023px) {
+  .swipe {
+    overflow-x: clip;
+  }
+}
+@layer components {
+  .swipe-label {
+    position: fixed;
+    top: 45%;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 13rem;
+    padding-block: 0.625rem;
+    background: var(--cover);
+    color: var(--cover-ink);
+    font-weight: 600;
+    line-height: 1.2;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .swipe[data-pull="prev"] > [data-side="prev"],
+  .swipe[data-pull="next"] > [data-side="next"] {
+    visibility: visible;
+    opacity: var(--pull, 0);
+  }
+  .swipe[data-ready="true"] > .swipe-label {
+    background: var(--thread);
+    color: var(--thread-ink);
+  }
+}
+/* A soft lift for small white tiles, as in the course portal. In a layer, so utilities can still override it. */
+@layer components {
+  .tile {
+    background: var(--panel);
+    box-shadow:
+      0 0 0 1px var(--border),
+      0 1px 2px rgb(40 10 25 / 0.07);
+  }
+}
+
+/* Question text from public/questions/bank.json (HTML checked by scripts/import-bank.mjs). */
+.qt {
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+.qt > * + * {
+  margin-top: 0.7em;
+}
+.qt ul {
+  list-style: disc;
+  padding-left: 1.25em;
+}
+.qt li + li {
+  margin-top: 0.25em;
+}
+.qt h4 {
+  font-weight: 600;
+  margin-top: 1.1em;
+}
+.qt code {
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 0.05em 0.35em;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.92em;
+}
+.qt table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.qt :is(th, td) {
+  border-bottom: 1px solid var(--border);
+  padding: 0.4em 0.6em;
+  text-align: left;
+  font-weight: 400;
+}
+.qt td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.qt thead th,
+.qt tr.t > * {
+  font-weight: 600;
+}
+.qt thead th:not(:first-child) {
+  text-align: right;
+}
+.qt figure img {
+  height: auto;
+  max-width: 100%;
+  border-radius: 0.5rem;
+  background: #fff;
+  cursor: zoom-in;
+}
+.qt figure svg {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  color: var(--foreground);
+}
+.qt svg text {
+  fill: var(--muted);
+  font-size: 12px;
+}
+.qt svg .pt {
+  fill: var(--foreground);
+  font-weight: 600;
+}
+.qt svg .nm {
+  fill: var(--foreground);
+}
+.qt svg path {
+  fill: none;
+}
+.qt svg .gl {
+  stroke: var(--border);
+}
+.qt svg .ax {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+.qt svg .cv {
+  stroke: var(--s1);
+  stroke-width: 2.5;
+}
+.qt svg circle {
+  fill: var(--s1);
+}
+.qt .fm {
+  border-left: 3px solid var(--thread);
+  background: color-mix(in srgb, var(--thread) 14%, transparent);
+  padding: 0.6em 0.9em;
+  font-weight: 500;
+}
+.qt .fm span {
+  display: block;
+  font-size: 0.85em;
+  font-weight: 400;
+  color: var(--muted);
+}
+.qt .st {
+  list-style: none;
+  padding-left: 0;
+  counter-reset: step;
+}
+.qt .st li {
+  counter-increment: step;
+  padding-left: 1.9em;
+  position: relative;
+}
+.qt .st li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  font-weight: 600;
+  color: var(--accent);
+}
+.qt .wr {
+  color: var(--muted);
+}
+.qt .wr b {
+  color: var(--foreground);
+}
+
+/* Story figures: a person walks in once, when their panel first appears. */
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.settle {
+  animation: settle 0.35s ease backwards;
 }
 
 /* Short landscape phones: a slimmer header leaves room to read. */
 @media (max-height: 480px) and (orientation: landscape) {
   :root {
-    --header-h: 3rem;
+    --header-h: 2.75rem;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media print {
+  .fold {
+    grid-template-rows: 1fr;
+    visibility: visible;
   }
 }

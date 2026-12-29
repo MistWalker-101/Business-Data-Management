@@ -1,0 +1,369 @@
+{
+  "total": 333,
+  "latest": "May 2026",
+  "weeks": [
+    {
+      "no": "1",
+      "label": "Week 1",
+      "name": "Economics basics",
+      "count": 28,
+      "marks": 6.5,
+      "topics": [
+        {
+          "id": "1a",
+          "name": "Scarcity, utility, micro and macro",
+          "count": 8
+        },
+        {
+          "id": "1b",
+          "name": "Costs, opportunity cost and PPF",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "no": "2",
+      "label": "Week 2",
+      "name": "Demand, supply and elasticity",
+      "count": 38,
+      "marks": 11.5,
+      "topics": [
+        {
+          "id": "2a",
+          "name": "Demand, supply and equilibrium",
+          "count": 21
+        },
+        {
+          "id": "2b",
+          "name": "Elasticity",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "no": "3",
+      "label": "Week 3",
+      "name": "B2B, services and buying",
+      "count": 20,
+      "marks": 4,
+      "topics": [
+        {
+          "id": "3a",
+          "name": "B2B and B2C",
+          "count": 7
+        },
+        {
+          "id": "3b",
+          "name": "Services",
+          "count": 3
+        },
+        {
+          "id": "3c",
+          "name": "Buying process and DMU",
+          "count": 6
+        },
+        {
+          "id": "3d",
+          "name": "Vendor rating",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "no": "5",
+      "label": "Week 5",
+      "name": "Accounting basics",
+      "count": 18,
+      "marks": 7.5,
+      "topics": [
+        {
+          "id": "5a",
+          "name": "Accounting principles",
+          "count": 3
+        },
+        {
+          "id": "5b",
+          "name": "Assets, liabilities and equity",
+          "count": 5
+        },
+        {
+          "id": "5c",
+          "name": "Revenue, expenses and profit",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "no": "6",
+      "label": "Week 6",
+      "name": "Financial statements",
+      "count": 22,
+      "marks": 9,
+      "topics": [
+        {
+          "id": "6a",
+          "name": "Transactions and the equation",
+          "count": 7
+        },
+        {
+          "id": "6b",
+          "name": "Inventory and depreciation",
+          "count": 7
+        },
+        {
+          "id": "6c",
+          "name": "Cash flow",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "no": "7",
+      "label": "Week 7",
+      "name": "Ratio analysis",
+      "count": 21,
+      "marks": 8.5,
+      "topics": [
+        {
+          "id": "7a",
+          "name": "Liquidity and debt",
+          "count": 9
+        },
+        {
+          "id": "7b",
+          "name": "Profitability and turnover",
+          "count": 7
+        },
+        {
+          "id": "7c",
+          "name": "Market ratios",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "no": "8",
+      "label": "Week 8",
+      "name": "Finance case studies",
+      "count": 72,
+      "marks": 23,
+      "topics": [
+        {
+          "id": "8a",
+          "name": "Statement case studies",
+          "count": 72
+        }
+      ]
+    },
+    {
+      "no": "9",
+      "label": "Week 9",
+      "name": "Costing",
+      "count": 25,
+      "marks": 11.5,
+      "topics": [
+        {
+          "id": "9a",
+          "name": "Cost sheet",
+          "count": 9
+        },
+        {
+          "id": "9b",
+          "name": "Pricing and cost decisions",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "no": "11",
+      "label": "Week 11",
+      "name": "Selling process",
+      "count": 39,
+      "marks": 13.5,
+      "topics": [
+        {
+          "id": "11a",
+          "name": "Prospecting and BANT",
+          "count": 13
+        },
+        {
+          "id": "11b",
+          "name": "Approach, needs and pitch",
+          "count": 13
+        },
+        {
+          "id": "11c",
+          "name": "Objections",
+          "count": 8
+        },
+        {
+          "id": "11d",
+          "name": "After sales",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "no": "12",
+      "label": "Week 12",
+      "name": "Service failure and recovery",
+      "count": 13,
+      "marks": 2,
+      "topics": [
+        {
+          "id": "12a",
+          "name": "Service failure and recovery",
+          "count": 13
+        }
+      ]
+    },
+    {
+      "no": "13",
+      "label": "Excel",
+      "name": "Excel basics",
+      "count": 18,
+      "marks": 3,
+      "topics": [
+        {
+          "id": "13a",
+          "name": "Shortcuts, formulas and tools",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "no": "14",
+      "label": "Old pattern",
+      "name": "Old pattern, Jan 2026",
+      "count": 19,
+      "marks": 0,
+      "topics": [
+        {
+          "id": "14a",
+          "name": "Market data",
+          "count": 7
+        },
+        {
+          "id": "14b",
+          "name": "Operations",
+          "count": 5
+        },
+        {
+          "id": "14c",
+          "name": "HR, testing and risk",
+          "count": 3
+        },
+        {
+          "id": "14d",
+          "name": "Lookups, pivots and charts",
+          "count": 4
+        }
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "id": "May2026",
+      "name": "May 2026",
+      "kind": "paper",
+      "count": 86,
+      "marks": 200,
+      "parts": [
+        {
+          "id": "2929",
+          "count": 43,
+          "marks": 100
+        },
+        {
+          "id": "2930",
+          "count": 43,
+          "marks": 100
+        }
+      ]
+    },
+    {
+      "id": "Jan2026",
+      "name": "Jan 2026",
+      "kind": "paper",
+      "count": 20,
+      "marks": 20,
+      "parts": [
+        {
+          "id": "2978",
+          "count": 20,
+          "marks": 20
+        }
+      ]
+    },
+    {
+      "id": "Mock1",
+      "name": "Mock 1",
+      "kind": "mock",
+      "count": 43,
+      "marks": 100,
+      "parts": [
+        {
+          "id": "Mock1",
+          "count": 43,
+          "marks": 100
+        }
+      ]
+    },
+    {
+      "id": "Mock2",
+      "name": "Mock 2",
+      "kind": "mock",
+      "count": 43,
+      "marks": 100,
+      "parts": [
+        {
+          "id": "Mock2",
+          "count": 43,
+          "marks": 100
+        }
+      ]
+    },
+    {
+      "id": "Mock3",
+      "name": "Mock 3",
+      "kind": "mock",
+      "count": 43,
+      "marks": 100,
+      "parts": [
+        {
+          "id": "Mock3",
+          "count": 43,
+          "marks": 100
+        }
+      ]
+    },
+    {
+      "id": "Mock4",
+      "name": "Mock 4",
+      "kind": "mock",
+      "count": 43,
+      "marks": 100,
+      "parts": [
+        {
+          "id": "Mock4",
+          "count": 43,
+          "marks": 100
+        }
+      ]
+    },
+    {
+      "id": "Quick",
+      "name": "Quick practice",
+      "kind": "practice",
+      "count": 55,
+      "marks": 64,
+      "parts": [
+        {
+          "id": "Quick",
+          "count": 55,
+          "marks": 64
+        }
+      ]
+    }
+  ]
+}

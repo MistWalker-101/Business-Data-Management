@@ -55,7 +55,7 @@ function Slider({ label, value, set, min, max, hint }: { label: string; value: n
     <label className="block text-sm">
       <div className="flex justify-between">
         <span>{label}</span>
-        <span className="font-mono text-xs text-muted">{value > 0 ? `+${value}` : value}</span>
+        <span className="text-sm tabular-nums text-muted">{value > 0 ? `+${value}` : value}</span>
       </div>
       <input type="range" min={min} max={max} value={value} onChange={(e) => set(Number(e.target.value))} className="w-full accent-[var(--accent)]" />
       <div className="text-xs text-muted">{hint}</div>
@@ -83,8 +83,8 @@ export default function SupplyDemand() {
   });
 
   return (
-    <div className="rounded-lg border border-border bg-panel p-4 space-y-4">
-      <div className="font-mono text-xs text-accent">SANDBOX: SUPPLY AND DEMAND</div>
+    <div className="rounded-xl border border-border bg-panel p-4 space-y-4">
+      <div className="text-lg font-semibold">Sandbox: supply and demand</div>
       <Predict
         items={PREDICTIONS}
         onReveal={({ d, s }) => {
@@ -106,14 +106,14 @@ export default function SupplyDemand() {
             <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" />
             <XAxis type="number" dataKey="q" domain={[0, 100]} tick={{ fill: "var(--muted)", fontSize: 11 }} label={{ value: "Quantity", position: "insideBottom", offset: -10, fill: "var(--muted)", fontSize: 11 }} />
             <YAxis type="number" domain={[0, MAX_P]} tick={{ fill: "var(--muted)", fontSize: 11 }} label={{ value: "Price", angle: -90, position: "insideLeft", fill: "var(--muted)", fontSize: 11 }} />
-            <Line dataKey="demand" stroke="var(--love)" strokeWidth={2} dot={false} isAnimationActive={false} connectNulls={false} />
-            <Line dataKey="supply" stroke="var(--cafe)" strokeWidth={2} dot={false} isAnimationActive={false} connectNulls={false} />
+            <Line dataKey="demand" stroke="var(--s1)" strokeWidth={2.5} dot={false} isAnimationActive={false} connectNulls={false} />
+            <Line dataKey="supply" stroke="var(--s2)" strokeWidth={2.5} dot={false} isAnimationActive={false} connectNulls={false} />
             <ReferenceDot x={qty} y={price} r={6} fill="var(--accent)" stroke="var(--background)" />
           </LineChart>
         </ResponsiveContainer>
       </div>
       <p className="text-sm">
-        <span className="text-love">Demand</span> · <span className="text-cafe">Supply</span> · <span className="text-accent">Equilibrium</span>:
+        <span className="mr-3 inline-flex items-center gap-1.5 before:h-0.5 before:w-4 before:bg-s1">Demand</span><span className="mr-3 inline-flex items-center gap-1.5 before:h-0.5 before:w-4 before:bg-s2">Supply</span><span className="font-semibold">Equilibrium</span>:
         price <b>{price.toFixed(2)}</b>, quantity <b>{qty.toFixed(0)}</b>
       </p>
       <p className="text-xs text-muted">

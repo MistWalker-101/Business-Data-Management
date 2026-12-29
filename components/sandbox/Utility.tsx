@@ -37,11 +37,11 @@ export default function Utility() {
   const last = MU[n - 1];
 
   return (
-    <div className="rounded-lg border border-border bg-panel p-4 space-y-4">
-      <div className="font-mono text-xs text-accent">SANDBOX: LATTES AND HAPPINESS</div>
+    <div className="rounded-xl border border-border bg-panel p-4 space-y-4">
+      <div className="text-lg font-semibold">Sandbox: lattes and happiness</div>
       <Predict items={PREDICTIONS} onReveal={setN} onNext={() => setN(3)} />
       <label className="block text-sm">
-        <div className="flex justify-between"><span>Lattes drunk</span><span className="font-mono text-xs text-muted">{n}</span></div>
+        <div className="flex justify-between"><span>Lattes drunk</span><span className="text-sm tabular-nums text-muted">{n}</span></div>
         <input type="range" min={1} max={5} value={n} onChange={(e) => setN(Number(e.target.value))} className="w-full accent-[var(--accent)]" />
       </label>
       <div className="h-56">

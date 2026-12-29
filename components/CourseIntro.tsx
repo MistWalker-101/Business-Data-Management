@@ -45,16 +45,16 @@ const instructors = [
 ];
 
 const detailsClass = "rounded-lg border border-border bg-background/40";
-const summaryClass = "cursor-pointer select-none px-4 py-3 text-sm font-semibold";
+const summaryClass = "cursor-pointer select-none px-4 py-3font-semibold";
 
 export default function CourseIntro() {
   return (
-    <section aria-labelledby="about-heading" className="space-y-5 rounded-xl border border-border bg-panel p-5 sm:p-6">
+    <section aria-labelledby="about-heading" className="space-y-5 border-t border-border p-5">
       <div>
-        <h2 id="about-heading" className="font-mono text-xs uppercase tracking-wide text-accent">
+        <h2 id="about-heading" className="sr-only">
           About the course
         </h2>
-        <p className="mt-3 text-lg font-semibold">
+        <p className="text-lg font-semibold">
           Business Data Management (BSMS2001) is a 4-credit, diploma-level course in the IIT Madras BS in Data Science
           and Applications. It has no prerequisites.
         </p>
@@ -66,16 +66,16 @@ export default function CourseIntro() {
       </div>
 
       <div>
-        <h3 className="text-sm font-semibold">What the course sets out to teach</h3>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-muted">
+        <h3 className="font-semibold">What the course sets out to teach</h3>
+        <ul className="mt-2 list-disc space-y-1 pl-5  leading-relaxed text-muted">
           {aims.map((a) => (
             <li key={a}>{a}</li>
           ))}
         </ul>
       </div>
 
-      <div className="rounded-lg border-l-4 border-accent bg-background/40 p-4 text-sm">
-        <span className="font-mono text-xs text-accent">ON THIS SITE </span>
+      <div className="rounded-lg border-l-4 border-accent bg-background/40 p-4">
+        <span className="font-semibold">On this site. </span>
         The first phase follows the opening weeks: economics foundations, demand and supply, and how businesses buy, up
         to the decision-making unit (lectures L1.1 to L3.6). Weeks 5 to 8 add finance and accounting: assets,
         liabilities, equity, double-entry recording, inventory, depreciation, the three financial statements, ratio
@@ -85,14 +85,14 @@ export default function CourseIntro() {
       <div className="space-y-3">
         <details className={detailsClass}>
           <summary className={summaryClass}>12-week outline</summary>
-          <ol className="space-y-2 px-4 pb-4 text-sm">
+          <ol className="space-y-2 px-4 pb-4">
             {weeks.map((w) => (
               <li key={w.n} className="flex gap-3">
-                <span className="w-14 shrink-0 font-mono text-xs leading-5 text-muted">Week {w.n}</span>
+                <span className="w-14 shrink-0 text-muted">Week {w.n}</span>
                 <span className={`min-w-0 flex-1 ${w.here ? "text-foreground" : "text-muted"}`}>
                   {w.text}
                   {w.here && (
-                    <span className="ml-2 whitespace-nowrap rounded border border-accent px-1.5 py-0.5 font-mono text-[10px] uppercase text-accent">
+                    <span className="ml-2 whitespace-nowrap rounded-full bg-good/12 px-2 py-0.5 text-xs font-medium text-good">
                       on this site
                     </span>
                   )}
@@ -104,7 +104,7 @@ export default function CourseIntro() {
 
         <details className={detailsClass}>
           <summary className={summaryClass}>Who teaches it</summary>
-          <ul className="space-y-3 px-4 pb-4 text-sm">
+          <ul className="space-y-3 px-4 pb-4">
             {instructors.map((i) => (
               <li key={i.name}>
                 <p className="font-medium">{i.name}</p>
@@ -116,14 +116,14 @@ export default function CourseIntro() {
 
         <details className={detailsClass}>
           <summary className={summaryClass}>How it is assessed</summary>
-          <p className="px-4 pb-4 text-sm text-muted">
+          <p className="px-4 pb-4  text-muted">
             Twelve weeks of coursework with a weekly online assignment, two in-person invigilated quizzes and one
             in-person invigilated end-term exam. Check the IIT Madras academics pages for weightings.
           </p>
         </details>
       </div>
 
-      <p className="text-xs text-muted">
+      <p className="text-sm text-muted">
         Source:{" "}
         <a href={COURSE_URL} target="_blank" rel="noopener noreferrer" className="text-accent underline">
           official course page

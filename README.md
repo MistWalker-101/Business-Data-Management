@@ -6,19 +6,23 @@ Phase 1 covers lectures **L1.1 to L3.6**: economics foundations, demand and supp
 
 ## Features
 
-- **One lesson per page.** All 44 lessons in order. Move on with the side bar (a menu drawer on phones) or the Previous / Next buttons at the bottom of each lesson. The side bar highlights where you are and ticks the lessons you've finished.
-- **A welcome page** with the course heading, your progress (readiness score and a button to your next lesson) and an introduction to BSMS2001 based on the official course page.
+- **One lesson per page.** All 44 lessons in order. Weeks are numbered circles in the top bar: press one to open its first lesson, or hover to drop down its lessons. The side bar lists every week with its lessons, folds down to icons, and opens again at each new week. A lesson is ticked off by itself when you reach its end.
+- **Made for phones.** Swipe left or right to move between lessons, questions and flashcards.
+- **Question bank.** 333 questions from End Term papers, mocks and quick practice, each with a worked answer. Pick a week (W1, W2 and so on) in the side bar and a paper in the top bar. Case text stays open beside the question. Questions you get wrong collect under Mistakes. Any paper can be taken against the clock.
+- **Stories, graphs and account formats.** Short stickman stories, graphs you can move, and Rohan's journal, ledger, trial balance and three statements, with a diagram that follows one entry through all of them.
+- **Simple to get around.** The weeks, the side bar and Previous / Next are in the same place on every lesson, and each page has one main button.
+- **A home page** with your next lesson, the weeks, practice and your progress.
 - **Notes that stand out.** Key terms are bold and the idea to remember is highlighted.
 - **Two everyday one-liners per lesson** (a relationship angle and a cafe angle), an engineer's view, a worked example and a one-line takeaway.
 - **Comparison tables** for things like the five types of elasticity and the B2C vs B2B differences.
 - **Interactive sandboxes** for scarcity (a month's budget), opportunity cost, specialisation, marginal utility, supply and demand, and elasticity and revenue. The last three start with **Predict first**: you guess the result, lock it in, and the graph then shows what really happens.
 - **Practise it** under most lessons: drag-and-match drills (tap-to-place works on phones and with a keyboard), scenario problems with a small graph that shows the curve shifting or the point sliding, and step-by-step case walkthroughs such as the smoking tax and the 250-laptop purchase.
-- **Check-yourself questions** after every lesson, with instant feedback and explanations.
+- **Check-yourself questions** after every lesson, one at a time with Previous and Next, with instant feedback and explanations.
 - **Flashcards** with plain definitions. Missed cards come back a few cards later in the same session and wait in a **missed pile** you can review on its own.
-- **Mock test**: a timed set of 10, 15 or 20 questions drawn from every lesson's checks (or only the lessons you've finished), with a per-module breakdown, your weakest area and a review of every miss.
+- **Quick test** (in the question bank): a timed set of 10, 15 or 20 questions drawn from every lesson's checks (or only the lessons you've finished), with a per-module breakdown, your weakest area and a review of every miss.
 - **Progress page** with a readiness score, the missed-card pile, your recent mock tests and your weakest module.
 - **Fits any screen.** The middle fills the width next to the side bar. Wide screens get two-column lessons, and large or high-resolution displays get a proportionally larger type scale.
-- **Light, dark and reading themes.** The site follows your system setting until you pick one. Reading mode is warm paper with larger serif text.
+- **Light, dark and reading colours** (sun, moon and book), and a text size from 80% to 140%. The site follows your system setting until you pick one. Reading mode is warm paper with serif text.
 
 Progress is saved in your browser (localStorage) only. There are no accounts and no server.
 
@@ -50,38 +54,36 @@ Then open http://localhost:3000.
 
 ```
 app/
-  page.tsx            Welcome page: heading, progress, course intro, lesson list
-  lesson/[id]/        One page per lesson
-  flashcards/         Flashcards page
-  mock/               Timed mock test
-  progress/           Progress and readiness page
-  layout.tsx          Page frame and the script that sets the theme before paint
-  not-found.tsx       Friendly 404 page
+  page.tsx              Home
+  lesson/[id]/          One page per lesson
+  questions/            Question bank: home, practice, and one page per paper
+  flashcards/  mock/  progress/
+  layout.tsx            Page frame and the script that sets colour, text size and side bar before paint
+  globals.css           Colour tokens for the three themes, and the shared shapes
 components/
-  Lesson.tsx          Renders one lesson
-  LessonNav.tsx       Previous / Next buttons at the bottom of a lesson
-  Shell.tsx           Header, menu button, page frame and footer
-  NavLinks.tsx        Welcome / Flashcards / Mock test / Progress links
-  WelcomeProgress.tsx Progress card on the welcome page
-  CourseIntro.tsx     About-the-course intro (from the official course page)
-  SideBar.tsx         Lesson side bar: current lesson and done marks
-  ThemeToggle.tsx     Light / dark / reading switch
-  Rich.tsx            Bold and highlight markup for lesson text
-  Quiz.tsx            Check-yourself questions (QuestionCard is reused by scenarios and cases)
-  Flashcards.tsx      Flashcard sessions and the missed pile
-  MockTest.tsx        The timed mock test
-  ProgressView.tsx    The detailed progress page
-  sandbox/            Interactive widgets
-  activities/         Drag-and-match, scenarios, case walkthroughs, Predict first, the mini graph
+  shell/                Top bar, side bar (Rail), week circles (WeekRoute), search, colour and size menu
+  bank/                 Question bank: Practice, Paper (timed), Area (the split question area), shared Parts
+  story/                Stickman stories
+  visuals/              Graphs and account formats, one per lesson (Picture picks the right one)
+  sandbox/  activities/ Interactive widgets, drills, scenarios and cases
+  Lesson.tsx            Renders one lesson
+  Swipe.tsx             Swiping on touch screens, used by lessons, questions and flashcards
+  Cover.tsx             The red page header
+  Credit.tsx            Footer, with the name drawn in dots (Particles.tsx)
+  AutoDone.tsx          Marks a lesson done at its end
 lib/
-  content.ts          All lesson content, questions and flashcards
-  activities.ts       Drills, scenario problems and case walkthroughs, by lesson id
-  mock.ts             The mock-test question pool and grading
-  progress.ts         Progress saved in localStorage
-  lessons.ts          Lessons in reading order (Previous / Next and the side bar follow it)
-  routes.ts           lessonHref(): the URL of a lesson
-  readiness.ts        Readiness numbers shared by the welcome and progress pages
-  theme.ts            Theme choice (light, dark, reading)
+  content.ts            All lesson content, questions and flashcards
+  activities.ts         Drills, scenario problems and case walkthroughs, by lesson id
+  stories.ts            Stories, by lesson id
+  visuals.ts            Which graph or format a lesson shows, and its figures
+  rohan.ts              The seven juice stall transactions behind the account formats
+  bank.ts               Loads and grades the question bank (bank-index.json has the names and counts)
+  bank-filter.ts        Which questions an address asks for
+  progress.ts, bank-progress.ts   What the visitor has done, in localStorage
+  routes.ts             Links to lessons and sets of questions
+  theme.ts              Colour, text size and side bar state
+public/questions/       The questions (bank.json) and their pictures
+scripts/import-bank.mjs Rebuilds the question bank from the source HTML file
 ```
 
 ## Editing the notes

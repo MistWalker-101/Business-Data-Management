@@ -57,8 +57,8 @@ export default function Elasticity() {
   const delta = newRev - oldRev;
 
   return (
-    <div className="rounded-lg border border-border bg-panel p-4 space-y-4">
-      <div className="font-mono text-xs text-accent">SANDBOX: ELASTICITY AND REVENUE</div>
+    <div className="rounded-xl border border-border bg-panel p-4 space-y-4">
+      <div className="text-lg font-semibold">Sandbox: elasticity and revenue</div>
       <Predict
         items={PREDICTIONS}
         onReveal={(c) => {
@@ -78,11 +78,11 @@ export default function Elasticity() {
         ))}
       </div>
       <label className="block text-sm">
-        <div className="flex justify-between"><span>Price change</span><span className="font-mono text-xs text-muted">{dp}%</span></div>
+        <div className="flex justify-between"><span>Price change</span><span className="text-sm tabular-nums text-muted">{dp}%</span></div>
         <input type="range" min={-30} max={30} value={dp} onChange={(e) => setDp(Number(e.target.value))} className="w-full accent-[var(--accent)]" />
       </label>
       <label className="block text-sm">
-        <div className="flex justify-between"><span>Quantity change</span><span className="font-mono text-xs text-muted">{dq}%</span></div>
+        <div className="flex justify-between"><span>Quantity change</span><span className="text-sm tabular-nums text-muted">{dq}%</span></div>
         <input type="range" min={-60} max={60} value={dq} onChange={(e) => setDq(Number(e.target.value))} className="w-full accent-[var(--accent)]" />
       </label>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -94,7 +94,7 @@ export default function Elasticity() {
         <div className="rounded border border-border p-3 text-center">
           <div className="text-xs text-muted">Revenue (starts at 10,000)</div>
           <div className="text-3xl font-semibold">{Math.round(newRev).toLocaleString()}</div>
-          <div className={`text-sm ${delta >= 0 ? "text-accent" : "text-love"}`}>
+          <div className={`text-sm ${delta >= 0 ? "text-good" : "text-love"}`}>
             {delta >= 0 ? "+" : ""}
             {Math.round(delta).toLocaleString()}
           </div>

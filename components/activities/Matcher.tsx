@@ -66,9 +66,9 @@ export default function Matcher({
 
   const chipCls = (c: Chip, placed: boolean) => {
     const base = "rounded-full border px-3 py-1.5 text-left text-sm leading-snug transition-colors";
-    if (checked && placed) return `${base} ${place[c.id] === c.target ? "border-accent bg-accent/15" : "border-love bg-love/15"}`;
+    if (checked && placed) return `${base} ${place[c.id] === c.target ? "border-good bg-good/12" : "border-love bg-love/15"}`;
     if (sel === c.id) return `${base} border-accent bg-accent/20 ring-2 ring-accent`;
-    return `${base} border-border bg-background hover:border-accent`;
+    return `${base} border-border bg-background transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent`;
   };
 
   const chipButton = (c: Chip, placed: boolean) => (
@@ -91,14 +91,14 @@ export default function Matcher({
       className={chipCls(c, placed)}
     >
       {c.text}
-      {checked && placed && (place[c.id] === c.target ? <span className="text-accent"> ✓</span> : <span className="text-love"> ✗</span>)}
+      {checked && placed && (place[c.id] === c.target ? <span className="text-good"> ✓</span> : <span className="text-love"> ✗</span>)}
     </button>
   );
 
   return (
-    <div className="space-y-4 rounded-lg border border-border bg-panel p-4">
+    <div className="space-y-4 rounded-xl border border-border bg-panel p-4">
       <div>
-        <div className="font-mono text-xs uppercase text-accent">{title}</div>
+        <div className="text-lg font-semibold">{title}</div>
         {intro && <p className="mt-1 text-sm text-muted">{intro}</p>}
         <p className="mt-1 text-xs text-muted">Drag each item to its place, or tap an item and then tap where it belongs.</p>
       </div>
@@ -155,11 +155,11 @@ export default function Matcher({
           </button>
         ) : (
           <>
-            <span className={`text-sm font-medium ${right === chips.length ? "text-accent" : "text-foreground"}`}>
+            <span className={`text-sm font-medium ${right === chips.length ? "text-good" : "text-foreground"}`}>
               {right === chips.length ? `All ${chips.length} right. Nicely done.` : `${right} of ${chips.length} right. The ✗ ones are in the wrong place.`}
             </span>
             {right !== chips.length && (
-              <button type="button" onClick={tryAgain} className="rounded border border-border px-3 py-1.5 text-sm hover:border-accent">
+              <button type="button" onClick={tryAgain} className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent">
                 Fix the wrong ones
               </button>
             )}
