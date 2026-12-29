@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import { btn, panel } from "@/components/ui";
+import ResetList from "@/components/ResetList";
+import { panel } from "@/components/ui";
 import { bankIndex, tidy } from "@/lib/bank";
-import { resetBank, useBankProgress } from "@/lib/bank-progress";
+import { useBankProgress } from "@/lib/bank-progress";
 import { cards, modules } from "@/lib/content";
-import { resetProgress } from "@/lib/progress";
 import { useReadiness } from "@/lib/readiness";
 import { bankHref, lessonHref, paperHref } from "@/lib/routes";
 
@@ -23,13 +23,14 @@ function Bar({ part, className = "" }: { part: number; className?: string }) {
 
 export default function ProgressView() {
   const { progress: p, doneCount, totalLessons, mastered, totalCards, readiness } = useReadiness();
-  const { done, missed, results } = useBankProgress();
+  const { done, missed, results, sets } = useBankProgress();
   const answered = Object.keys(done).length;
   const mistakes = Object.keys(missed).length;
   const missedCards = cards.filter((c) => p.missed[c.id]).length;
 
-  // Every finished test in one list: timed papers and quick tests, newest first.
-  const tests = [
+  // Every finished test in one list: timed papers, submitted practice and quick tests, newest first.
+  const tests: { at: number; name: string; href: string; score: number; total: number; seconds?: number }[] = [
+    ...Object.entries(sets).map(([href, s]) => ({ ...s, href })),
     ...bankIndex.papers.flatMap((x) => (results[x.id] ? [{ at: results[x.id].at, name: x.name, href: paperHref(x.id), score: results[x.id].score, total: results[x.id].total, seconds: results[x.id].seconds }] : [])),
     ...p.mocks.map((m) => ({ at: m.at, name: "Quick test", href: "/mock", score: m.correct, total: m.total, seconds: m.seconds })),
   ].sort((a, b) => b.at - a.at);
@@ -99,7 +100,7 @@ export default function ProgressView() {
                 <Link href={t.href} className="flex flex-wrap items-center gap-x-6 px-5 py-3 hover:text-accent">
                   <span className="flex-1 font-semibold">{t.name}</span>
                   <span className="text-muted">{day(t.at)}</span>
-                  <span className="tabular-nums text-muted">{clock(t.seconds)}</span>
+                  <span className="tabular-nums text-muted">{t.seconds !== undefined && clock(t.seconds)}</span>
                   <span className="w-24 text-right font-semibold tabular-nums">
                     {tidy(t.score)} / {tidy(t.total)}
                   </span>
@@ -171,17 +172,7 @@ export default function ProgressView() {
         </div>
       </section>
 
-      <button
-        type="button"
-        onClick={() => {
-          if (!confirm("Erase all progress?")) return;
-          resetProgress();
-          resetBank();
-        }}
-        className={btn}
-      >
-        Reset all progress
-      </button>
+      <ResetList />
     </div>
   );
 }

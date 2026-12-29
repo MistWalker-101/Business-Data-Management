@@ -33,7 +33,7 @@ export function QuestionCard({ q, onResult, bare = false }: { q: Question; onRes
               }}
               className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left transition-all duration-150 ${
                 checked === null
-                  ? "border-border hover:border-accent hover:bg-accent/10 active:scale-[0.98]"
+                  ? "border-border hover:bg-hover/50 active:scale-[0.98]"
                   : i === q.answer
                     ? "border-good bg-good/12 font-semibold ring-1 ring-good"
                     : picked === i
@@ -90,7 +90,7 @@ export function QuestionPager({ questions, onResult, inOrder = false }: { questi
     setAt(to);
   };
   const arrow = "inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition-colors disabled:opacity-40 sm:px-3";
-  const quiet = "text-muted enabled:hover:bg-accent/12 enabled:hover:text-accent";
+  const quiet = "text-muted enabled:hover:bg-hover enabled:hover:text-foreground";
 
   return (
     <div className={`${panel} overflow-clip`}>

@@ -8,7 +8,7 @@ Phase 1 covers lectures **L1.1 to L3.6**: economics foundations, demand and supp
 
 - **One lesson per page.** All 44 lessons in order. Weeks are numbered circles in the top bar: press one to open its first lesson, or hover to drop down its lessons. The side bar lists every week with its lessons, folds down to icons, and opens again at each new week. A lesson is ticked off by itself when you reach its end.
 - **Made for phones.** Swipe left or right to move between lessons, questions and flashcards.
-- **Question bank.** 333 questions from End Term papers, mocks and quick practice, each with a worked answer. Pick a week (W1, W2 and so on) in the side bar and a paper in the top bar. Case text stays open beside the question. Questions you get wrong collect under Mistakes. Any paper can be taken against the clock.
+- **Question bank.** 333 questions from End Term papers, mocks and quick practice, each with a worked answer. Pick a week (W1, W2 and so on) in the side bar and a paper in the top bar. Case text stays open beside the question, and feedback comes on the left as soon as you answer. Submit a whole week or paper at any time for a scorecard. Questions you get wrong collect under Mistakes. Any paper can be taken against the clock.
 - **Stories, graphs and account formats.** Short stickman stories, graphs you can move, and Rohan's journal, ledger, trial balance and three statements, with a diagram that follows one entry through all of them.
 - **Simple to get around.** The weeks, the side bar and Previous / Next are in the same place on every lesson, and each page has one main button.
 - **A home page** with your next lesson, the weeks, practice and your progress.
@@ -20,7 +20,7 @@ Phase 1 covers lectures **L1.1 to L3.6**: economics foundations, demand and supp
 - **Check-yourself questions** after every lesson, one at a time with Previous and Next, with instant feedback and explanations.
 - **Flashcards** with plain definitions. Missed cards come back a few cards later in the same session and wait in a **missed pile** you can review on its own.
 - **Quick test** (in the question bank): a timed set of 10, 15 or 20 questions drawn from every lesson's checks (or only the lessons you've finished), with a per-module breakdown, your weakest area and a review of every miss.
-- **Progress page** with a readiness score, the missed-card pile, your recent mock tests and your weakest module.
+- **Progress page** with a readiness score, the missed-card pile, your recent mock tests and your weakest module. Each week, paper and card set can be reset on its own.
 - **Fits any screen.** The middle fills the width next to the side bar. Wide screens get two-column lessons, and large or high-resolution displays get a proportionally larger type scale.
 - **Light, dark and reading colours** (sun, moon and book), and a text size from 80% to 140%. The site follows your system setting until you pick one. Reading mode is warm paper with serif text.
 
@@ -84,6 +84,7 @@ lib/
   theme.ts              Colour, text size and side bar state
 public/questions/       The questions (bank.json) and their pictures
 scripts/import-bank.mjs Rebuilds the question bank from the source HTML file
+scripts/explanations-en.json  The English explanation for each question
 ```
 
 ## Editing the notes

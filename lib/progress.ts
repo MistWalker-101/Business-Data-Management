@@ -57,6 +57,16 @@ export function resetProgress() {
   updateProgress(() => EMPTY);
 }
 
+const drop = <T>(o: Record<string, T>, ids: string[]) => {
+  const gone = new Set(ids);
+  return Object.fromEntries(Object.entries(o).filter(([k]) => !gone.has(k)));
+};
+
+/** Start some lessons again: their ticks and check scores go, everything else stays. */
+export const resetLessons = (ids: string[]) => updateProgress((p) => ({ ...p, done: drop(p.done, ids), scores: drop(p.scores, ids) }));
+export const resetCards = () => updateProgress((p) => ({ ...p, cards: {}, missed: {} }));
+export const resetQuickTests = () => updateProgress((p) => ({ ...p, mocks: [] }));
+
 export function useProgress(): Progress {
   return useSyncExternalStore(subscribe, getSnapshot, () => EMPTY);
 }

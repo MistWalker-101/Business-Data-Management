@@ -56,12 +56,12 @@ export default function CaseExplorer({ c }: { c: CaseStudy }) {
           type="button"
           disabled={i === 0}
           onClick={() => setI(i - 1)}
-          className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent disabled:pointer-events-none disabled:opacity-40"
+          className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-hover hover:bg-hover hover:text-foreground disabled:pointer-events-none disabled:opacity-40"
         >
           Back
         </button>
         {last ? (
-          <button type="button" onClick={() => setI(0)} className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent">
+          <button type="button" onClick={() => setI(0)} className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-hover hover:bg-hover hover:text-foreground">
             Read it again
           </button>
         ) : (

@@ -70,7 +70,7 @@ export default function Scarcity() {
               disabled={short}
               onClick={() => setBought((b) => ({ ...b, [w.name]: !b[w.name] }))}
               className={`flex items-center justify-between gap-3 rounded border px-3 py-2 text-left text-sm transition-colors ${
-                have ? "border-accent bg-accent/15 font-semibold" : short ? "border-border opacity-50" : "border-border transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent"
+                have ? "border-accent bg-accent/15 font-semibold" : short ? "border-border opacity-50" : "border-border transition-colors hover:border-hover hover:bg-hover hover:text-foreground"
               }`}
             >
               <span>

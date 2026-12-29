@@ -38,6 +38,7 @@
   --love: #bf2a1c;
   --cafe: #935600;
   --good: #136b4b;
+  --hover: #dfe4ed; /* what a button fills with under the mouse */
   --cover: #7a1532;
   --cover-deep: #5e0e26;
   --cover-line: #a34861;
@@ -61,6 +62,7 @@
   --love: #ff9384;
   --cafe: #f0b45a;
   --good: #63d3a6;
+  --hover: #3a3c55;
   --cover: #52122a;
   --cover-deep: #3a0b1d;
   --cover-line: #86405a;
@@ -82,6 +84,7 @@
     --love: #ff9384;
     --cafe: #f0b45a;
     --good: #63d3a6;
+  --hover: #3a3c55;
     --cover: #52122a;
     --cover-deep: #3a0b1d;
     --cover-line: #86405a;
@@ -101,6 +104,7 @@
   --love: #a92316;
   --cafe: #844c00;
   --good: #125c41;
+  --hover: #d8dce2;
 }
 :root[data-nav="mini"] {
   --rail-w: 4rem;
@@ -117,6 +121,7 @@
   --color-love: var(--love);
   --color-cafe: var(--cafe);
   --color-good: var(--good);
+  --color-hover: var(--hover);
   --color-cover: var(--cover);
   --color-cover-deep: var(--cover-deep);
   --color-cover-line: var(--cover-line);
@@ -242,24 +247,43 @@ select {
 /*
  * The red page header hangs from the red top bar as one shape. --corner rounds both of its corners: the outer one at
  * the bottom left, and the inner one where it leaves the bar, which is a small square with a quarter circle cut out.
+ * The inner one stays under the bar while the header scrolls, and leaves just before the outer one arrives. From then
+ * on the page has the round corner (main::before), so no corner on the way is ever square.
  */
 .cover {
   margin-top: -1px;
   padding-top: 1px;
 }
-@media (min-width: 900px) {
-  .cover {
+@media screen and (min-width: 900px) {
+  .cover,
+  main {
     --corner: 0.75rem;
+  }
+  main::before {
+    content: "";
+    position: sticky;
+    top: var(--header-h);
+    flex: none;
+    width: var(--corner);
+    height: var(--corner);
+    margin-bottom: calc(var(--corner) * -1);
+    background: radial-gradient(circle at 100% 100%, transparent calc(var(--corner) - 0.5px), var(--rail) calc(var(--corner) + 0.5px));
+    pointer-events: none;
+  }
+  .cover {
     border-bottom-left-radius: var(--corner);
   }
   .cover::before {
     content: "";
-    position: absolute;
+    /* A float as wide as its negative margin: it can stick, and takes no room from the text. */
+    position: sticky;
+    float: left;
     z-index: 21; /* over the side column, which has its own colour */
-    top: 0;
-    right: calc(100% - 0.5px);
+    top: calc(var(--header-h) - 1px);
     width: var(--corner);
     height: calc(var(--corner) + 1px);
+    margin: -1px -0.5px var(--corner) calc(0.5px - var(--corner));
+    pointer-events: none;
     background: radial-gradient(circle at 0 100%, transparent calc(var(--corner) - 0.5px), var(--cover) calc(var(--corner) + 0.5px));
   }
 }
@@ -488,5 +512,44 @@ body:has([data-full]) :is(footer, .tabbar) {
   .fold {
     grid-template-rows: 1fr;
     visibility: visible;
+  }
+}
+
+/* The slim scroll bar under the question numbers. */
+.numbers::-webkit-scrollbar {
+  height: 5px;
+}
+.numbers::-webkit-scrollbar-track {
+  background: transparent;
+}
+.numbers::-webkit-scrollbar-thumb {
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--muted) 45%, transparent);
+}
+.numbers::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+@supports not selector(::-webkit-scrollbar) {
+  .numbers {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent;
+  }
+}
+
+/* The name bubble beside the side column. It grows out of the tip of its tail. */
+.tip {
+  translate: 0 -50%;
+  transform-origin: -10px 50%;
+  animation: tip 0.18s cubic-bezier(0.3, 1.4, 0.6, 1);
+}
+@keyframes tip {
+  from {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tip {
+    animation: none;
   }
 }

@@ -81,7 +81,7 @@ export default function OpportunityCost() {
         )}
       </p>
       <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => setMark(h)} className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-accent hover:bg-accent/10 hover:text-accent">
+        <button type="button" onClick={() => setMark(h)} className="rounded border border-border px-3 py-1.5 text-sm transition-colors hover:border-hover hover:bg-hover hover:text-foreground">
           Mark this point
         </button>
         {mark !== null && (
